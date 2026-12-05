@@ -1,0 +1,4 @@
+'PC001363.expPoly_zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.coordinateCuts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.signedThreshold_eq_on_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.exists_consecutive_around' depends on axioms: [propext, Classical.choice, Quot.sound]

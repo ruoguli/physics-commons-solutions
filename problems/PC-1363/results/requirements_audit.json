@@ -1,0 +1,88 @@
+[
+  {
+    "requirement": "Read participation instructions and official PC-1363 problem",
+    "evidence": [
+      "sources/join.txt",
+      "problem.json",
+      "package/environment/task/task.md"
+    ],
+    "status": "done"
+  },
+  {
+    "requirement": "Necessary-and-sufficient criterion counting auxiliary time",
+    "evidence": [
+      "analysis/solution.md sections 2\u20134",
+      "formal/Timing.lean"
+    ],
+    "status": "proved and accepted by unchanged official comparator: valid=true, L4, score=1"
+  },
+  {
+    "requirement": "Finite test per allowed auxiliary bath, including degeneracies",
+    "evidence": [
+      "formal/Foundation.lean",
+      "formal/Cuts.lean",
+      "formal/CutBounds.lean",
+      "formal/Spectral.lean"
+    ],
+    "status": "proved and accepted by unchanged official comparator: valid=true, L4, score=1"
+  },
+  {
+    "requirement": "Exact registered theorem and bound 1+(1+n^3)(1+n^2)",
+    "evidence": [
+      "submission/Solution.lean",
+      "results/timing_compile.log"
+    ],
+    "status": "proved and accepted by unchanged official comparator: valid=true, L4, score=1"
+  },
+  {
+    "requirement": "Run unmodified official checker",
+    "evidence": [
+      "check_output.txt",
+      "results/check_attempt_1.txt"
+    ],
+    "status": "proved and accepted by unchanged official comparator: valid=true, L4, score=1"
+  },
+  {
+    "requirement": "Review other tolerances and scope beyond checker",
+    "evidence": [
+      "analysis/solution.md section 8"
+    ],
+    "status": "written proof; positive tolerance formal target retained"
+  },
+  {
+    "requirement": "Check illustrative example rigorously",
+    "evidence": [
+      "scripts/certify_example.py",
+      "results/exact_certificate.json"
+    ],
+    "status": "exact rational arithmetic passed"
+  },
+  {
+    "requirement": "Explore openai/math for useful tools",
+    "evidence": [
+      "sources/math_CONTENTS.md",
+      "sources/math_lean_README.md",
+      "log.md"
+    ],
+    "status": "surveyed; no manuscript result needed"
+  },
+  {
+    "requirement": "Reproducible materials, honest log, and issue draft",
+    "evidence": [
+      "README.md",
+      "scripts/",
+      "formal/",
+      "log.md",
+      "issue_draft.md"
+    ],
+    "status": "complete local materials; contributor identity, public link and publication consent intentionally pending"
+  },
+  {
+    "requirement": "No public posting without explicit permission and credit consent",
+    "evidence": [
+      "issue_draft.md unchecked credit boxes",
+      "log.md"
+    ],
+    "status": "no publication performed"
+  }
+]

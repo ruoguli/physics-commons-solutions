@@ -1,0 +1,1 @@
+{"valid": false, "level": null, "milestone": null, "score": null, "message": "accepted 0/1: []; time all:366s; rejected ['speedup_iff_threshold_midpoint']; first rejection [speedup_iff_threshold_midpoint]: error: Const does not match between challenge and target 'PC001363.Consecutive'"}

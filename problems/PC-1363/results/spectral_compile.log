@@ -1,0 +1,3 @@
+'PC001363.reversible_real_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.real_diagonalization_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.reversible_finite_midpoint_test' depends on axioms: [propext, Classical.choice, Quot.sound]

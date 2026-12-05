@@ -1,0 +1,79 @@
+{
+  "lean_version": "4.35.0",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "foundation_source_sha256": "cf264d114304a2471280c59b3724246f410f833522a336b251d96e8bc3fe3a5a",
+  "foundation_compile_exit": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checked_key_lemmas": [
+    "expPoly_zero_bound",
+    "coordinateCuts_bound",
+    "signedThreshold_eq_on_gap",
+    "exists_consecutive_around",
+    "scalar_midpoint_criterion",
+    "coordinate_gap_no_roots",
+    "threshold_midpoint_criterion"
+  ],
+  "official_target": "speedup_iff_threshold_midpoint",
+  "official_target_complete": true,
+  "official_comparator_passed": true,
+  "next_work": [],
+  "cuts_source_sha256": "867c0094790aa402d16e6916c494932c09fde2b1ea70873a06a5cf4cd15f2a88",
+  "cuts_compile_exit": 0,
+  "modules": [
+    {
+      "name": "Foundation",
+      "sha256": "cf264d114304a2471280c59b3724246f410f833522a336b251d96e8bc3fe3a5a",
+      "compile_exit": 0,
+      "log": "results/foundation_compile.log"
+    },
+    {
+      "name": "Cuts",
+      "sha256": "867c0094790aa402d16e6916c494932c09fde2b1ea70873a06a5cf4cd15f2a88",
+      "compile_exit": 0,
+      "log": "results/cuts_compile.log"
+    },
+    {
+      "name": "CutBounds",
+      "sha256": "63563de1f2323d2b9850d653767b85c9b34c76c84c5a42b2e5aac90969338bf5",
+      "compile_exit": 0,
+      "log": "results/cutbounds_compile.log"
+    },
+    {
+      "name": "Spectral",
+      "sha256": "3f9e1bae911228d1953f313c783655c3f9d7f010a4fa841210549d7634bceac0",
+      "compile_exit": 0,
+      "log": "results/spectral_compile.log"
+    },
+    {
+      "name": "Markov",
+      "sha256": "04d455c712d3639b3e0eaf0e13f256e66bf49f0d19e9a861c8092b83f344a5ce",
+      "compile_exit": 0,
+      "log": "results/markov_compile.log"
+    },
+    {
+      "name": "Contraction",
+      "sha256": "791a4dd003256f02912aef2f18b50163929619e75ff9459ce49158d8b5e813b1",
+      "compile_exit": 0,
+      "log": "results/contraction_compile.log"
+    },
+    {
+      "name": "Timing",
+      "sha256": "488798d68cf2d0308030c2f705df5cf3968ded9e4b11888252e33684d4c89e08",
+      "compile_exit": 0,
+      "log": "results/timing_compile.log"
+    }
+  ],
+  "official_comparator_status": "accepted full target; sandboxed kernel replay passed",
+  "official_verdict": {
+    "valid": true,
+    "level": "A",
+    "milestone": "L4",
+    "score": 1,
+    "message": "accepted 1/1: ['speedup_iff_threshold_midpoint']; time all:526s"
+  },
+  "submission_sha256": "64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58"
+}

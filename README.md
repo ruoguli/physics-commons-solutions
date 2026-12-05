@@ -9,6 +9,7 @@ Commons, organized by permanent problem number.
 
 | Problem | Result | Local verification | Public review |
 | --- | --- | --- | --- |
+| [PC-1363](problems/PC-1363/) | A finite midpoint test for two-stage thermal acceleration | Original checker: valid=true, L4 | Not submitted |
 | [PC-3070](problems/PC-3070/) | A flux-law obstruction on the three-vertex path | Original checker: valid=true, L4 | Not submitted |
 
 The local checker result establishes the registered formal theorem. Literature
@@ -21,6 +22,13 @@ The inventory is also available in [problems/index.json](problems/index.json).
 ```text
 problems/
   index.json
+  PC-1363/
+    README.md
+    analysis/solution.md
+    submission/Solution.lean
+    formal/
+    scripts/
+    results/
   PC-3070/
     README.md
     manuscript.md

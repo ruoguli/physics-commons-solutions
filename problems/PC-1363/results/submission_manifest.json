@@ -1,0 +1,34 @@
+{
+  "modules": [
+    {
+      "module": "Foundation",
+      "sha256": "cf264d114304a2471280c59b3724246f410f833522a336b251d96e8bc3fe3a5a"
+    },
+    {
+      "module": "Cuts",
+      "sha256": "867c0094790aa402d16e6916c494932c09fde2b1ea70873a06a5cf4cd15f2a88"
+    },
+    {
+      "module": "CutBounds",
+      "sha256": "63563de1f2323d2b9850d653767b85c9b34c76c84c5a42b2e5aac90969338bf5"
+    },
+    {
+      "module": "Spectral",
+      "sha256": "3f9e1bae911228d1953f313c783655c3f9d7f010a4fa841210549d7634bceac0"
+    },
+    {
+      "module": "Markov",
+      "sha256": "04d455c712d3639b3e0eaf0e13f256e66bf49f0d19e9a861c8092b83f344a5ce"
+    },
+    {
+      "module": "Contraction",
+      "sha256": "791a4dd003256f02912aef2f18b50163929619e75ff9459ce49158d8b5e813b1"
+    },
+    {
+      "module": "Timing",
+      "sha256": "488798d68cf2d0308030c2f705df5cf3968ded9e4b11888252e33684d4c89e08"
+    }
+  ],
+  "submission_sha256": "64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58",
+  "bytes": 59533
+}

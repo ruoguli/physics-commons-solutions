@@ -2,6 +2,35 @@
   "schema_version": 1,
   "problems": [
     {
+      "id": "PC-1363",
+      "title": "A verified finite midpoint test for two-stage thermal acceleration",
+      "path": "PC-1363",
+      "claim": "full_solution",
+      "scope": "Complete registered finite-state, reversible, two-stage, positive-total-variation-tolerance theorem. The finite test is per allowed auxiliary bath; no finite sampling theorem for arbitrary infinite bath sets or general finite-bit real-input algorithm is claimed.",
+      "contributors": [
+        {
+          "name": "Ruogu Li",
+          "affiliation": "DEEPCURVE",
+          "github": "ruoguli",
+          "role": "solver"
+        }
+      ],
+      "local_verification": {
+        "date": "2026-12-05",
+        "kind": "original_lean_checker",
+        "valid": true,
+        "milestone": "L4",
+        "score": 1,
+        "theorem": "speedup_iff_threshold_midpoint",
+        "proof_sha256": "64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58",
+        "verdict_file": "PC-1363/check_output.txt"
+      },
+      "public_review": {
+        "status": "not_submitted",
+        "issue_url": null
+      }
+    },
+    {
       "id": "PC-3070",
       "title": "A flux-law obstruction on the three-vertex path",
       "path": "PC-3070",

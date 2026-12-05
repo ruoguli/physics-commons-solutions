@@ -1,0 +1,87 @@
+{
+  "certificate": "exact rational arithmetic; normalized uniformization with rigorous TV tails",
+  "energies": "(0, log(2), 2 log(2)); k_B=1",
+  "temperatures": {
+    "initial": "1/2",
+    "final": "1/3",
+    "auxiliary": "1"
+  },
+  "initial": [
+    "16/21",
+    "4/21",
+    "1/21"
+  ],
+  "target": [
+    "64/73",
+    "8/73",
+    "1/73"
+  ],
+  "auxiliary_stationary": [
+    "4/7",
+    "2/7",
+    "1/7"
+  ],
+  "conductances_final": [
+    "1/8",
+    "4",
+    "1/32"
+  ],
+  "conductances_auxiliary": [
+    "1/16",
+    "1/32",
+    "8"
+  ],
+  "L_final": [
+    [
+      "-2409/512",
+      "73/64",
+      "292"
+    ],
+    [
+      "73/512",
+      "-365/256",
+      "73/32"
+    ],
+    [
+      "73/16",
+      "73/256",
+      "-9417/32"
+    ]
+  ],
+  "L_auxiliary": [
+    [
+      "-21/128",
+      "7/32",
+      "7/32"
+    ],
+    [
+      "7/64",
+      "-903/32",
+      "56"
+    ],
+    [
+      "7/128",
+      "28",
+      "-1799/32"
+    ]
+  ],
+  "epsilon": "1/200",
+  "auxiliary_duration": "1/25",
+  "comparison_total_time": "8/5",
+  "direct_TV_interval": [
+    "0.006281165224293978",
+    "0.006281165224293979"
+  ],
+  "two_stage_TV_interval": [
+    "0.004344201929650304",
+    "0.004344201929650305"
+  ],
+  "tail_bounds_below_1e_minus_30": true,
+  "truncations": {
+    "direct": 1021,
+    "auxiliary": 84,
+    "final": 998
+  },
+  "proved": "two-stage hitting time <= 8/5 < direct hitting time at epsilon=1/200",
+  "official_checker": false
+}

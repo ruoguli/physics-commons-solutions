@@ -1,0 +1,16 @@
+{
+  "statement_prefix_identical": true,
+  "theorem_signature_identical": true,
+  "no_unproved_or_forbidden_constructs": true,
+  "bundle_hash_matches": true,
+  "submission_sha256": "64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58",
+  "official_checker_and_challenge_unchanged": true,
+  "official_verdict": {
+    "valid": true,
+    "level": "A",
+    "milestone": "L4",
+    "score": 1,
+    "message": "accepted 1/1: ['speedup_iff_threshold_midpoint']; time all:526s"
+  },
+  "official_full_target_passed": true
+}

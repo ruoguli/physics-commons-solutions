@@ -1,0 +1,14 @@
+Timing.lean:59:5: warning: Variable name `initial_pos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _initial_pos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Timing.lean:59:33: warning: Variable name `target_pos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _target_pos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PC001363.finishesEarlier_iff_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'speedup_iff_threshold_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+{
+  "id": "PC-001363",
+  "no": 1363,
+  "title": "Necessary and sufficient conditions for pre-cooling or pre-heating protocols to accelerate equilibration",
+  "summary": "What necessary-and-sufficient conditions on the generator family and its Gibbs preparations determine whether some allowed T_a and \u03c4 achieve a strictly shorter total\u2026",
+  "statement": "Let L(T) generate reversible, irreducible continuous-time Markov dynamics on a finite state space with stationary Gibbs distribution \u03c0(T) for a fixed energy function. Starting from \u03c0(T_i), compare a direct switch to the target bath T_f with a two-step protocol that holds an allowed auxiliary bath T_a for duration \u03c4 before switching to T_f. For heating allow T_a < T_i < T_f. For cooling allow T_a > T_i > T_f. Fix the accessible bath temperatures, and define equilibration by the first time at or after the switch to T_f when the total-variation distance to \u03c0(T_f) reaches tolerance \u03b5. Count the auxiliary stage in elapsed time. What necessary-and-sufficient conditions on the generator family and its Gibbs preparations determine whether some allowed T_a and \u03c4 achieve a strictly shorter total time than the direct switch?",
+  "field": "statistical",
+  "sub": "other",
+  "also": [
+    "soft_matter",
+    "mathematical_physics"
+  ],
+  "tags": [
+    "optimal thermal control",
+    "pre-cooling",
+    "Pontus-Mpemba effect",
+    "Markovian dynamics",
+    "shortcuts to equilibration"
+  ],
+  "type": "conjecture",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2025,
+  "evidence": "E2",
+  "tier": "research_frontier",
+  "checked": "2026-11-30",
+  "sources": [
+    {
+      "title": "[2502.01758] Speedups in nonequilibrium thermal relaxation: Mpemba and related effects",
+      "venue": "Physics Reports",
+      "year": 2025,
+      "url": "https://ar5iv.labs.arxiv.org/html/2502.01758",
+      "role": "posed"
+    }
+  ],
+  "checker": "checker for a scoped milestone",
+  "verification": "lean",
+  "checker_scope": "Necessary and sufficient finite test per allowed auxiliary bath for reversible finite-state Gibbs dynamics at positive total-variation tolerances below the initial distance"
+}

@@ -1,0 +1,7 @@
+{
+  "direct_time": 1.7426506342708425,
+  "two_stage_time": 1.512080054442653,
+  "auxiliary_duration": 0.04,
+  "fractional_time_reduction": 0.1323102722334616,
+  "status": "numerical illustration; exact certificate is separate"
+}

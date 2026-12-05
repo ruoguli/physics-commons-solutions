@@ -1,0 +1,137 @@
+[
+  {
+    "path": "sources/commons_founding.json",
+    "bytes": 4291466,
+    "sha256": "6ecfea33a62e2a532e9a15e728d0c42d66ad3e6aa0872fddc7477cb6aaf50a29"
+  },
+  {
+    "path": "sources/github_issues.json",
+    "bytes": 79,
+    "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+  },
+  {
+    "path": "sources/hf_tree.json",
+    "bytes": 3322,
+    "sha256": "6cf7a212773eeb7aee9060de351fd405455c9cfbc1ed4cdecf38f446ce0ed9bc"
+  },
+  {
+    "path": "sources/join.txt",
+    "bytes": 19547,
+    "sha256": "5c89eae6305aee11523a9cf18c9f7065980fe3f966a82a2b8904765d5754109e"
+  },
+  {
+    "path": "sources/math_CONTENTS.md",
+    "bytes": 655081,
+    "sha256": "360b11828cb5e3954e5a93e4d361e4e8d578b789e82d451b6bfa563a343c606f"
+  },
+  {
+    "path": "sources/math_lean_README.md",
+    "bytes": 650,
+    "sha256": "292ff9d539f494158dfbf68d989ba85a82782a4343b2fe43088f8fa62525bf1b"
+  },
+  {
+    "path": "sources/review.html",
+    "bytes": 1841961,
+    "sha256": "4636a6f08de4e4d2806441936f527f90608fc8bcc448bda87d1e806d01eca89e"
+  },
+  {
+    "path": "sources/review.txt",
+    "bytes": 539570,
+    "sha256": "375f255ea4db1a9d631b5bf5b52d8188280a8d82202619ba427ab8940204e3db"
+  },
+  {
+    "path": "package/environment/Dockerfile",
+    "bytes": 6725,
+    "sha256": "f9056f07b3d720f83363f1f091bbcb67bac92893a80185cce28bcd49a35d0e6b"
+  },
+  {
+    "path": "package/environment/opb-bwrap",
+    "bytes": 15679,
+    "sha256": "91f3520d30951ab470b924694b012ff63854df8199a78457e89f6134d4cc0593"
+  },
+  {
+    "path": "package/environment/task/files/lean/Challenge.lean",
+    "bytes": 4480,
+    "sha256": "6904a656bafa285f90b4888ff92c29bc66bfd0b486a0763927ea3090935b0a32"
+  },
+  {
+    "path": "package/environment/task/files/lean/lake-manifest.json",
+    "bytes": 3358,
+    "sha256": "1ea5a71f83d7180a8909ef4469ad779435b678f129ccf453ef62b395af88471e"
+  },
+  {
+    "path": "package/environment/task/files/lean/lakefile.toml",
+    "bytes": 301,
+    "sha256": "4ea0a56fd61909ba87456a81577c30ae5959d2f8cd66ddf3471557880ea12171"
+  },
+  {
+    "path": "package/environment/task/files/lean/lean-toolchain",
+    "bytes": 24,
+    "sha256": "ead308ab4fc749eb2389819903fd7baa11bf06e490827f6896a8cbfe622fa703"
+  },
+  {
+    "path": "package/environment/task/task.md",
+    "bytes": 8314,
+    "sha256": "bb30db8ecd03fe192688c58163caaf01c5e0c09555792a333fc581f1a58819db"
+  },
+  {
+    "path": "package/instruction.md",
+    "bytes": 8314,
+    "sha256": "bb30db8ecd03fe192688c58163caaf01c5e0c09555792a333fc581f1a58819db"
+  },
+  {
+    "path": "package/task.toml",
+    "bytes": 1471,
+    "sha256": "9e9d559c4f8a685ac43e240d223084f247be554941e25d3ccdfc96b85ba8768c"
+  },
+  {
+    "path": "package/tests/README.md",
+    "bytes": 556,
+    "sha256": "7d98837919f535a9303c6ee8b6be7ec2afb203971d5c56c02754f8c421c2c121"
+  },
+  {
+    "path": "package/tests/run_check.py",
+    "bytes": 2589,
+    "sha256": "7c47629c1c2d112cf8aeda501e377e96bee9ece3caec64b6a4ecf93e4d862f8e"
+  },
+  {
+    "path": "package/tests/test.sh",
+    "bytes": 413,
+    "sha256": "9309cd38e4b61abad98f53605a1e89dab5597ca1202024c858cd5a56a1adf3c1"
+  },
+  {
+    "path": "package/tests/verifier/check.py",
+    "bytes": 6726,
+    "sha256": "44d6efa50683517d92a59763e8ae45c89d970cb77d75ae9979cee0cfd44122b6"
+  },
+  {
+    "path": "package/tests/verifier/lean/Challenge.lean",
+    "bytes": 4480,
+    "sha256": "6904a656bafa285f90b4888ff92c29bc66bfd0b486a0763927ea3090935b0a32"
+  },
+  {
+    "path": "package/tests/verifier/lean/lake-manifest.json",
+    "bytes": 3358,
+    "sha256": "1ea5a71f83d7180a8909ef4469ad779435b678f129ccf453ef62b395af88471e"
+  },
+  {
+    "path": "package/tests/verifier/lean/lakefile.toml",
+    "bytes": 301,
+    "sha256": "4ea0a56fd61909ba87456a81577c30ae5959d2f8cd66ddf3471557880ea12171"
+  },
+  {
+    "path": "package/tests/verifier/lean/lean-toolchain",
+    "bytes": 24,
+    "sha256": "ead308ab4fc749eb2389819903fd7baa11bf06e490827f6896a8cbfe622fa703"
+  },
+  {
+    "path": "package/tests/verifier/problem.yaml",
+    "bytes": 596,
+    "sha256": "223e9ef707f41da9407de7288b926c3a9c87da0c13033fca6bf0dff7ed892e5f"
+  },
+  {
+    "path": "package/tests/verifier/statement.md",
+    "bytes": 4916,
+    "sha256": "2f30acde9f96452aba47ba0df01b953548693fd5e0ea2ff680201418ef6e6cfd"
+  }
+]

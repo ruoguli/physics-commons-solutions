@@ -1,0 +1,2 @@
+'PC001363.target_tv_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.exists_positive_direct_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

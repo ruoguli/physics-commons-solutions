@@ -1,0 +1,3 @@
+'PC001363.scalar_midpoint_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.coordinate_gap_no_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.threshold_midpoint_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

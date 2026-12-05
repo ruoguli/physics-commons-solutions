@@ -1,0 +1,11 @@
+Markov.lean:67:51: warning: This simp argument is unused:
+  ite_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.one_apply, Matrix.diagonal_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PC001363.generator_exp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.evolve_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.exp_preserves_rowsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC001363.stationary_evolve' depends on axioms: [propext, Classical.choice, Quot.sound]
