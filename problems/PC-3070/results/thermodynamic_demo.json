@@ -1,0 +1,20 @@
+{
+  "status": "independent illustration; not an official checker",
+  "original": {
+    "entropy_production": 0.804484808821831,
+    "activity": 0.8999999999999999,
+    "mobility": 0.3859293955941824,
+    "system_entropy_change": 0.0,
+    "medium_entropy_change": 0.804484808821831
+  },
+  "repeated": {
+    "entropy_production": 0.804484808821831,
+    "activity": 0.8999999999999998,
+    "mobility": 0.3859293955941823,
+    "system_entropy_change": -0.07405870160081263,
+    "medium_entropy_change": 0.8785435104226438
+  },
+  "repetitions": 9,
+  "minimum_B_probability": "37/360",
+  "naive_middle_probability": "-3/40"
+}

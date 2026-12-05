@@ -1,0 +1,26 @@
+# Local credentials and private information
+.env
+.env.*
+!.env.example
+**/credentials*
+**/token
+**/token.txt
+private/
+
+# Restricted benchmark packages and downloaded source caches
+**/package/
+**/packages/
+**/sources/
+**/answer_keys/
+
+# Development environments and generated caches
+.venv/
+**/.venv/
+**/.lake/
+**/lean_work/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+.DS_Store
+Thumbs.db

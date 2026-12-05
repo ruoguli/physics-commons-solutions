@@ -1,0 +1,28 @@
+Solution.lean:182:32: warning: Variable name `hτ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hτ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Solution.lean:211:40: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [netInflux, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_succ',
+    Matrix.cons_val_zero']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:211:62: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [netInflux, Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_succ',
+    Matrix.cons_val_zero']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:251:38: warning: Variable name `hτ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hτ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

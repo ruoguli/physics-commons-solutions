@@ -1,0 +1,39 @@
+{
+  "id": "PC-003070",
+  "no": 3070,
+  "title": "Thermodynamic variational interpretation of the static discrete L\u00b2-Wasserstein distance",
+  "summary": "Can the squared distance be obtained as the optimum of a thermodynamic cost defined from dissipation and kinetic observables of these processes?",
+  "statement": "Let G be a finite connected graph with fixed shortest-path metric d, and let p and q be strictly positive distributions on its vertices. Their static Kantorovich distance satisfies W2(p,q)\u00b2 = min over couplings pi of p and q of sum over x,y of d(x,y)\u00b2 pi_xy. Consider continuous-time Markov jump processes with locally detailed-balanced rates on G controlled to transform p to q in a prescribed time tau. Can the squared distance be obtained as the optimum of a thermodynamic cost defined from dissipation and kinetic observables of these processes? Give the cost and admissible controls and prove equality for general endpoints, or establish an obstruction for a specified physically motivated class of costs. The fixed graph metric in this question is independent of the rates varied in the optimization.",
+  "field": "statistical",
+  "sub": "nonequilibrium-and-thermodynamics",
+  "also": [
+    "quantum_physics",
+    "mathematical_physics"
+  ],
+  "tags": [
+    "stochastic thermodynamics",
+    "optimal transport",
+    "discrete Wasserstein distance",
+    "Markov jump processes",
+    "Benamou-Brenier formula",
+    "entropy production"
+  ],
+  "type": "construction",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2023,
+  "evidence": "E1",
+  "tier": "research_frontier",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "venue": "Physical Review X",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2206.02684",
+      "role": "posed"
+    }
+  ],
+  "checker": "checker for a scoped milestone",
+  "verification": "lean",
+  "checker_scope": "Obstruction on the unit-edge three-vertex path for costs that depend only on the joint time distribution of the one-way probability fluxes of freely controlled, locally detailed-balanced jumps."
+}

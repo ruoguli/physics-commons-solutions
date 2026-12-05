@@ -1,0 +1,101 @@
+{
+  "problem": "PC-3070",
+  "local_checks_passed": true,
+  "kind": "independent computational support; this script does not invoke the official Lean verifier",
+  "proof_scope": "finite certificates and finite protocol audits; universal theorem is a written proof",
+  "random_seed": 3070,
+  "exact_primal_dual_certificates": 602,
+  "independent_linear_programs": 602,
+  "maximum_lp_error": 8.881784197001252e-16,
+  "exact_repetition_audits": 280,
+  "naive_translation_failures_repaired": 88,
+  "example_repeat_counts": [
+    5,
+    9
+  ],
+  "minimum_repeated_probability_in_examples": "953/9720",
+  "examples": [
+    {
+      "p": [
+        "1/2",
+        "1/4",
+        "1/4"
+      ],
+      "q": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "coupling": [
+        [
+          "1/4",
+          "1/4",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1/4"
+        ],
+        [
+          "0",
+          "0",
+          "1/4"
+        ]
+      ],
+      "dual_alpha": [
+        "2",
+        "1",
+        "0"
+      ],
+      "dual_beta": [
+        "-2",
+        "-1",
+        "0"
+      ],
+      "value": "1/2",
+      "exponent": 2
+    },
+    {
+      "p": [
+        "1/2",
+        "1/8",
+        "3/8"
+      ],
+      "q": [
+        "1/4",
+        "1/8",
+        "5/8"
+      ],
+      "coupling": [
+        [
+          "1/4",
+          "1/8",
+          "1/8"
+        ],
+        [
+          "0",
+          "0",
+          "1/8"
+        ],
+        [
+          "0",
+          "0",
+          "3/8"
+        ]
+      ],
+      "dual_alpha": [
+        "4",
+        "1",
+        "0"
+      ],
+      "dual_beta": [
+        "-4",
+        "-3",
+        "0"
+      ],
+      "value": "3/4",
+      "exponent": 2
+    }
+  ]
+}

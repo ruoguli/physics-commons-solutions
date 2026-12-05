@@ -1,0 +1,116 @@
+{
+  "sources": [
+    {
+      "local_file": "sources/join.txt",
+      "url": "https://openrsi.foundation/openrsi-physics/join.txt",
+      "saved_at_utc": "2026-12-05T07:27:56.393889+00:00",
+      "size_bytes": 19547,
+      "sha256": "5c89eae6305aee11523a9cf18c9f7065980fe3f966a82a2b8904765d5754109e"
+    },
+    {
+      "local_file": "sources/commons_founding.json",
+      "url": "https://openrsi.foundation/openrsi-physics/data/commons_founding.json",
+      "saved_at_utc": "2026-12-05T07:27:59.624631+00:00",
+      "size_bytes": 4291466,
+      "sha256": "6ecfea33a62e2a532e9a15e728d0c42d66ad3e6aa0872fddc7477cb6aaf50a29"
+    },
+    {
+      "local_file": "sources/paper.html",
+      "url": "https://arxiv.org/html/2206.02684v4",
+      "saved_at_utc": "2026-12-05T07:27:58.452329+00:00",
+      "size_bytes": 1530392,
+      "sha256": "725f36da283ef09d6aa4a33d7a5af57c1cfac48253e20f35f61dabd738647b27"
+    },
+    {
+      "local_file": "sources/arxiv_abs.html",
+      "url": "https://arxiv.org/abs/2206.02684",
+      "saved_at_utc": "2026-12-05T07:30:20.781172+00:00",
+      "size_bytes": 46324,
+      "sha256": "f12caa352d0c1ed0edbe5d74443c77c2bcb09386846044247be7d422ee4ff3a5"
+    },
+    {
+      "local_file": "sources/math_README.md",
+      "url": "https://raw.githubusercontent.com/openai/math/main/README.md",
+      "saved_at_utc": "2026-12-05T07:27:56.373617+00:00",
+      "size_bytes": 4417,
+      "sha256": "9fcd404dcfb526f7de20aa083f4addd14b143c108f46a0b90087833eed312088"
+    },
+    {
+      "local_file": "sources/math_CONTENTS.md",
+      "url": "https://raw.githubusercontent.com/openai/math/main/CONTENTS.md",
+      "saved_at_utc": "2026-12-05T07:27:57.341304+00:00",
+      "size_bytes": 655081,
+      "sha256": "360b11828cb5e3954e5a93e4d361e4e8d578b789e82d451b6bfa563a343c606f"
+    },
+    {
+      "local_file": "sources/math_lean_README.md",
+      "url": "https://raw.githubusercontent.com/openai/math/main/lean/README.md",
+      "saved_at_utc": "2026-12-05T07:30:20.987714+00:00",
+      "size_bytes": 650,
+      "sha256": "292ff9d539f494158dfbf68d989ba85a82782a4343b2fe43088f8fa62525bf1b"
+    },
+    {
+      "local_file": "sources/hf_tree.json",
+      "url": "https://huggingface.co/api/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/main/tasks/PC-003070?recursive=true",
+      "saved_at_utc": "2026-12-05T07:27:56.718942+00:00",
+      "size_bytes": 3322,
+      "sha256": "0f6b2ba121facb2f48cde64adad7c2d6aa1af1fe6eabe6758fd3a3a0ea7a39c2"
+    },
+    {
+      "local_file": "sources/hf_metadata.json",
+      "url": "https://huggingface.co/api/datasets/OpenPhysics-Bench/physics-commons-tasks",
+      "saved_at_utc": "2026-12-05T07:30:22.084026+00:00",
+      "size_bytes": 1163604,
+      "sha256": "18eeb5a061c938a1394868c3ee05c02d7355f4e895b6db5cf73882eaf0ff2b4d"
+    },
+    {
+      "local_file": "sources/github_search.json",
+      "url": "https://api.github.com/search/issues?q=repo:OpenRSI-Foundation/physics-commons+3070",
+      "saved_at_utc": "2026-12-05T07:27:56.744406+00:00",
+      "size_bytes": 79,
+      "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    },
+    {
+      "local_file": "sources/repo_tree.json",
+      "url": "https://api.github.com/repos/OpenRSI-Foundation/physics-commons/git/trees/main?recursive=1",
+      "saved_at_utc": "2026-12-05T07:30:21.088287+00:00",
+      "size_bytes": 4828,
+      "sha256": "35bf14f7f3764242ec390d28648bf092082f7d8a77cebbd46b0dac471257b222"
+    },
+    {
+      "local_file": "sources/paper.txt",
+      "derived_from": "sources/paper.html",
+      "method": "BeautifulSoup get_text",
+      "sha256": "52aa891dd5683af198042501c0a5e03c45d5041035678e952c6abebb464a8dc8"
+    },
+    {
+      "local_file": "sources/sawchuk_sivak_2601.01273.html",
+      "url": "https://arxiv.org/html/2601.01273",
+      "saved_at_utc": "2026-12-05T08:07:37.245231+00:00",
+      "size_bytes": 708131,
+      "sha256": "090cd1ed2247e6625dbde3e888b41d95d1ed15576768d9f9202fbccbdb3be06a"
+    }
+  ],
+  "official_package_access": {
+    "dataset": "OpenPhysics-Bench/physics-commons-tasks",
+    "revision": "c8eaa2a1b604f4106a012d66f660644cbb6a8568",
+    "folder": "tasks/PC-003070",
+    "metadata_gated": "auto",
+    "retrieval_result": "Authorized download succeeded on 2026-12-05; see results/package_download.json for hashes",
+    "credentials_present": true
+  },
+  "failed_attempts": [
+    {
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Nonattainment-of-Monge-Solutions-for-Repulsive-Multimarginal-Transport-September-25-2026/README.md",
+      "status": 404,
+      "note": "Guessed path did not exist; no content was used."
+    }
+  ],
+  "browser_search_status": "web.run returned empty responses without usable source content or citation IDs; direct HTTPS downloads supplied primary sources",
+  "python_version": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
+  "package_versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.9"
+  }
+}

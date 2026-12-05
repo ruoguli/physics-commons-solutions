@@ -1,0 +1,27 @@
+{
+  "problem": "PC-3070",
+  "theorem": "no_flux_law_representation",
+  "verification": "original registered checker, exact-type comparator and kernel replay",
+  "verdict": {
+    "valid": true,
+    "level": "A",
+    "milestone": "L4",
+    "score": 1,
+    "message": "accepted 1/1: ['no_flux_law_representation']; time all:538s"
+  },
+  "solution_sha256": "c0753888c4f241f36cb3ebed65ad9d1952df119627e41fcffc1fae8babe810ed",
+  "checker_sha256": "ad3720e1d813b6481afdb6d37b3f417642774a10777d5c982338b7e0d5b0bae9",
+  "challenge_sha256": "69ac7bcbf6eb3bdc5806d8533b4fc66659dced08d3c9b1826189f861c83577d0",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "registered_definitions_retained_exactly": true,
+  "scope": "obstruction for endpoint-independent joint-flux-time-distribution costs on the unit-edge three-vertex path",
+  "not_claimed": [
+    "all possible thermodynamic costs are excluded",
+    "the stronger general law-set equality is Lean formalized",
+    "public submission or expert acceptance"
+  ]
+}

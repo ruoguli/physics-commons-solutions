@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "problems": [
+    {
+      "id": "PC-3070",
+      "title": "A flux-law obstruction on the three-vertex path",
+      "path": "PC-3070",
+      "claim": "negative_result",
+      "scope": "Endpoint-independent joint-flux-time-distribution costs under freely controlled bounded Borel reversible fluxes on the unit-edge three-vertex path.",
+      "local_verification": {
+        "date": "2026-12-05",
+        "kind": "original_lean_checker",
+        "valid": true,
+        "milestone": "L4",
+        "score": 1,
+        "theorem": "no_flux_law_representation",
+        "proof_sha256": "c0753888c4f241f36cb3ebed65ad9d1952df119627e41fcffc1fae8babe810ed",
+        "verdict_file": "PC-3070/check_output.txt"
+      },
+      "public_review": {
+        "status": "not_submitted",
+        "issue_url": null
+      }
+    }
+  ]
+}

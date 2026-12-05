@@ -1,0 +1,21 @@
+{
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "physlib_commit": "4a0b4acf65e13854b5c99a167749d295f849c958",
+  "lean_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "solution_sha256": "c0753888c4f241f36cb3ebed65ad9d1952df119627e41fcffc1fae8babe810ed",
+  "registered_checker_sha256": "ad3720e1d813b6481afdb6d37b3f417642774a10777d5c982338b7e0d5b0bae9",
+  "registered_challenge_sha256": "69ac7bcbf6eb3bdc5806d8533b4fc66659dced08d3c9b1826189f861c83577d0",
+  "direct_compile_exit_code": 0,
+  "cache_replay": "Build completed successfully (9050 jobs).",
+  "short_hash_files_after_replay": 0,
+  "official_comparator_status": "passed: exact registered theorem accepted, score 1, milestone L4",
+  "official_verdict": {
+    "valid": true,
+    "level": "A",
+    "milestone": "L4",
+    "score": 1,
+    "message": "accepted 1/1: ['no_flux_law_representation']; time all:538s"
+  }
+}

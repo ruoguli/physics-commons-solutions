@@ -1,0 +1,13 @@
+Licensing by file type
+======================
+
+Unless a file carries another license notice:
+
+- Original source code, including Python scripts and Lean proof code, is licensed
+  under the Apache License, Version 2.0. See LICENSES/Apache-2.0.txt.
+- Original explanatory text, research notes, figures, and data are licensed under
+  Creative Commons Attribution 4.0 International. See LICENSES/CC-BY-4.0.txt.
+
+Third-party material remains subject to its original license. See NOTICE.md and
+per-problem source records. These licenses do not grant rights in third-party
+papers, restricted task packages, or third-party marks.
