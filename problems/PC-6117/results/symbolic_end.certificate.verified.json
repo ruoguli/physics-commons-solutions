@@ -1,0 +1,10 @@
+{
+  "implementation": "independent-Python-ROBDD",
+  "mode": "end",
+  "verified": true,
+  "initial_states": 88817,
+  "move_sweeps": 2,
+  "move_count": 65,
+  "path_length_bound": 130,
+  "seconds": 3.1238722590205725
+}

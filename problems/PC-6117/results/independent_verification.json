@@ -1,0 +1,816 @@
+{
+  "local_certificate_valid": true,
+  "official_lean_checker_run": false,
+  "cases": 66,
+  "perfect_matchings_verified": 106150,
+  "case_summary": [
+    {
+      "kind": "peel",
+      "width": 3,
+      "length": 6,
+      "removed_rows": [],
+      "matchings": 85,
+      "roots": 15,
+      "max_distance": 7
+    },
+    {
+      "kind": "peel",
+      "width": 3,
+      "length": 6,
+      "removed_rows": [
+        0,
+        1
+      ],
+      "matchings": 35,
+      "roots": 6,
+      "max_distance": 6
+    },
+    {
+      "kind": "peel",
+      "width": 3,
+      "length": 6,
+      "removed_rows": [
+        0,
+        2
+      ],
+      "matchings": 49,
+      "roots": 8,
+      "max_distance": 6
+    },
+    {
+      "kind": "peel",
+      "width": 3,
+      "length": 6,
+      "removed_rows": [
+        1,
+        2
+      ],
+      "matchings": 35,
+      "roots": 6,
+      "max_distance": 7
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [],
+      "matchings": 2777,
+      "roots": 203,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [
+        0,
+        1
+      ],
+      "matchings": 1136,
+      "roots": 84,
+      "max_distance": 10
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [
+        0,
+        2
+      ],
+      "matchings": 685,
+      "roots": 48,
+      "max_distance": 9
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [
+        1,
+        2
+      ],
+      "matchings": 741,
+      "roots": 52,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [
+        0,
+        3
+      ],
+      "matchings": 1632,
+      "roots": 118,
+      "max_distance": 10
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [
+        1,
+        3
+      ],
+      "matchings": 1127,
+      "roots": 80,
+      "max_distance": 13
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [
+        2,
+        3
+      ],
+      "matchings": 1446,
+      "roots": 108,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 4,
+      "length": 7,
+      "removed_rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "matchings": 749,
+      "roots": 56,
+      "max_distance": 10
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [],
+      "matchings": 6475,
+      "roots": 203,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        1
+      ],
+      "matchings": 2680,
+      "roots": 85,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        2
+      ],
+      "matchings": 1692,
+      "roots": 57,
+      "max_distance": 13
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        1,
+        2
+      ],
+      "matchings": 1710,
+      "roots": 55,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        3
+      ],
+      "matchings": 2050,
+      "roots": 65,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        1,
+        3
+      ],
+      "matchings": 1140,
+      "roots": 35,
+      "max_distance": 17
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        2,
+        3
+      ],
+      "matchings": 2166,
+      "roots": 65,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "matchings": 1140,
+      "roots": 35,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        4
+      ],
+      "matchings": 3868,
+      "roots": 119,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        1,
+        4
+      ],
+      "matchings": 2650,
+      "roots": 79,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        2,
+        4
+      ],
+      "matchings": 3264,
+      "roots": 93,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "matchings": 1680,
+      "roots": 49,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        3,
+        4
+      ],
+      "matchings": 3136,
+      "roots": 95,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "matchings": 1140,
+      "roots": 35,
+      "max_distance": 11
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "matchings": 1080,
+      "roots": 35,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 5,
+      "length": 6,
+      "removed_rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "matchings": 1140,
+      "roots": 35,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [],
+      "matchings": 6475,
+      "roots": 85,
+      "max_distance": 14
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1
+      ],
+      "matchings": 2607,
+      "roots": 36,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        2
+      ],
+      "matchings": 1651,
+      "roots": 20,
+      "max_distance": 14
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        2
+      ],
+      "matchings": 1773,
+      "roots": 22,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        3
+      ],
+      "matchings": 2049,
+      "roots": 31,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        3
+      ],
+      "matchings": 1205,
+      "roots": 17,
+      "max_distance": 15
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        2,
+        3
+      ],
+      "matchings": 2129,
+      "roots": 33,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "matchings": 1111,
+      "roots": 18,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        4
+      ],
+      "matchings": 1811,
+      "roots": 20,
+      "max_distance": 15
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        4
+      ],
+      "matchings": 1379,
+      "roots": 15,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        2,
+        4
+      ],
+      "matchings": 1343,
+      "roots": 15,
+      "max_distance": 13
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "matchings": 685,
+      "roots": 8,
+      "max_distance": 18
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        3,
+        4
+      ],
+      "matchings": 1963,
+      "roots": 20,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "matchings": 691,
+      "roots": 7,
+      "max_distance": 15
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "matchings": 671,
+      "roots": 7,
+      "max_distance": 14
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "matchings": 741,
+      "roots": 8,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        5
+      ],
+      "matchings": 3795,
+      "roots": 50,
+      "max_distance": 15
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        5
+      ],
+      "matchings": 2723,
+      "roots": 34,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        2,
+        5
+      ],
+      "matchings": 3259,
+      "roots": 45,
+      "max_distance": 13
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "matchings": 1657,
+      "roots": 24,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        3,
+        5
+      ],
+      "matchings": 3061,
+      "roots": 34,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "matchings": 1077,
+      "roots": 12,
+      "max_distance": 15
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "matchings": 997,
+      "roots": 11,
+      "max_distance": 14
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "matchings": 1127,
+      "roots": 13,
+      "max_distance": 12
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        4,
+        5
+      ],
+      "matchings": 3339,
+      "roots": 50,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "matchings": 1391,
+      "roots": 22,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "matchings": 727,
+      "roots": 10,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "matchings": 785,
+      "roots": 11,
+      "max_distance": 14
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "matchings": 1351,
+      "roots": 22,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "matchings": 795,
+      "roots": 12,
+      "max_distance": 15
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "matchings": 1451,
+      "roots": 24,
+      "max_distance": 16
+    },
+    {
+      "kind": "peel",
+      "width": 6,
+      "length": 5,
+      "removed_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "matchings": 749,
+      "roots": 13,
+      "max_distance": 15
+    },
+    {
+      "kind": "base",
+      "width": 3,
+      "length": 6,
+      "removed_rows": [],
+      "matchings": 85,
+      "roots": 1,
+      "max_distance": 15
+    },
+    {
+      "kind": "base",
+      "width": 4,
+      "length": 5,
+      "removed_rows": [],
+      "matchings": 203,
+      "roots": 1,
+      "max_distance": 17
+    },
+    {
+      "kind": "base",
+      "width": 4,
+      "length": 6,
+      "removed_rows": [],
+      "matchings": 749,
+      "roots": 1,
+      "max_distance": 16
+    },
+    {
+      "kind": "base",
+      "width": 5,
+      "length": 4,
+      "removed_rows": [],
+      "matchings": 203,
+      "roots": 1,
+      "max_distance": 17
+    },
+    {
+      "kind": "base",
+      "width": 6,
+      "length": 3,
+      "removed_rows": [],
+      "matchings": 85,
+      "roots": 1,
+      "max_distance": 15
+    },
+    {
+      "kind": "base",
+      "width": 6,
+      "length": 4,
+      "removed_rows": [],
+      "matchings": 749,
+      "roots": 1,
+      "max_distance": 18
+    }
+  ]
+}

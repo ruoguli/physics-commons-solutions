@@ -1,0 +1,7 @@
+ecd4b7355043d2ddb48bcd37ba6eb4c722ce4c00d8cf04d992db51a29a8e4c3e  Solution.lean
+ddb327c97426e06171aa2b39f840aae2967e07f81dfb435ced880c05dcedfc7b  Solution.olean
+f35418868b60fb9d603fc6649d983aec04f622673928b34df46242df02971a85  Challenge.export
+e1030d359a61cb062686369d9fee0333aa356169b90b8f5138d1d1660c9c0de8  Solution.export
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

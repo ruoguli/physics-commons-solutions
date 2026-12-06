@@ -1,0 +1,9 @@
+{
+  "mode": "middle",
+  "verified": true,
+  "recipes": 1187,
+  "maximum_moves": 33,
+  "coverage_clauses": 1711,
+  "unsat_core_clauses": 771,
+  "rup_proof_steps": 910
+}

@@ -50,6 +50,31 @@
         "status": "not_submitted",
         "issue_url": null
       }
+    },
+    {
+      "id": "PC-6117",
+      "title": "Four-cycle connectivity of triangular-lattice parallelograms",
+      "path": "PC-6117",
+      "claim": "full_solution",
+      "scope": "Complete registered eventual four-flip connectivity theorem for open triangular-lattice parallelograms with both sides at least two and an even number of vertices, with cutoff 17. The manuscript identifies all three exceptional sizes.",
+      "local_verification": {
+        "date": "2026-12-06",
+        "kind": "original_lean_checker",
+        "valid": true,
+        "milestone": "L4",
+        "score": 1,
+        "theorem": "pc006117_eventual_four_flip_connectivity",
+        "proof_sha256": "ecd4b7355043d2ddb48bcd37ba6eb4c722ce4c00d8cf04d992db51a29a8e4c3e",
+        "verdict_file": "PC-6117/check_output.txt",
+        "elapsed_seconds": 3085,
+        "local_timeout_seconds": 10800,
+        "default_wrapper_timeout_seconds": 1200,
+        "default_wrapper_pass_verified": false
+      },
+      "public_review": {
+        "status": "not_submitted",
+        "issue_url": null
+      }
     }
   ]
 }

@@ -1,0 +1,309 @@
+Solution.lean:815:32: warning: This simp argument is unused:
+  hac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hac.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:817:45: warning: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hab.symm, hbc, hbd.symm, had.symm, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:819:32: warning: This simp argument is unused:
+  hac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hac.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:821:45: warning: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hab.symm, hbc, hbd.symm, had.symm, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:880:41: warning: This simp argument is unused:
+  hbc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fab, hab, hac, had, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:880:45: warning: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fab, hab, hac, had, hbc, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:880:49: warning: This simp argument is unused:
+  hcd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fab, hab, hac, had, hbc, hbd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:884:29: warning: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fba, hab.symm, hac, had, hbc, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:884:42: warning: This simp argument is unused:
+  hac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fba, hab, hab.symm, had, hbc, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:884:46: warning: This simp argument is unused:
+  had
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fba, hab, hab.symm, hac, hbc, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:884:58: warning: This simp argument is unused:
+  hcd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fba, hab, hab.symm, hac, had, hbc, hbd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:888:29: warning: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fcd, hac, hac.symm, had, hbc, hbc.symm, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:888:33: warning: This simp argument is unused:
+  hac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fcd, hab, hac.symm, had, hbc, hbc.symm, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:888:46: warning: This simp argument is unused:
+  had
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fcd, hab, hac, hac.symm, hbc, hbc.symm, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:888:50: warning: This simp argument is unused:
+  hbc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fcd, hab, hac, hac.symm, had, hbc.symm, hbd, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:888:63: warning: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fcd, hab, hac, hac.symm, had, hbc, hbc.symm, hcd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:892:29: warning: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fdc, hac, had, had.symm, hbc, hbd, hbd.symm, hcd, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:892:33: warning: This simp argument is unused:
+  hac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fdc, hab, had, had.symm, hbc, hbd, hbd.symm, hcd, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:892:37: warning: This simp argument is unused:
+  had
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fdc, hab, hac, had.symm, hbc, hbd, hbd.symm, hcd, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:892:50: warning: This simp argument is unused:
+  hbc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fdc, hab, hac, had, had.symm, hbd, hbd.symm, hcd, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:892:54: warning: This simp argument is unused:
+  hbd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fdc, hab, hac, had, had.symm, hbc, hbd.symm, hcd, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:892:67: warning: This simp argument is unused:
+  hcd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, fdc, hab, hac, had, had.symm, hbc, hbd, hbd.symm, hcd.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:894:41: warning: This simp argument is unused:
+  Ne.symm hua
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hua, hub, huc, hud, Ne.symm hub, Ne.symm huc, Ne.symm hud]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:894:53: warning: This simp argument is unused:
+  Ne.symm hub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hua, hub, huc, hud, Ne.symm hua, Ne.symm huc, Ne.symm hud]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:894:65: warning: This simp argument is unused:
+  Ne.symm huc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hua, hub, huc, hud, Ne.symm hua, Ne.symm hub, Ne.symm hud]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:894:77: warning: This simp argument is unused:
+  Ne.symm hud
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [switchedMate, hua, hub, huc, hud, Ne.symm hua, Ne.symm hub, Ne.symm huc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:1044:0: warning: automatically included section variable(s) unused in theorem `PC006117.switchAllowed_map`:
+  [DecidableEq V]
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Solution.lean:1215:11: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:1227:11: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [negativeClause, patternCovers] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:1415:0: warning: automatically included section variable(s) unused in theorem `PC006117.edgeSelected_exclusive`:
+  [DecidableEq V]
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Solution.lean:1441:0: warning: automatically included section variable(s) unused in theorem `PC006117.edgeSelected_saturation`:
+  [DecidableEq V]
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Solution.lean:1475:0: warning: automatically included section variable(s) unused in theorem `PC006117.patternCovers_edges`:
+  [DecidableEq V]
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Solution.lean:1578:31: warning: `List.contains_iff` has been deprecated: Use `List.contains_iff_mem` instead
+
+Hint: Replace the deprecated name:
+  List.contains_iff_̲m̲e̲m̲
+Solution.lean:1946:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:2174:4: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:2182:2: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:2259:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [strip2Initial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:2372:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [base22Initial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:2475:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [base23Initial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:2599:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [base63peelInitial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:2734:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [base54peelInitial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:2875:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [base46peelInitial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:3025:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [strip3Initial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:3193:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [strip4Initial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:3363:20: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [strip5Initial] at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:3788:25: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:3788:29: warning: Unused tactic linter: `congr 1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:3788:37: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:3788:41: warning: Unused tactic linter: `omega` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:3788:29: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:3788:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'pc006117_eventual_four_flip_connectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+indexed standalone 1932.71 s 2401.64 user s 4126988 KiB

@@ -11,6 +11,7 @@ Commons, organized by permanent problem number.
 | --- | --- | --- | --- |
 | [PC-1363](problems/PC-1363/) | A finite midpoint test for two-stage thermal acceleration | Original checker: valid=true, L4 | Not submitted |
 | [PC-3070](problems/PC-3070/) | A flux-law obstruction on the three-vertex path | Original checker: valid=true, L4 | Not submitted |
+| [PC-6117](problems/PC-6117/) | Four-cycle dimer flip connectivity above the sharp cutoff of 17 vertices | Original checker L4 with an extended local timeout | Not submitted |
 
 The local checker result establishes the registered formal theorem. Literature
 priority, correspondence to the physical problem, and external acceptance are
@@ -36,6 +37,14 @@ problems/
     check_output.txt
     log.md
     audit.md
+    scripts/
+    results/
+  PC-6117/
+    README.md
+    manuscript.md
+    submission/Solution.lean
+    check_output.txt
+    log.md
     scripts/
     results/
 ```
