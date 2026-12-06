@@ -1,0 +1,86 @@
+{
+  "retrieved_on": "2026-12-06",
+  "sources": [
+    {
+      "file": "join.txt",
+      "url": "https://openrsi.foundation/openrsi-physics/join.txt",
+      "bytes": 19547,
+      "sha256": "5c89eae6305aee11523a9cf18c9f7065980fe3f966a82a2b8904765d5754109e"
+    },
+    {
+      "file": "issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3AOpenRSI-Foundation%2Fphysics-commons+%22PC-6029%22",
+      "bytes": 79,
+      "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0"
+    },
+    {
+      "file": "math-readme.md",
+      "url": "https://raw.githubusercontent.com/openai/math/main/README.md",
+      "bytes": 4417,
+      "sha256": "9fcd404dcfb526f7de20aa083f4addd14b143c108f46a0b90087833eed312088"
+    },
+    {
+      "file": "math-contents.md",
+      "url": "https://raw.githubusercontent.com/openai/math/main/CONTENTS.md",
+      "bytes": 655081,
+      "sha256": "360b11828cb5e3954e5a93e4d361e4e8d578b789e82d451b6bfa563a343c606f"
+    },
+    {
+      "file": "math-tree.json",
+      "url": "https://api.github.com/repos/openai/math/git/trees/main?recursive=1",
+      "bytes": 15117557,
+      "sha256": "522682ba57651cb7f7cc18f0a4732c577294975ae4271366680ae32490b3bc17"
+    },
+    {
+      "file": "2410.01845.pdf",
+      "url": "https://arxiv.org/pdf/2410.01845",
+      "bytes": 1041593,
+      "sha256": "4d53388671e1b2a1b50a311788f700dc74b22e44583e5bc78a3285dc0693ce9c"
+    },
+    {
+      "file": "2410.01845.html",
+      "url": "https://arxiv.org/html/2410.01845",
+      "bytes": 743613,
+      "sha256": "a73ef89f24b243575af0f1ca2f786cf4906c5bb9dcc22c0f312ec41bfc8de777"
+    },
+    {
+      "file": "2512.07457.pdf",
+      "url": "https://arxiv.org/pdf/2512.07457",
+      "bytes": 1494090,
+      "sha256": "fb999bd9031465dedc53ed4dc078a915b63970082e6f6e496a047394df613dea"
+    },
+    {
+      "file": "2512.07457.html",
+      "url": "https://arxiv.org/html/2512.07457",
+      "bytes": 744633,
+      "sha256": "1c21bbc7af18b0380150107b15dc8c75f0993363167110f0ed905256952c9fa4"
+    },
+    {
+      "file": "2609.29257.pdf",
+      "url": "https://arxiv.org/pdf/2609.29257",
+      "bytes": 3539494,
+      "sha256": "0f4fe1eab523100e8e7e75d99c564770efd075c1ed167c0cd4ccf368bbb30dc6"
+    },
+    {
+      "file": "2609.29257.html",
+      "url": "https://arxiv.org/html/2609.29257",
+      "bytes": 1050934,
+      "sha256": "c2531f0528cc8d3b8d124b711a76e7e82db9a3a0a242082447e57cadd15c13d4"
+    },
+    {
+      "file": "2604.15934.pdf",
+      "url": "https://arxiv.org/pdf/2604.15934",
+      "bytes": 1746487,
+      "sha256": "2857d8e763a3af3fe4c1a08d6b0706703bbfdbd657c9763f12123a153b79bd7b"
+    },
+    {
+      "file": "2604.15934.html",
+      "url": "https://arxiv.org/html/2604.15934",
+      "bytes": 593633,
+      "sha256": "646692758b937a78344c1b253ba1ac762351795b2971dcdfbaeef3d51a0e5de3"
+    }
+  ],
+  "math_tree_truncated": true,
+  "math_tree_reported_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "note": "Individual downloads are digest-bound; README, contents and tree were fetched separately, not as an atomic checkout."
+}

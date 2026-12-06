@@ -52,6 +52,32 @@
       }
     },
     {
+      "id": "PC-6029",
+      "title": "Population poles in the collisionless first-harmonic cubic RPA response",
+      "path": "PC-6029",
+      "claim": "negative_result",
+      "scope": "Positive-temperature three-dimensional parabolic electron gas in time-dependent Hartree RPA at fixed density and nonzero wave number. The amplitude derivative and thermodynamic limit precede removal of the common exponential switching rate. The result gives the finite-rate response and relates an ordered distinct-transfer limit to fixed-number thermal RPA.",
+      "contributors": [
+        {
+          "name": "Ruogu Li",
+          "affiliation": "DEEPCURVE",
+          "github": "ruoguli",
+          "role": "solver"
+        }
+      ],
+      "local_verification": {
+        "date": "2026-12-06",
+        "kind": "analytic_and_interval_checks",
+        "dynamic_cases_reproduced": 35,
+        "equilibrium_result_reproduced": true,
+        "evidence_file": "PC-6029/verification.md"
+      },
+      "public_review": {
+        "status": "not_submitted",
+        "issue_url": null
+      }
+    },
+    {
       "id": "PC-6117",
       "title": "Four-cycle connectivity of triangular-lattice parallelograms",
       "path": "PC-6117",

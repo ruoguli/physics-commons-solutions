@@ -1,0 +1,3 @@
+# User-reported independent review
+
+The user reports verification on another machine of all 19 manifest-listed files, successful runs of validate.py, check_secular.py and check_convergence.py, static cubic relative error about 2.33e-10 and refined dynamical error about 8.52e-8. The user also reports an independent explicit-integrand implementation covering five parameter sets and the full Hartree response. No raw artifacts of that additional implementation were supplied in this workspace. These observations are attributed to the user and are not treated as locally authenticated interval proofs.

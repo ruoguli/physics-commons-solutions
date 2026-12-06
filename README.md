@@ -11,6 +11,7 @@ Commons, organized by permanent problem number.
 | --- | --- | --- | --- |
 | [PC-1363](problems/PC-1363/) | A finite midpoint test for two-stage thermal acceleration | Original checker: valid=true, L4 | Filed, expert decision pending ([#237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237)) |
 | [PC-3070](problems/PC-3070/) | A flux-law obstruction on the three-vertex path | Original checker: valid=true, L4 | Accepted as Machine-verified ([#236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236)) |
+| [PC-6029](problems/PC-6029/) | Population poles in the collisionless first-harmonic cubic RPA response | Analytic derivation and 35 reproduced continuum interval checks | Not submitted (V6 expert review) |
 | [PC-6117](problems/PC-6117/) | Four-cycle dimer flip connectivity above the sharp cutoff of 17 vertices | Original checker L4 with an extended local timeout | Awaiting checker rerun after a 900 s timeout ([#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)) |
 
 The local checker result establishes the registered formal theorem. Literature
@@ -38,6 +39,12 @@ problems/
     log.md
     audit.md
     scripts/
+    results/
+  PC-6029/
+    README.md
+    analysis.md
+    proofs/
+    code/
     results/
   PC-6117/
     README.md

@@ -1,0 +1,66 @@
+{
+  "retrieved_on": "2026-12-06",
+  "scope": "Public source cache digests and bibliographic references. The cached full texts are stored in the workspace.",
+  "sources": [
+    {
+      "path": "sources/v2/aps033231.pdf",
+      "bytes": 4680299,
+      "sha256": "2073c8d85a8ce72e5008b57522fcbed9ee5318d0157ef7648ce29983c5be5e8c",
+      "url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevResearch.3.033231/fulltext"
+    },
+    {
+      "path": "sources/v2/brodin2015.pdf",
+      "bytes": 892827,
+      "sha256": "6fdbff610b37d48ed8d3b4a82b13deed23e1e5142e72e215226c2cf589931711",
+      "url": "https://arxiv.org/pdf/1505.01381v1"
+    },
+    {
+      "path": "sources/v2/cheng2019.pdf",
+      "bytes": 804862,
+      "sha256": "e716db18b42e074b64c737d0b00ccd5c62e9ea224d67cc454ce0d8fe63932109",
+      "url": "https://arxiv.org/pdf/1808.08354v2"
+    },
+    {
+      "path": "sources/v2/crawford1998.pdf",
+      "bytes": 149945,
+      "sha256": "3f258138240f02fff593b288e12e97f815ee3bbe9f87acac9bf39d538dbcd270",
+      "url": "https://arxiv.org/pdf/physics/9804014v1"
+    },
+    {
+      "path": "sources/v2/flint-acb-calc.html",
+      "bytes": 48775,
+      "sha256": "2dab3aebd046378069a1f666637f124993c66c3ce136b8c0da03af0da6b75784",
+      "url": "https://flintlib.org/doc/acb_calc/index.html"
+    },
+    {
+      "path": "sources/v2/johansson2018.pdf",
+      "bytes": 589131,
+      "sha256": "64abe78ce44e513bacf764e205f5f4eb728e6c6a0c79dc1a114b2cbfb44aae78",
+      "url": "https://arxiv.org/pdf/1802.07942v1"
+    },
+    {
+      "path": "sources/v2/kubo1957.pdf",
+      "bytes": 2179895,
+      "sha256": "98a0e757adae35b489269c279dd026eddfcabc922a0360af35d0a1eeaec60af8",
+      "url": "https://courses.physics.ucsd.edu/2020/Fall/physics210b/Kubo_Linear%20Response%20Theory.pdf"
+    },
+    {
+      "path": "sources/v2/kubo2026.pdf",
+      "bytes": 1162936,
+      "sha256": "fdd2e376582e849727a468f852e5f820e34e173e541aebae1db5f6da2e543cd3",
+      "url": "https://arxiv.org/pdf/2610.40810v1"
+    },
+    {
+      "path": "sources/v2/python-flint-acb.html",
+      "bytes": 343884,
+      "sha256": "6d711f3a91bdce0c9739d91a1247e5c40e935b2acf24688785cc23a01d13e903",
+      "url": "https://python-flint.readthedocs.io/en/latest/acb.html"
+    },
+    {
+      "path": "sources/v2/tolias2023.pdf",
+      "bytes": 482963,
+      "sha256": "87fa4bb84b1b3cb4d22e60e9e78805e0294d82fa719ecf3ee6905cc563b9b816",
+      "url": "https://arxiv.org/pdf/2303.09223v2"
+    }
+  ]
+}

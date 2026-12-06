@@ -1,0 +1,313 @@
+{
+  "schema": "pc-6029-research-runs-v2",
+  "original_bundle": {
+    "filename": "review_bundle.zip",
+    "bytes": 43826,
+    "sha256": "37db11f661f64a852e4c0f2f7309a96f4c09366162b6874f3ab56aa679e5ac25"
+  },
+  "runs": [
+    {
+      "command": ".venv/bin/python code/validate.py",
+      "exit_code": 0,
+      "parameters": {
+        "cutoff": 5,
+        "twist": 0.19,
+        "temperature": 0.73,
+        "mu": 1.17,
+        "coulomb_parameter": 0.65,
+        "dynamic_omega": 1.13,
+        "dynamic_eta": 0.35,
+        "past_cutoff_envelope_exponent": -25,
+        "dynamic_amplitudes": [
+          0.014,
+          0.024,
+          0.034,
+          0.044,
+          0.054,
+          0.064
+        ],
+        "thermal_amplitudes": [
+          0.012,
+          0.022,
+          0.032,
+          0.042,
+          0.052,
+          0.062
+        ],
+        "ode_rtol": 1e-11,
+        "ode_atol": 2e-13,
+        "soft_transfer_parameters": {
+          "T": 0.8,
+          "mu": 1,
+          "m": 1,
+          "spin": 2,
+          "k": 1.1,
+          "omega": 1.3,
+          "coulomb": 0.35,
+          "eta": 0.4,
+          "R": 12,
+          "quadrature_nodes": 700
+        }
+      },
+      "inputs": [
+        {
+          "path": "code/validate.py",
+          "bytes": 12242,
+          "sha256": "13a371f4c17ece45cc923638e61624d94619d1238f213173079dd2228a9a0da5"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 61,
+          "sha256": "6a2df09085f2c1896c08d6b6712f4f1e47236da43405a69a320cf040e6a284d5"
+        },
+        {
+          "path": "results/v2/environment.json",
+          "bytes": 519,
+          "sha256": "604d362dae5ce6447a8f8d6eaa35059adb790466f884b713471f1ac0babbc985"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v2/validate.txt",
+          "bytes": 3159,
+          "sha256": "42181c268d5898dc43b8932fe9999e3ef0afe8d72fd07d96299e5cb1c788fa05"
+        },
+        {
+          "path": "results/v2/validation.json",
+          "bytes": 4328,
+          "sha256": "e481fe663afacb6102c62f2a7275def8b4dc752dab4a26bd8be58368ec22885e"
+        }
+      ]
+    },
+    {
+      "command": ".venv/bin/python code/check_secular.py",
+      "exit_code": 0,
+      "parameters": {
+        "k": 1.1,
+        "omega": [
+          1.3,
+          0
+        ],
+        "T": 0.8,
+        "mu": 1,
+        "m": 1,
+        "spin": 2,
+        "R": 12,
+        "note": "Switching sequences in the result."
+      },
+      "inputs": [
+        {
+          "path": "code/check_secular.py",
+          "bytes": 3407,
+          "sha256": "d9a28e74741ad175b22cd505f8e2db4fd4ac957249f44d011c9ee3eb3e3e7177"
+        },
+        {
+          "path": "code/validate.py",
+          "bytes": 12242,
+          "sha256": "13a371f4c17ece45cc923638e61624d94619d1238f213173079dd2228a9a0da5"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 61,
+          "sha256": "6a2df09085f2c1896c08d6b6712f4f1e47236da43405a69a320cf040e6a284d5"
+        },
+        {
+          "path": "results/v2/environment.json",
+          "bytes": 519,
+          "sha256": "604d362dae5ce6447a8f8d6eaa35059adb790466f884b713471f1ac0babbc985"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v2/check_secular.txt",
+          "bytes": 3392,
+          "sha256": "59716ba836a79c612edb34fc218cdcc87dc2b9ac89f010fe1837ad59f183c971"
+        },
+        {
+          "path": "results/v2/secular.json",
+          "bytes": 5143,
+          "sha256": "0651a01fc2160e3019700ce3164f0a4c026b2fe25128e4f2c4a35f49cec16aa1"
+        }
+      ]
+    },
+    {
+      "command": ".venv/bin/python code/check_convergence.py",
+      "exit_code": 0,
+      "parameters": {
+        "cutoff": 5,
+        "twist": 0.19,
+        "temperature": 0.73,
+        "mu": 1.17,
+        "coulomb_parameter": 0.65,
+        "dynamic_omega": 1.13,
+        "dynamic_eta": 0.35,
+        "past_cutoff_envelope_exponent": -25,
+        "dynamic_amplitudes": [
+          0.014,
+          0.024,
+          0.034,
+          0.044,
+          0.054,
+          0.064
+        ],
+        "ode_rtol": 1e-12,
+        "ode_atol": 2e-15,
+        "soft_transfer_parameters": {
+          "T": 0.8,
+          "mu": 1,
+          "m": 1,
+          "spin": 2,
+          "k": 1.1,
+          "omega": 1.3,
+          "coulomb": 0.35,
+          "eta": 0.4,
+          "R": 12,
+          "quadrature_nodes": [
+            400,
+            700
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "path": "code/check_convergence.py",
+          "bytes": 2023,
+          "sha256": "c7bc6d474a34dad2d0fef03aa9da4b1b7612ed11d55a7f65776650563b0017f8"
+        },
+        {
+          "path": "code/validate.py",
+          "bytes": 12242,
+          "sha256": "13a371f4c17ece45cc923638e61624d94619d1238f213173079dd2228a9a0da5"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 61,
+          "sha256": "6a2df09085f2c1896c08d6b6712f4f1e47236da43405a69a320cf040e6a284d5"
+        },
+        {
+          "path": "results/v2/environment.json",
+          "bytes": 519,
+          "sha256": "604d362dae5ce6447a8f8d6eaa35059adb790466f884b713471f1ac0babbc985"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v2/check_convergence.txt",
+          "bytes": 2395,
+          "sha256": "4fde98566c1a0aefb8031e626fd4335b8226313fa19b2d08174142ee90b32305"
+        },
+        {
+          "path": "results/v2/convergence.json",
+          "bytes": 3534,
+          "sha256": "1da4af3da3352fde5b1e7f849dbffa3cbd57b63efe02cd01a569d809122666c8"
+        }
+      ]
+    },
+    {
+      "command": ".venv/bin/python code/interval_verify.py",
+      "exit_code": 0,
+      "parameters": {
+        "note": "Exact decimal parameters and switching rates in all five result records.",
+        "real_cutoff": 24,
+        "displaced_cutoff": 18,
+        "precision_bits": 192,
+        "tolerance_goal": "1e-25"
+      },
+      "inputs": [
+        {
+          "path": "code/interval_verify.py",
+          "bytes": 7413,
+          "sha256": "35cbdec4dba4889a113fd59cc605313b7b1fa22ec6e8307a76404e5cb0153cc6"
+        },
+        {
+          "path": "code/rigorous_kernels.py",
+          "bytes": 7229,
+          "sha256": "7bf226a7f9a5c997c694f4f367c3ab5b73032b655f8a850e8458e36b04962b2d"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 61,
+          "sha256": "6a2df09085f2c1896c08d6b6712f4f1e47236da43405a69a320cf040e6a284d5"
+        },
+        {
+          "path": "results/v2/environment.json",
+          "bytes": 519,
+          "sha256": "604d362dae5ce6447a8f8d6eaa35059adb790466f884b713471f1ac0babbc985"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v2/interval_verify.txt",
+          "bytes": 851,
+          "sha256": "ce3aa1627232781e90decdc97d2dae4b82adc39b1f61f0d1597b67f134c71d19"
+        },
+        {
+          "path": "results/v2/interval_verify.json",
+          "bytes": 1399464,
+          "sha256": "2222bc6390b0d117c8a3d8eaa7474478fa6cdb669487771d39b76fec7fbde31f"
+        }
+      ]
+    },
+    {
+      "command": ".venv/bin/python code/interval_equilibrium.py",
+      "exit_code": 0,
+      "parameters": {
+        "k": "1.1",
+        "omega": "0",
+        "T": "0.8",
+        "mu": "1",
+        "m": "1",
+        "spin": "2",
+        "coulomb": "0.35",
+        "cutoffs": [
+          18,
+          24
+        ],
+        "precision_bits": 192,
+        "tolerance_goals": [
+          "1e-25",
+          "1e-28"
+        ]
+      },
+      "inputs": [
+        {
+          "path": "code/interval_equilibrium.py",
+          "bytes": 5648,
+          "sha256": "fb94c29767e3bfb4a8633b97a5e3efa61ef70c887f915bc3488f96847108b3ff"
+        },
+        {
+          "path": "code/rigorous_kernels.py",
+          "bytes": 7229,
+          "sha256": "7bf226a7f9a5c997c694f4f367c3ab5b73032b655f8a850e8458e36b04962b2d"
+        },
+        {
+          "path": "code/interval_verify.py",
+          "bytes": 7413,
+          "sha256": "35cbdec4dba4889a113fd59cc605313b7b1fa22ec6e8307a76404e5cb0153cc6"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 61,
+          "sha256": "6a2df09085f2c1896c08d6b6712f4f1e47236da43405a69a320cf040e6a284d5"
+        },
+        {
+          "path": "results/v2/environment.json",
+          "bytes": 519,
+          "sha256": "604d362dae5ce6447a8f8d6eaa35059adb790466f884b713471f1ac0babbc985"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "results/v2/interval_equilibrium.txt",
+          "bytes": 247,
+          "sha256": "2b025c41ba5482334223dd2f390bfb481178f7d4c768b055c98df8c551348668"
+        },
+        {
+          "path": "results/v2/interval_equilibrium.json",
+          "bytes": 15856,
+          "sha256": "a3abea97b56c6ff87c368a6ebd066d89521dacdcd8d95e3559f278f9c66e9714"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "PC-006029",
+  "no": 6029,
+  "title": "Zero-transfer Coulomb terms in the dynamic first-harmonic cubic RPA response",
+  "summary": "Consider a neutral homogeneous electron gas at finite temperature and fixed particle number, driven by a weak traveling scalar potential A cos(k\u00b7r \u2212 \u03c9t) with k \u2260 0.",
+  "statement": "Consider a neutral homogeneous electron gas at finite temperature and fixed particle number, driven by a weak traveling scalar potential A cos(k\u00b7r \u2212 \u03c9t) with k \u2260 0. Define \u03c7^(1,3)(k,\u03c9) as the retarded coefficient of A\u00b3 at the fundamental Fourier component. In the time-dependent Hartree random-phase approximation (RPA), the three permutations of inputs (q,q,\u2212q), with q = (k,\u03c9), produce intermediate zero-transfer channels containing V(Q)/[1\u2212V(Q)L_0(Q)], where V(Q) is the Fourier Coulomb interaction and L_0 is the ideal linear response at transfer Q. Derive the neutral fixed-number prescription for these channels from the Green\u2019s-function equations. Compare the prescription to the limit of distinct input four-vectors whose intermediate transfer tends to zero, specifying the order of the spatial, frequency and retarded limits. Obtain the resulting first-harmonic response in terms of regularized ideal kernels for external arguments away from independent response resonances, and relate its static limit to the fixed-number RPA result.",
+  "field": "condensed_matter",
+  "sub": "other",
+  "also": [
+    "statistical",
+    "plasma",
+    "mathematical_physics"
+  ],
+  "tags": [
+    "nonlinear density response",
+    "random phase approximation",
+    "uniform electron gas",
+    "thermodynamic Green's functions",
+    "infrared Coulomb cancellation"
+  ],
+  "type": "conjecture",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2024,
+  "evidence": "E2",
+  "tier": "research_frontier",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "title": "Green's function perspective on the nonlinear density response of quantum many-body systems",
+      "venue": "J. Stat. Phys.",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2410.01845",
+      "role": "posed"
+    },
+    {
+      "title": "Generalized density functional theory framework for the non-linear density response of quantum many-body systems",
+      "venue": "Phys. Rev. B 113, 125115 (2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2512.07457",
+      "role": "progress"
+    },
+    {
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2609.29257",
+      "role": "progress"
+    },
+    {
+      "title": "Reweighting Estimators for Density Response in Path Integral Monte Carlo: Applications to linear, nonlinear and cross-species density response",
+      "venue": "J. Chem. Phys. 165, 044113 (2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2604.15934",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert"
+}

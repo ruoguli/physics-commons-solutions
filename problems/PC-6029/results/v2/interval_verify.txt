@@ -1,0 +1,6 @@
+positive_frequency eta=0.0009375  ideal error <= [0.0001711857 +/- 1.51e-12]  Hartree error <= [0.001253169 +/- 1.52e-10]  cascade <= [1.504306e-7 +/- 3.57e-14]
+negative_frequency eta=0.0009375  ideal error <= [0.0001711857 +/- 1.51e-12]  Hartree error <= [0.001253169 +/- 1.52e-10]  cascade <= [1.504306e-7 +/- 3.57e-14]
+zero_frequency eta=0.0009375  ideal error <= [2.605849e-5 +/- 3.21e-12]  Hartree error <= [0.001521316 +/- 3.14e-10]  cascade <= [2.836110e-5 +/- 3.78e-12]
+larger_mass_and_spin eta=0.0009375  ideal error <= [0.0007816943 +/- 4.20e-12]  Hartree error <= [0.005757016 +/- 3.84e-10]  cascade <= [1.732240e-6 +/- 2.63e-14]
+lower_temperature eta=0.0009375  ideal error <= [0.001624460 +/- 1.78e-10]  Hartree error <= [0.001583897 +/- 1.36e-10]  cascade <= [1.738319e-8 +/- 1.30e-15]
+PASS: 5 parameter sets, 7 rates each, two contours
