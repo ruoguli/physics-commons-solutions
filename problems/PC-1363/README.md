@@ -9,8 +9,12 @@ The **unchanged official checker accepts the complete registered theorem**:
 This is a local machine-checked solution of the registered finite-state,
 reversible, two-stage, positive-total-variation-tolerance statement. The checker
 compared the theorem and its definitions with the fixed challenge and replayed the
-exported proof through the Lean kernel. Physics Commons expert review, novelty
-assessment and public acceptance have not taken place. No solution issue has been submitted.
+exported proof through the Lean kernel.
+
+The result was filed on December 5, 2026. The Physics Commons checker accepted
+the submission at L4 with score 1 in a fresh run on December 6. The expert
+decision is pending. [Issue #237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237) ·
+[Hosted checker verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/237#issuecomment-7454450345)
 
 Contributor: **Ruogu Li | DEEPCURVE | ruoguli | solver**.
 AI assistance and software are documented in the work log.
@@ -54,9 +58,10 @@ Read [the complete derivation](analysis/solution.md) or
 
 ## Additional checks and example
 
-The written proof establishes that opposite-temperature preparation cannot reduce
-TV distance to the target at the switch itself. It gives no-speedup results for
-all two-state systems and for a reset-type target generator in any dimension.
+For positive initial TV distance, the written proof shows that a positive hold
+in the opposite-temperature bath leaves the switching state farther from the
+target. It also gives no-speedup results for all two-state systems and for a
+reset-type target generator in any dimension.
 
 An exact rational certificate supplies a three-state cooling example. At tolerance
 `0.005`, auxiliary duration `0.04`, and total time `1.6`, the direct distance lies
@@ -126,6 +131,6 @@ imports; the corrected bundle passed without changing the target or verifier.
 OpenRSI's participation instructions and PC-1363 record; the official PC-001363
 task and Lean target; arXiv:2502.01758v3, especially Section 8.1.1; and the
 openai/math README, manuscript catalogue and Lean README. No manuscript result
-from openai/math is needed. The proof and work log record precise source locations.
-All mathematics beyond the formal target is identified in the written proof;
-expert acceptance and public credit are not claimed.
+from openai/math is needed. Section 9 of the derivation compares the elapsed-time
+criterion, finite cutoff, and strong Pontus–Mpemba class with this Gibbs setting.
+[Nava and Egger, arXiv:2505.14622v2](https://arxiv.org/abs/2505.14622v2)

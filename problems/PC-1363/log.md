@@ -60,3 +60,9 @@
 - SUCCESS: corrected single-file submission passed the unchanged official comparator, including sandboxed leanchecker replay. Verdict: {"valid": true, "level": "A", "milestone": "L4", "score": 1, "message": "accepted 1/1: ['speedup_iff_threshold_midpoint']; time all:526s"}.
 - Final accepted submission SHA-256: 64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58. Exact example certificate rerun successfully. Static audit confirms official definition prefix, target signature, unmodified checker/challenge, source hashes and absence of unproved/bypass constructs.
 - The official target, full written explanation, tolerance edge cases, reproducible exact example, code, logs and review materials are complete locally. Public posting, contributor identities/consent, and later Physics Commons expert/novelty review remain separate and have not been represented as complete.
+
+## 2026-12-06
+
+- The solution was filed as Physics Commons issue #237 on December 5. The hosted checker accepted `speedup_iff_threshold_midpoint` at L4 with score 1 on December 6. [Issue and checker verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/237#issuecomment-7454450345)
+- Revised the written proof in response to the requested changes. Section 9 compares Nava and Egger's elapsed-time definition, cutoff, and strong Pontus–Mpemba class with the finite midpoint test. Section 6 now proves the strict switching-distance inequality and positive initial right derivative. Section 7 labels the three truncation orders individually. [Revision request](https://github.com/OpenRSI-Foundation/physics-commons/issues/237#issuecomment-7455728866) · [Nava and Egger](https://arxiv.org/abs/2505.14622v2)
+- Reran the rational certificate. The direct, auxiliary, and final orders were 1021, 84, and 998, and the TV intervals matched the original certificate. The certified Lean file matched the filed proof byte for byte.

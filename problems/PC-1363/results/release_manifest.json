@@ -10,13 +10,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 5906,
-      "sha256": "344ba9fbd2169f1f5487b5053890628e08422260d631193f3d8f63ffcafd0df2"
+      "bytes": 6211,
+      "sha256": "9d762bef12618f75b3e6fbe9e3acf23ae0e3f454a12475a5284ca739aeeee521"
     },
     {
       "path": "analysis/solution.md",
-      "bytes": 26381,
-      "sha256": "7952403c019a40b59a5062c987ef6c1e701e570c91d21bef8b46ad2050d5fe4a"
+      "bytes": 28473,
+      "sha256": "de1ce566dca493789a6bb18cf3afedf93718f90d08f0a18871cacb79895b6969"
     },
     {
       "path": "check_output.txt",
@@ -65,8 +65,8 @@
     },
     {
       "path": "log.md",
-      "bytes": 11655,
-      "sha256": "da2a3b051930af89eacd04795573203766d50d231bfbb1aa1d9e82b50493d2f0"
+      "bytes": 12694,
+      "sha256": "6d0e5560338b8691ebeadf8f7f273fc01a8b6f1796dc02569238a4cac7f4da0a"
     },
     {
       "path": "problem.json",

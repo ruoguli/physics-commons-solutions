@@ -1,19 +1,22 @@
 # PC-1363: a finite necessary-and-sufficient test for two-stage thermal acceleration
 
-**Status (2026-12-05):** the unchanged official checker accepts the full registered
-Lean theorem `speedup_iff_threshold_midpoint`: `valid=true`, level `A`, milestone
-`L4`, score `1`, with all one of one target theorems accepted after 526 seconds.
-The comparator checked the exact statement and definitions and replayed the
-exported proof through the kernel. The only axioms are `propext`,
-`Classical.choice`, and `Quot.sound`. The accepted file and its checksum are
-recorded in `submission/Solution.lean` and `results/submission_manifest.json`.
+**Status (2026-12-06).** The original local checker accepted the full registered
+Lean theorem `speedup_iff_threshold_midpoint` at level `A`, milestone `L4`,
+and score `1` in 526 seconds. The comparator checked the exact statement and
+definitions and replayed the exported proof through the kernel. The only axioms
+are `propext`, `Classical.choice`, and `Quot.sound`. The accepted file and its
+checksum are recorded in `submission/Solution.lean` and
+`results/submission_manifest.json`.
 
 The result solves the stated finite-state, reversible, two-stage problem at
 positive TV tolerances below initial distance. Other tolerances are addressed
-in Section 8. This is local machine verification, not a claim of Physics Commons
-expert acceptance or confirmed publication priority. No public submission has
-been made. Unrestricted time-dependent control and continuous-state versions
-are outside the statement proved here.
+in Section 8. The result was filed on December 5, 2026, and the Physics Commons
+checker returned `valid=true`, `L4`, and score `1` on December 6. The expert
+decision is pending. [Issue #237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237) ·
+[Hosted checker verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/237#issuecomment-7454450345)
+
+Unrestricted time-dependent control and continuous-state versions are outside
+the statement proved here.
 
 ## 1. Statement and convention
 
@@ -380,11 +383,14 @@ the prescribed temperature ordering,
  d(e^{\tau L_a}p_i)\geq d_0\quad\text{for every }\tau\geq0. \tag{9}
 \]
 
+When `d_0>0`, the inequality is strict for `τ>0` and the right derivative at
+`τ=0` is positive.
+
 Proof: put `K=exp(τL_a)`, `f_i=p_i(i)/π_a(i)`, and
 `w_{ij}=K_{ij}π_a(j)=w_{ji}`. Let `S={i:p_f(i)>p_i(i)}`. For cooling, `S` is a
 lower energy set and `f` decreases with energy, since `β_a<β_i<β_f`. For
 heating, `S` is an upper energy set and `f` increases with energy, since
-`β_a>β_i>β_f`. In either case `f_i≥f_j` whenever `i∈S` and `j∉S`. Detailed
+`β_a>β_i>β_f`. In either case `f_i>f_j` whenever `i∈S` and `j∉S`. Detailed
 balance and stationarity give
 
 \[
@@ -399,11 +405,20 @@ Therefore
           \geq p_f(S)-p_i(S)=d_0.
 \]
 
-This proof covers energy degeneracies. If `d_0>0` and `τ>0`, positivity of `K`
-in fact makes the inequality strict, though weak inequality is all that is
-needed here. It explains how an eventual speedup can coexist with a worse
-state at the switching instant: the preparation changes which modes must
-relax under the target bath.
+If `d_0>0`, the cut `S` is nonempty and proper. Positivity of `K` for `τ>0`
+then makes (9) strict. The target distance is a sum of absolute values of
+analytic coordinates, so it has a right derivative at `τ=0`. The event-mass
+lower bound agrees with the distance at zero. Differentiating that bound gives
+the following estimate, in which irreducibility supplies a positive rate
+across the cut.
+
+\[
+ \left.\frac{d}{d\tau}d(e^{\tau L_a}p_i)\right|_{\tau=0^+}
+ \geq \sum_{i\in S,\,j\notin S}(L_a)_{ij}\pi_a(j)(f_i-f_j)>0.
+\]
+
+The preparation can still accelerate the full protocol by changing the weights
+of the relaxation modes under the target bath.
 
 **Corollary (reset target generator).** If
 
@@ -491,10 +506,15 @@ omitted weight. For `K+2>x`, the scalar exponential tail obeys
 The TV approximation error is therefore at most `R_K/A_K`, an exact rational
 bound. For the composition, the auxiliary error propagates without increase
 under the final stochastic semigroup, and the two truncation errors add.
-The certificate uses `K=1021` for the direct stage and `K=84,998` for the two
-stages, with total errors below `10^-30`. It verifies the displayed simple
-rational inequalities before emitting decimal enclosing intervals. This is
-an independent mathematical certificate, not the official Physics Commons checker.
+The uniformization truncation orders are
+
+- Direct run: `K=1021`.
+- Auxiliary stage: `K=84`.
+- Final target stage: `K=998`.
+
+The direct and composed runs each have a total TV error below `10^-30`.
+The certificate verifies the displayed rational inequalities before emitting
+decimal enclosing intervals. It is checked separately from the Lean theorem.
 
 ## 8. Remaining tolerances and scope
 
@@ -524,6 +544,26 @@ specified TV tolerance, counting the auxiliary stage. Its listed checker scope
 is a finite test per allowed bath for positive tolerances below initial distance.
 The theorem above directly addresses that public scope.
 
+Nava and Egger define the Pontus–Mpemba effect by the elapsed-time inequality
+`t_SI + t_IF < t_SF` and use a small positive distance cutoff to define completion.
+In our notation the three times are `τ`, `h_f(exp(τL_a)p_i)`, and `D`. Their
+quantum trace distance reduces to classical TV on diagonal probability states.
+For any prescribed `0<ε<d_0`, strict target contraction and continuity give
+the equivalent test `F_a(τ)<ε` at the direct deadline. A faster protocol must
+have `τ<D`. For each allowed bath, reversibility gives a real-exponential
+representation on `[0,D]`, and coordinate and threshold roots yield the
+midpoint test with at most `1+(1+n^3)(1+n^2)` cuts.
+[Nava and Egger, *Phys. Rev. Lett.* **135**, 140404 (2025), arXiv:2505.14622v2](https://arxiv.org/abs/2505.14622v2)
+
+Their strong class features a switch farther from the target than the initial
+state. Their Eq. (5) describes an auxiliary trajectory that initially moves away
+from the target. Section 6 proves both distance properties for the allowed Gibbs
+ordering, so any speedup in our setting, including the certified three-state
+example, realizes that strong class. The outward lemma establishes the distance
+properties of preparation. The bounded midpoint test decides whether the ensuing
+target relaxation saves enough time to pay for the preparation.
+[Nava and Egger, Eq. (5) and the classification following Eq. (7)](https://arxiv.org/html/2505.14622v2)
+
 The cited review, arXiv:2502.01758v3, Section 8.1.1, discusses preheating and
 precooling and explains the distinction between slow-mode optimization and
 practical elapsed-time improvement. Reference 65 is A. Gal and O. Raz,
@@ -538,21 +578,22 @@ Sources actually opened:
 - Participation instructions: `https://openrsi.foundation/openrsi-physics/join.txt`
 - Problem record: `https://openrsi.foundation/openrsi-physics/data/commons_founding.json`
 - Listed review: `https://arxiv.org/html/2502.01758v3`, especially Section 8.1.1.
+- Pontus–Mpemba definition and classification: `https://arxiv.org/html/2505.14622v2`.
 - Mathematical tool survey: `https://github.com/openai/math`, using its raw
   README, CONTENTS and Lean README. No result from that collection is needed.
 - Public package metadata: `https://huggingface.co/api/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/main/tasks/PC-001363?recursive=true`
 - GitHub issue search for `PC-1363` in `OpenRSI-Foundation/physics-commons`:
-  zero matches in the query performed on 2026-12-05; this is not a comprehensive
-  novelty determination.
+  zero matches in the pre-submission query on 2026-12-05. The present submission
+  is publicly recorded in issue #237.
 
 The initial unauthenticated package requests returned HTTP 401. A subsequent
 request using the configured Hugging Face credentials succeeded. We have now
 read `environment/task/task.md`, `Challenge.lean`, the verifier and its environment
 specification. No additional source restrictions are imposed. Section 4.6 proves
 the exact mathematical threshold-midpoint statement. Its full Lean formalization
-passes the official comparator with the permitted axioms (L4, score 1). The required environment is Lean
-4.35.0 with the package-pinned Mathlib and Physlib revisions. No public submission
-or credit consent has been made.
+passes the official comparator with the permitted axioms (L4, score 1). The
+required environment is Lean 4.35.0 with the package-pinned Mathlib and Physlib
+revisions.
 
 ### Formal proof organization
 
