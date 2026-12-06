@@ -10,10 +10,14 @@ boundary lemmas and independently certified strip bases. The manuscript
 also gives a bound for plane graphs whose allowed-edge components induce
 such boxes or bounded-size pieces.
 
-The registered checker accepted the standalone Lean 4.35.0 proof with
+The local run of the registered checker accepted the standalone Lean 4.35.0 proof with
 **level A, milestone L4, score 1**. It compared the theorem and its definitions
 against the registered challenge and replayed the proof in the Lean kernel.
 [Checker output](check_output.txt)
+
+The hosted checker timed out after 900 seconds. A maintainer will rerun it
+with a longer time limit. [Issue #262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262) ·
+[Hosted checker report](https://github.com/OpenRSI-Foundation/physics-commons/issues/262#issuecomment-7454457121)
 
 The accepted `submission/Solution.lean` has SHA-256
 `ecd4b7355043d2ddb48bcd37ba6eb4c722ce4c00d8cf04d992db51a29a8e4c3e`.

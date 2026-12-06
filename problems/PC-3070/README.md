@@ -50,7 +50,9 @@ All 602 rational primal/dual certificates, 602 generic SciPy LP comparisons, and
 - `scripts/` and `results/`: reproducibility code and evidence.
 - `log.md`: work log, including failed attempts and environment repair.
 
-No solution issue has been submitted. The repository index records the public review status. Local checker acceptance does not constitute expert review or a priority claim.
+Physics Commons accepted the submission with Machine-verified status after its
+hosted checker returned L4 and score 1. [Issue #236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236) ·
+[Acceptance notice](https://github.com/OpenRSI-Foundation/physics-commons/issues/236#issuecomment-7454900394)
 
 ## Sources
 

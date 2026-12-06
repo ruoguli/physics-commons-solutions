@@ -47,8 +47,8 @@
         "verdict_file": "PC-3070/check_output.txt"
       },
       "public_review": {
-        "status": "not_submitted",
-        "issue_url": null
+        "status": "accepted",
+        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/236"
       }
     },
     {
@@ -72,8 +72,8 @@
         "default_wrapper_pass_verified": false
       },
       "public_review": {
-        "status": "not_submitted",
-        "issue_url": null
+        "status": "under_review",
+        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/262"
       }
     }
   ]
