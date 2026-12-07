@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "scope": "Numerical checks of finite orbital examples and cube energy.",
+  "orbital_checks": [
+    {
+      "cells": 2,
+      "epsilon": 0.125,
+      "max_gram_error": 5.204170427930421e-18,
+      "mass": 2.0,
+      "total_variation": 6.000000000000001,
+      "interface_kinetic_excess": 98.6960440108936,
+      "expected_interface_kinetic_excess": 98.69604401089359,
+      "max_core_density_error": 0.0
+    },
+    {
+      "cells": 4,
+      "epsilon": 0.0625,
+      "max_gram_error": 1.3010426069826053e-18,
+      "mass": 4.0,
+      "total_variation": 6.000000000000002,
+      "interface_kinetic_excess": 197.3920880217872,
+      "expected_interface_kinetic_excess": 197.39208802178717,
+      "max_core_density_error": 0.0
+    },
+    {
+      "cells": 9,
+      "epsilon": 0.027777777777777776,
+      "max_gram_error": 3.3306690738754696e-16,
+      "mass": 9.0,
+      "total_variation": 5.999999999999858,
+      "interface_kinetic_excess": 444.13219804902104,
+      "expected_interface_kinetic_excess": 444.13219804902116,
+      "max_core_density_error": 0.0
+    }
+  ],
+  "cube_energy_estimates": {
+    "2048": 0.9411563221948303,
+    "4096": 0.9411563221948275,
+    "8192": 0.9411563221948303
+  },
+  "analytic_cube_lower_bound": 0.9400837347335202,
+  "dirac_q1": 0.9305257363491,
+  "analytic_lower_gap_at_q1": 0.009557998384420285,
+  "script_sha256": "10b04da972719507f967dbbb9a522ef4586913dafa46c8d849269b2c065b8314"
+}

@@ -23,6 +23,7 @@ Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 | [PC-3070](problems/PC-3070/) | A flux-law obstruction on the three-vertex path | [PDF](problems/PC-3070/paper/PC-3070_flux_law_obstruction.pdf) · [TeX](problems/PC-3070/paper/PC-3070_flux_law_obstruction.tex) · [MD](problems/PC-3070/manuscript.md) | Original checker valid=true, L4 | Accepted as Machine-verified ([#236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236)) | [Not started](problems/PC-3070/extensions.md) |
 | [PC-6029](problems/PC-6029/) | Population poles in the collisionless first-harmonic cubic RPA response | [PDF](problems/PC-6029/paper/PC-6029_cubic_response.pdf) · [TeX](problems/PC-6029/paper/PC-6029_cubic_response.tex) · [MD](problems/PC-6029/analysis.md) | Analytic derivation and 35 reproduced continuum interval checks | Accepted as AI-checked ([#273](https://github.com/OpenRSI-Foundation/physics-commons/issues/273)) | [Not started](problems/PC-6029/extensions.md) |
 | [PC-6117](problems/PC-6117/) | Four-cycle dimer flip connectivity above the sharp cutoff of 17 vertices | [PDF](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.pdf) · [TeX](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.tex) · [MD](problems/PC-6117/manuscript.md) | Original checker L4 with an extended local timeout | Awaiting checker rerun after a 900 s timeout ([#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)) | [Not started](problems/PC-6117/extensions.md) |
+| [PC-1838](problems/PC-1838/) | Counterexample to the archived Dirac endpoint and a bound with additional kinetic control | [Counterexample](problems/PC-1838/COUNTEREXAMPLE.md) · [Corrected bound](problems/PC-1838/BOUND.md) | Written proofs and five supporting scalar lemmas checked in Lean | Not submitted | [Not started](problems/PC-1838/extensions.md) |
 
 A checker pass applies to the registered formal statement under its recorded
 definitions and assumptions. Physical interpretation, novelty, and review
@@ -71,6 +72,15 @@ problems/
     submission/Solution.lean
     check_output.txt
     log.md
+    scripts/
+    results/
+  PC-1838/
+    README.md
+    COUNTEREXAMPLE.md
+    BOUND.md
+    extensions.md
+    log.md
+    verification/
     scripts/
     results/
 ```

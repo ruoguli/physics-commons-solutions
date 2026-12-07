@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "problem": "PC-1838",
+  "problem_url": "https://openrsi.foundation/openrsi-physics/#commons/p/PC-1838",
+  "registration": {
+    "theorem": "kineticDependentLiebOxford",
+    "task_url": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/main/tasks/PC-001838",
+    "snapshot": "Files supplied in the research archive. The original dataset revision was not recorded in the archive.",
+    "archived_files": [
+      {
+        "path_in_task": "tests/verifier/statement.md",
+        "sha256": "09d78d6a524ac35ee826a4ab25e779175917cf279f6ae2902ed4be386645e05e"
+      },
+      {
+        "path_in_task": "tests/verifier/lean/Challenge.lean",
+        "sha256": "bc54a77f6478038f37f342fa3471b801cfe4c26e2a574d695ea402fe27367243"
+      }
+    ],
+    "review_date": "2026-12-07",
+    "anonymous_access_to_current_files": "HTTP 401"
+  },
+  "references": [
+    {
+      "name": "On Some Open Problems in Many-Electron Theory",
+      "url": "https://arxiv.org/abs/1406.4475",
+      "role": "Original question in Elliott H. Lieb's section"
+    },
+    {
+      "name": "General Decomposition of Radial Functions on R^n and Applications to N-Body Quantum Systems",
+      "url": "https://arxiv.org/abs/math-ph/0107011",
+      "role": "Hainzl and Seiringer's presentation of the Fefferman–de la Llave decomposition"
+    },
+    {
+      "name": "Improvement on the Lieb-Oxford Bound",
+      "url": "https://doi.org/10.1103/mqsm-pwgn",
+      "role": "Ye Li's density-only constant 1.5342, confirmed in the APS abstract"
+    },
+    {
+      "name": "Improved Lieb-Oxford bound on the indirect and exchange energies",
+      "url": "https://arxiv.org/abs/2203.12473",
+      "role": "Lewin, Lieb and Seiringer's earlier density-only constant 1.5765, Eq. (79) and Table 4"
+    }
+  ]
+}

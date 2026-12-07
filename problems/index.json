@@ -138,6 +138,37 @@
       },
       "exploration_file": "PC-6117/extensions.md",
       "exploration_status": "not_started"
+    },
+    {
+      "id": "PC-1838",
+      "title": "Kinetic concentration at the Dirac endpoint",
+      "path": "PC-1838",
+      "claim": "negative_result",
+      "scope": "Counterexample to the archived registered low-kinetic endpoint for every fixed spin multiplicity. A companion existence proof recovers Dirac exchange with additional density-weighted square-root kinetic excess control and uses a valid density-only Lieb–Oxford constant as input.",
+      "ai_tools": [
+        {
+          "name": "OpenAI Codex",
+          "model": "gpt-6.2-sol"
+        }
+      ],
+      "local_verification": {
+        "date": "2026-12-07",
+        "kind": "analytic_proofs_with_supporting_scalar_lean_checks",
+        "lean_version": "4.35.0",
+        "scalar_lemmas_replayed": 5,
+        "registered_theorem_verified": false,
+        "proof_sha256": "f48c71e60e2a4d55a916efc9a67c40798878dcb6f4a6f2a2dc862b609947e81c",
+        "evidence_file": "PC-1838/results/scalar_lean_replay.json"
+      },
+      "public_review": {
+        "status": "not_submitted"
+      },
+      "paper_files": {
+        "markdown": "PC-1838/COUNTEREXAMPLE.md",
+        "corrected_bound_markdown": "PC-1838/BOUND.md"
+      },
+      "exploration_file": "PC-1838/extensions.md",
+      "exploration_status": "not_started"
     }
   ],
   "maintainer": {

@@ -14,6 +14,7 @@
 | [PC-3070](problems/PC-3070/) | 三节点路径上的通量型代价障碍定理 | [PDF](problems/PC-3070/paper/PC-3070_flux_law_obstruction.pdf) · [TeX](problems/PC-3070/paper/PC-3070_flux_law_obstruction.tex) · [MD](problems/PC-3070/manuscript.md) | 原始检查器通过，valid=true、L4 | 已接收，Machine-verified（[#236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236)） | [尚未开展](problems/PC-3070/extensions.md) |
 | [PC-6029](problems/PC-6029/) | 无碰撞基频三阶 RPA 响应中的布居极点 | [PDF](problems/PC-6029/paper/PC-6029_cubic_response.pdf) · [TeX](problems/PC-6029/paper/PC-6029_cubic_response.tex) · [MD](problems/PC-6029/analysis.md) | 解析推导，复现 35 组连续模型区间计算 | 已接收，AI-checked（[#273](https://github.com/OpenRSI-Foundation/physics-commons/issues/273)） | [尚未开展](problems/PC-6029/extensions.md) |
 | [PC-6117](problems/PC-6117/) | 三角晶格平行四边形的四边环翻转连通性，最小整数门槛为 17 个顶点 | [PDF](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.pdf) · [TeX](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.tex) · [MD](problems/PC-6117/manuscript.md) | 原始检查器在延长本地时限后通过，获 L4 | 线上检查在 900 秒时超时，待延长时限重跑（[#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)） | [尚未开展](problems/PC-6117/extensions.md) |
+| [PC-1838](problems/PC-1838/) | 归档注册命题的 Dirac 端点反例，以及加入动能尾部控制后的修正界 | [反例](problems/PC-1838/COUNTEREXAMPLE.md) · [修正界](problems/PC-1838/BOUND.md) | 书面证明，五条支持性标量引理经 Lean 验证 | 尚未提交 | [尚未开展](problems/PC-1838/extensions.md) |
 
 检查器通过适用于其记录的定义和假设下的注册形式化定理。物理解释、新颖性及审查结论仍需要相应证据。后续探索页面记录更广泛的研究方向，这些探索目前尚未开展。
 

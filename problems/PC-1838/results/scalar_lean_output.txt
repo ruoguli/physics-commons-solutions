@@ -1,0 +1,5 @@
+'PC1838Check.cubeMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1838Check.radialMomentValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1838Check.cubeLower_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1838Check.dirac_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1838Check.scalarObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
