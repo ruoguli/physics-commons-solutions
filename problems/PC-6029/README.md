@@ -1,6 +1,6 @@
 # PC-6029 | First-harmonic cubic density response
 
-[Manuscript](analysis.md) · [Extended results and open questions](extensions.md)
+[PDF](paper/PC-6029_cubic_response.pdf) · [LaTeX](paper/PC-6029_cubic_response.tex) · [Markdown](analysis.md) · [Source bundle](paper/PC-6029_source_bundle.zip) · [Further exploration — not started](extensions.md)
 
 Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 
@@ -53,3 +53,11 @@ A relaxation law or a finite-part prescription would define a separate response
 quantity. [PC-6029](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6029)
 
 Contributor: Ruogu Li (DEEPCURVE, GitHub `ruoguli`), solver. OpenAI Codex assisted with the derivation, implementation, and reproduction.
+
+## Paper files
+
+The formal English manuscript and editable LaTeX source are in `paper/`.
+From that directory, run `python3 build_pc6029.py` with pdfLaTeX and BibTeX
+installed. The source bundle also includes the bibliography, figure generator,
+and public supplementary materials. Broader follow-up research is recorded
+as not started in [Further exploration](extensions.md).

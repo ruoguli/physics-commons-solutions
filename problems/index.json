@@ -36,7 +36,8 @@
         "markdown": "PC-1363/analysis/solution.md",
         "source_bundle": "PC-1363/paper/PC-1363_source_bundle.zip"
       },
-      "extensions_file": "PC-1363/extensions.md"
+      "exploration_file": "PC-1363/extensions.md",
+      "exploration_status": "not_started"
     },
     {
       "id": "PC-3070",
@@ -64,7 +65,8 @@
         "markdown": "PC-3070/manuscript.md",
         "source_bundle": "PC-3070/paper/PC-3070_source_bundle.zip"
       },
-      "extensions_file": "PC-3070/extensions.md"
+      "exploration_file": "PC-3070/extensions.md",
+      "exploration_status": "not_started"
     },
     {
       "id": "PC-6029",
@@ -96,9 +98,13 @@
         "decision_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/273#issuecomment-7460096276"
       },
       "paper_files": {
-        "markdown": "PC-6029/analysis.md"
+        "pdf": "PC-6029/paper/PC-6029_cubic_response.pdf",
+        "tex": "PC-6029/paper/PC-6029_cubic_response.tex",
+        "markdown": "PC-6029/analysis.md",
+        "source_bundle": "PC-6029/paper/PC-6029_source_bundle.zip"
       },
-      "extensions_file": "PC-6029/extensions.md"
+      "exploration_file": "PC-6029/extensions.md",
+      "exploration_status": "not_started"
     },
     {
       "id": "PC-6117",
@@ -125,9 +131,13 @@
         "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/262"
       },
       "paper_files": {
-        "markdown": "PC-6117/manuscript.md"
+        "pdf": "PC-6117/paper/PC-6117_four_cycle_connectivity.pdf",
+        "tex": "PC-6117/paper/PC-6117_four_cycle_connectivity.tex",
+        "markdown": "PC-6117/manuscript.md",
+        "source_bundle": "PC-6117/paper/PC-6117_source_bundle.zip"
       },
-      "extensions_file": "PC-6117/extensions.md"
+      "exploration_file": "PC-6117/extensions.md",
+      "exploration_status": "not_started"
     }
   ],
   "maintainer": {

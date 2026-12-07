@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,courier}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr,listings}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdfauthor={Ruogu Li}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small R. Li}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20},backgroundcolor=\color{black!2},xleftmargin=0.5em,xrightmargin=0.5em}
+\author{Ruogu Li\\[3pt]\normalsize DEEPCURVE\\[3pt]\normalsize\href{mailto:ruoguli96@gmail.com}{\texttt{ruoguli96@gmail.com}}}
+\date{December 7, 2026}
+\fancyhead[R]{\small Four-cycle connectivity of triangular dimers}
+\hypersetup{pdftitle={Four-cycle connectivity of triangular-lattice parallelograms with a sharp area cutoff},pdfsubject={Physics Commons PC-6117}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Ffour}{\mathcal F_4}
+\title{\LARGE\bfseries Four-cycle connectivity of triangular-lattice\protect\\ parallelograms with a sharp area cutoff}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We classify connectivity under four-edge dimer flips for open parallelograms
+of the triangular lattice. For integers $m,n\ge2$ with $mn$ even, the graph
+of perfect matchings of $\T(m,n)$ is connected under four-cycle flips exactly
+when $(m,n)$ is different from $(3,4)$, $(4,3)$, and $(4,4)$. The smallest
+integer area threshold above which connectivity always holds is therefore
+$17$, and four is the optimal uniform move-length bound. The proof reduces
+arbitrary dimensions to three finite boundary lemmas on $6\times6$ and
+$8\times6$ patches, followed by certified strip bases. We give the induction,
+explicit exceptional components, and independently replayable finite
+certificates. Local rules with exact coverage certificates bound a row-peeling
+stage by $29+33(m-6)/2$ moves for even $m\ge6$. A standalone Lean proof of
+the registered eventual-connectivity statement passes the original local
+checker with an extended timeout. We also record the scope of the argument
+for graph decompositions and an obstruction to bounds based only on degree,
+face size, and treewidth.
+\end{abstract}
+\noindent\textbf{Keywords}\quad dimers, perfect matchings, triangular lattice,
+local dynamics, finite certificates, formal verification.
+
+\section{Introduction}
+Local dimer dynamics transforms perfect matchings by switching the occupied
+and unoccupied edges of alternating cycles. Connectivity of the resulting
+state graph determines whether those moves can access every dimer covering
+compatible with the boundary. On nonbipartite planar lattices, a boundary
+normalization argument can supply this information even when a height-function
+order is unavailable. Hartarsky, Lichev, and Toninelli proved that cycles of
+length four and six connect the perfect matchings of every even-area
+triangular-lattice parallelogram with both sides at least two
+\cite[Theorem~8]{HLT2024}. They asked whether four-cycle moves alone suffice
+once the area is sufficiently large.
+
+This paper establishes the four-cycle classification for these open domains.
+The argument uses exact finite boundary statements and an induction that
+allows both side lengths to grow. Every finite statement permits all external
+matching configurations that can arise at a cut. This permits a local
+sequence to be inserted into an arbitrary large matching without disturbing
+its exterior. The final proof consists of the finite certificates together
+with this extension argument.
+
+The boundary-sweep strategy has precedents in the dimer argument of
+Hartarsky, Lichev, and Toninelli \cite[Section~6]{HLT2024} and in work of
+Emre, Jerison, and Veomett on triangular domains \cite{EJV2026}.
+R\o ising and Zhang give local generating moves for Archimedean dimer
+systems \cite{RZ2023}, and Bo\v skovi\'c studies decorated-graph classes
+\cite{Boskovic2026}. Titov reports the same small exceptions, connectivity
+through width ten, and mobility results at arbitrary width
+\cite{Titov2026}. The present proof uses independently certified bases
+through width six and the two-row sweep below. Xu's work provides additional
+context on triangular-lattice quantum dimer models, boundary sectors, and
+larger move sets \cite{Xu2026}. The result proved here concerns the explicitly
+defined open-boundary graph and its four-edge move set.
+
+\section{Graphs, moves, and the classification}
+Let $\T(m,n)$ have vertex set
+\[
+ \{0,\ldots,m-1\}\times\{0,\ldots,n-1\},
+\]
+with two vertices adjacent exactly when their difference belongs to
+\[
+ \{\pm(1,0),\ \pm(0,1),\ \pm(1,-1)\}.
+\]
+Both dimensions count vertices. A perfect matching contains exactly one
+incident matching edge at every vertex. A four-cycle flip replaces two
+opposite matching edges of a four-cycle by its other two edges. Write
+$\Ffour(G)$ for the graph whose vertices are perfect matchings of $G$ and
+whose edges are these flips.
+
+\begin{theorem}\label{thm:classification}
+For integers $m,n\ge2$ with $mn$ even,
+\[
+ \Ffour(\T(m,n))\text{ is connected}
+ \quad\Longleftrightarrow\quad
+ (m,n)\notin\{(3,4),(4,3),(4,4)\}.
+\]
+Consequently the smallest integer $A_0$ for which every such domain with
+$mn\ge A_0$ is connected is $A_0=17$. On every connected domain in this
+class, four is the smallest sufficient cycle-length bound.
+\end{theorem}
+
+The threshold is an integer threshold even though admissible domains have
+even area. The counterexample at area $16$ excludes every threshold at most
+$16$, and the classification proves connectivity at every admissible area
+at least $18$. Every domain in the theorem has at least two matchings.
+Indeed, pair consecutive vertices along an even side and flip the two
+parallel dimers in a corner $2\times2$ block. A simple graph has no even
+cycle of length less than four, which proves optimality of the move length
+in the connected cases.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{pc6117_figures/dimer_sweep.pdf}
+\caption{Left, an explicit frozen matching of $\T(3,4)$. The other panels
+show the target prepared dimers for the three sweep lemmas. Open ochre
+vertices are the permitted endpoints of matching edges that leave a patch.
+The blue dimers specify only the required target portion of a matching.
+The finite lemmas quantify over every admissible matching of the remaining
+vertices.}
+\label{fig:patches}
+\end{figure}
+
+\section{Finite boundary lemmas}\label{sec:patches}
+For an even integer $p$, define the prepared block
+\[
+ B(p)=\bigl\{\{(2i,y),(2i+1,y)\}:0\le i<p/2,\ y\in\{0,1\}\bigr\}.
+\]
+It fills the first $p$ columns in the bottom two rows with horizontal dimers.
+A boundary set $S$ represents vertices matched outside a patch. The internal
+state is a perfect matching of the patch with $S$ deleted. A flip in this
+deleted graph preserves every exterior edge when the patch is reinserted.
+
+\begin{lemma}[Finite sweep lemmas]\label{lem:finite}
+Each of the following statements holds for every subset $S$ of the indicated
+boundary and every perfect matching of the vertex-deleted patch that
+satisfies the initial requirement.
+\begin{enumerate}
+\item In $\T(6,6)$, let $S\subseteq\{(x,y):x=5\text{ or }y=5\}$.
+There is a four-flip path to a matching containing $B(4)$.
+\item In $\T(8,6)$, let
+$S\subseteq\{(x,y):x=0\text{ or }x=7\text{ or }y=5\}
+\setminus\{(0,0),(0,1)\}$.
+Every matching containing $B(4)$ reaches one containing $B(6)$.
+\item In $\T(6,6)$, let
+$S\subseteq\{(x,y):x=0\text{ or }y=5\}
+\setminus\{(0,0),(0,1)\}$.
+Every matching containing $B(4)$ reaches one containing $B(6)$.
+\end{enumerate}
+The initially prepared dimers may move during a path and are restored in
+the final state. All moves lie inside the vertex-deleted patch.
+\end{lemma}
+
+Only even-cardinality $S$ need be checked because each patch has even order.
+The two excluded vertices in the last two cases already have partners in
+$B(4)$. All other allowed boundary vertices are left unrestricted.
+Table~\ref{tab:finite} gives the independently reproduced state counts.
+The exact certificate methods proving the finite lemma are described in
+Section~\ref{sec:certificates}.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Lemma & Patch & Boundary subsets & Initial matchings & Target \\
+\midrule
+Start & $6\times6$ & 1,024 & 4,331,040 & $B(4)$ \\
+Middle & $8\times6$ & 32,768 & 115,289,919 & $B(6)$ \\
+End & $6\times6$ & 256 & 88,817 & $B(6)$ \\
+\bottomrule
+\end{tabular}
+\caption{The finite sweep statements and their exhaustive initial-state
+counts. The Middle and End rows require $B(4)$ initially.}
+\label{tab:finite}
+\end{table}
+
+\section{The two-row sweep and arbitrary dimensions}\label{sec:sweep}
+\begin{lemma}[Row peeling]\label{lem:peel}
+If $m$ is even, $m\ge6$, and $n\ge6$, every perfect matching of $\T(m,n)$
+can be transformed by four-cycle flips into a matching containing $B(m)$.
+\end{lemma}
+\begin{proof}
+Apply Start to $[0,6)\times[0,6)$. Any matching edge leaving this patch
+has its internal endpoint on its top or right boundary. Let $S$ contain
+these endpoints. The internal matching covers $36-|S|$ vertices, so
+$|S|$ is even. Lemma~\ref{lem:finite} gives $B(4)$ while retaining all
+external matching edges.
+
+Suppose $B(p)$ has been prepared, where $p$ is even and $4\le p\le m-4$.
+Apply Middle to
+\[
+ [p-4,p+4)\times[0,6).
+\]
+Its first four columns contain the local $B(4)$. Exterior partners can
+occur only across its left, right, or top sides. The two left-bottom
+vertices are already matched within $B(4)$, so their deletion is excluded
+as required by Middle. The resulting path restores the four prepared
+columns in the patch and prepares two more. Prepared dimers outside the
+patch remain fixed, and the global endpoint contains $B(p+2)$.
+
+After $(m-6)/2$ Middle steps, the prepared block is $B(m-2)$. For $m=6$
+this number is zero. Apply End to
+\[
+ [m-6,m)\times[0,6).
+\]
+Its right side is the domain boundary, and its possible exterior partners
+lie precisely on the allowed left or top sides. Its initial matching
+contains local $B(4)$. End prepares the final two columns, giving $B(m)$.
+At every step the patch path extends to a perfect matching of the full
+domain, since the deleted vertices and all exterior matching edges are fixed.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:classification}]
+Coordinate exchange $(x,y)\mapsto(y,x)$ preserves the adjacency rule and
+allows an even side to be placed horizontally. The strip result in
+Section~\ref{sec:strips} handles the cases with an even side of length two
+or four, as well as any remaining domain whose other side is at most five.
+In every other case, Lemma~\ref{lem:peel} applies.
+
+Once $B(m)$ has been prepared, no matching edge crosses from the bottom
+two rows to the remaining vertices. Delete those rows, obtaining a
+translated copy of $\T(m,n-2)$ with a perfect matching. Repeat until the
+remaining height is $b=4$ or $5$, of the same parity as $n$.
+The strip theorem connects every matching of $\T(m,b)$, with even $m\ge6$,
+to a fixed reference matching. Together with the prepared rows, this gives
+a common reference matching for every initial state of $\T(m,n)$.
+Reversing one path and concatenating it with another proves connectivity.
+\end{proof}
+
+\section{Strip bases and their finite-to-infinite proof}\label{sec:strips}
+For a strip $\T(w,n)$, call the sets with fixed second coordinate its
+columns. Let the last column of $\T(w,L)$ be the boundary set, and let
+\[
+ J=\bigl\{\{(r,0),(r,1)\}:0\le r<w\bigr\}.
+\]
+The window has the peeling property if every matching of
+$\T(w,L)-S$, for every allowed subset $S$ of its last column, can be
+transformed into a matching containing $J$.
+
+\begin{lemma}[Strip induction]\label{lem:strip}
+Suppose the window $(w,L)$ has the peeling property, $N\ge2$, and
+$L\le N+2$. Suppose also that $\Ffour(\T(w,b))$ is connected for every
+$b\in\{N,N+1\}$ with $wb$ even. Then it is connected for every $n\ge N$
+with $wn$ even.
+\end{lemma}
+\begin{proof}
+Restrict an arbitrary matching to its first $L$ columns. Since every edge
+changes the column coordinate by at most one, all endpoints of edges
+leaving the window lie on its last column. Deleting those endpoints gives
+one of the certified boundary cases. Its path prepares $J$, with all
+exterior matching edges fixed. Delete the first two columns and obtain a
+matching on $\T(w,n-2)$. Induction within each admissible parity class,
+starting from $N$ or $N+1$, reaches a fixed reference matching.
+The inequality $L\le N+2$ ensures the window exists at each non-base step.
+\end{proof}
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$w$ & $L$ & $N$ & Boundary subsets & Window matchings & $D$ \\
+\midrule
+3 & 6 & 6 & 4 & 204 & 7 \\
+4 & 7 & 5 & 8 & 10,293 & 13 \\
+5 & 6 & 4 & 16 & 37,011 & 17 \\
+6 & 5 & 3 & 32 & 56,568 & 18 \\
+\bottomrule
+\end{tabular}
+\caption{Certified strip windows. The distance $D$ is the largest recorded
+number of four-cycle flips needed to reach a matching containing $J$.}
+\label{tab:strips}
+\end{table}
+
+The window checks are in Table~\ref{tab:strips}. The connected bases
+$(w,b)$ are $(3,6)$, $(4,5)$, $(4,6)$, $(5,4)$, $(6,3)$, and $(6,4)$.
+Their numbers of perfect matchings are respectively $85$, $203$, $749$,
+$203$, $85$, and $749$. Their maximum recorded distances to the chosen
+base matching are $15$, $17$, $16$, $17$, $15$, and $18$.
+The full strip certificate covers $60$ boundary cases and six base cases,
+with $106{,}150$ perfect matchings in total.
+
+Width two has a direct proof. At $(0,0)$ the matching edge joins either
+$(1,0)$ or $(0,1)$. In the latter case $(1,0)$ must join $(1,1)$, since
+its other neighbors have already been used. Removing the first column
+or the first two columns repeats this argument. Every matching therefore
+consists of single cross-strip dimers and pairs of along-strip dimers.
+Flip each parallel pair to cross-strip dimers to reach a common matching.
+
+For width three, the remaining admissible length below $N=6$ is four.
+For width four the remaining lengths are three and four. These are the
+exceptions in Section~\ref{sec:exceptions}. Widths five and six leave
+only the length-two cases, which follow by transposition. This proves
+the complete strip classification required by the sweep.
+
+The certificate also gives constructive diameter bounds. If the terminal
+base length is $b$ and its reference distance is at most $R$, each matching
+reaches a common reference within $D(n-b)/2+R$ flips. The diameter is at
+most $D(n-b)+2R$. These bounds concern the number of moves, while every
+move itself always has length four.
+
+\section{Exceptional components and sharpness}\label{sec:exceptions}
+Number the vertices of $\T(3,4)$ by $x+3y$. The perfect matching
+\[
+ \{(0,1),(2,4),(3,6),(5,8),(7,9),(10,11)\}
+\]
+is frozen. Testing both alternative pairings for each pair of its dimers
+shows that neither is a legal four-flip. A distinct matching exists by
+pairing consecutive vertices along the length-four side. This example,
+also present in \cite[Figure~1(c)]{HLT2024}, gives the $3\times4$
+exception, and coordinate exchange gives $4\times3$.
+
+For $\T(4,4)$, use the numbering $x+4y$. Fix the five common edges
+\[
+ (0,1),\ (4,8),\ (9,12),\ (11,15),\ (13,14).
+\]
+Complete them in the three ways listed in Table~\ref{tab:exception}.
+Testing the two other pairings on the endpoints of every pair of
+matching edges gives exactly the transitions in its last column.
+Thus the three matchings form a closed component. The all-horizontal
+reference matching belongs to another component.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lll}
+\toprule
+State & Remaining edges & Adjacent states \\
+\midrule
+$A$ & $(2,5),(3,6),(7,10)$ & $B,C$ \\
+$B$ & $(2,3),(5,6),(7,10)$ & $A$ \\
+$C$ & $(2,5),(3,7),(6,10)$ & $A$ \\
+\bottomrule
+\end{tabular}
+\caption{An isolated three-state component of the four-cycle graph on
+$\T(4,4)$. Its five common dimers are listed in the text.}
+\label{tab:exception}
+\end{table}
+
+Independent complete enumeration gives $15$ matchings and component sizes
+$1,14$ on $\T(3,4)$, and $56$ matchings with component sizes $3,3,50$ on
+$\T(4,4)$. The explicit closed components prove the obstruction. Together
+with the sweep and strip classification, they complete
+Theorem~\ref{thm:classification}.
+
+\section{Finite certificates and formal verification}\label{sec:certificates}
+\subsection{Exhaustive enumeration and strip trees}
+For each boundary subset, an enumerator fixes the required prepared edges
+and recursively chooses a partner for the first remaining vertex.
+Each perfect matching follows one unique recursion branch. A search of
+legal flips establishes reachability of a target or a previously certified
+component. Every visited matching then inherits a valid route to that
+target. A second program uses partner arrays, reverses the vertex order,
+and constructs flips by checking pair rewiring directly. Its counts agree
+with Table~\ref{tab:finite}.
+
+The strip certificate explicitly records every matching, a parent, and a
+nonnegative integer rank. Its independent verifier rebuilds the graph and
+checks validity and distinctness. It also compares the number of listed
+matchings with the exact recurrence
+\[
+ P(U)=\sum_{v\in N(u)\cap U}P(U\setminus\{u,v\}),
+ \qquad P(\varnothing)=1,
+\]
+for any chosen $u\in U$. Equality of the counts proves complete coverage.
+Every non-root parent edge must be a four-cycle flip and must decrease
+the rank by one. Every root satisfies the required prepared-edge condition
+or is the specified base matching. These checks prove every listed state
+reaches a target.
+
+\subsection{Boolean replay and explicit local rules}
+For a patch, Boolean edge variables encode partial matchings. Let $V$
+express exactly one selected edge at each internal vertex and zero or one
+at a permitted boundary vertex. Let $I$ impose the initial preparation
+and $T$ the target. Starting from $R=T$, update for each four-cycle $Q$
+by
+\[
+ R\longleftarrow R\cup\bigl(V\cap\tau_Q^{-1}(R)\bigr),
+\]
+where $\tau_Q$ toggles its four edges. If both states satisfy $V$, the
+cycle edges alternate between occupied and unoccupied and no exterior
+selected edge meets a cycle vertex. The update therefore adds exactly
+states with a legal path into the previous reachable set. The deleted
+boundary set is preserved by each move. An independently implemented
+ordered binary decision diagram replays the updates and checks $I\subseteq R$.
+
+Explicit local rules reduce the proof size further. Each rule specifies a
+partial matching and a finite flip path on its vertex support. The path
+ends with the required dimers, so it extends to every full matching that
+contains the specified initial partial matching. A conjunctive normal form
+formula describes initial states covered by none of the rules. Reverse unit
+propagation certificates prove these formulas unsatisfiable. The independent
+verifier checks each path and every coverage step.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Patch & Local rules & Maximum path length & RUP steps \\
+\midrule
+Start & 2,678 & 27 & 807 \\
+Middle & 1,187 & 33 & 910 \\
+End & 6 & 2 & 24 \\
+\bottomrule
+\end{tabular}
+\caption{Recorded exact local-rule certificate sizes and replay counts.}
+\label{tab:rules}
+\end{table}
+
+The rule bounds give a row-peeling path of length at most
+\[
+ 27+33\frac{m-6}{2}+2=29+33\frac{m-6}{2}.
+\]
+Repeating the row step and using the strip bounds gives a constructive
+upper bound on full-domain flip distances. The finite lemmas and induction
+establish the classification independently of any sampling of large domains.
+
+\subsection{The registered Lean theorem}
+The standalone file \texttt{Solution.lean} proves the registered eventual
+connectivity target with witness $17$. It uses explicit local rules and
+kernel-checked coverage refutations for the required finite cases.
+The reported axioms are \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The original local comparator checked the target
+and definitions against the challenge and replayed the proof in the Lean
+kernel. The recorded verdict is level A, milestone L4, score one, with a
+runtime of $3{,}085$ seconds under a $10{,}800$-second local timeout
+\cite{Li6117Artifact}. The stronger written classification also includes
+the explicit exceptions and optimality argument above.
+
+As recorded on December 7, 2026, the hosted run in issue 262 had stopped
+at $900$ seconds and was awaiting a maintainer rerun with a longer limit
+\cite{Li6117Issue}. The original local run and the hosted timeout are
+recorded with their respective conditions. The accepted local proof has
+SHA-256
+\begin{center}\small\ttfamily
+ ecd4b7355043d2ddb48bcd37ba6eb4c722ce\\
+ 4c00d8cf04d992db51a29a8e4c3e.
+\end{center}
+The line break is typographical.
+
+\section{Structural scope and discussion}
+The theorem provides a uniform cycle-length bound for open triangular
+parallelograms. It addresses connectivity of the state space. Quantitative
+mixing rates require further estimates on the dynamics. The finite
+certificates also show how domain geometry can enter a proof through
+boundary conditions instead of a global enumeration.
+
+A consequence for assembled plane graphs follows from allowed edges.
+An edge is allowed when it occurs in some perfect matching. Let $H$ be the
+spanning graph of all allowed edges. Suppose each component with vertex set
+$C$ induces in $G[C]$ either one of the connected parallelogram cases or a
+graph on at most $B$ vertices. Every matching restricts independently to
+these pieces. Every alternating-cycle flip lies within one component of
+$H$, because its edges occur in its endpoint matchings. Conversely any
+piecewise flip extends to $G$. Thus the full flip graph is the Cartesian
+product of the piece flip graphs. On a piece of size at most $B$, the
+symmetric difference of two matchings decomposes into alternating even
+cycles of length at most $2\lfloor B/2\rfloor$. It follows that
+\[
+ k=\max\{4,2\lfloor B/2\rfloor\}
+\]
+suffices for the assembled graph. Appendix~\ref{app:obstruction} gives a
+family showing that several familiar local graph bounds still permit
+arbitrarily long necessary flips.
+
+The possible connections to equilibration, sampling, and quantum dimer
+models motivate broader future research. The present work supplies a
+specific connectivity classification, explicit obstructions, and verifiable
+finite data for that purpose.
+
+\section*{Data and code availability}
+The manuscript derives from the public proof and certificates at the pinned
+repository revision in Ref.~\cite{Li6117Artifact}. The accompanying source
+bundle includes the manuscript, bibliography, figure-generation code, and
+public supplementary proof materials. The figure generator independently
+checks the frozen matching displayed in Figure~\ref{fig:patches}.
+The restricted official task package is obtained separately by authorized
+users. The principal independent checks, from the supplementary directory,
+are
+\begin{lstlisting}
+python3 -I scripts/verify_certificate.py
+python3 -I scripts/verify_exceptions.py
+python3 -I scripts/verify_recipes.py start middle end
+\end{lstlisting}
+These commands verify the finite evidence described above. The local
+registered checker and its environment are documented in the repository.
+
+\section*{Disclosure of AI assistance}
+OpenAI Codex assisted with the mathematical argument, Lean formalization,
+certificate programs, literature checks, and manuscript preparation.
+The finite computations use Python, C++17, CUDD through \texttt{dd}, and
+CaDiCaL. The verification statements in this paper refer to the recorded
+checks of the specified artifacts.
+
+\appendix
+\section{A bounded-degree obstruction family}\label{app:obstruction}
+For every integer $q\ge3$, start with the square of the path $P_q$, with
+vertices $0,\ldots,q-1$ and edges between vertices at path distance one or
+two. It admits a maximal outerplanar embedding obtained by attaching
+vertex $j$ to the current outer edge $\{j-2,j-1\}$. Every old vertex has
+degree at most four. For each of its $q$ outer boundary edges, add a new
+vertex adjacent to both endpoints, placing the new triangle outside that
+edge. Call the result $G_q$.
+
+The new outer boundary is a cycle $C$ on $2q$ vertices, alternating old
+and new vertices. Every old vertex gains two neighbors, so
+$\Delta(G_q)\le6$. The graph is simple, 2-connected, nonbipartite, and
+maximal outerplanar, with all bounded faces triangular. The successive
+triangle construction supplies a tree decomposition of width two.
+
+The $q$ new vertices form an independent set, and each must be matched to
+an old vertex. They use all $q$ old vertices. Hence no old-to-old edge
+can occur in a perfect matching, and the allowed edges are exactly $C$.
+There are precisely two perfect matchings, the two alternating matchings
+of that cycle. Their symmetric difference has length $2q$. The flip graph
+has two isolated vertices for $k<2q$ and one edge for $k\ge2q$.
+Thus these local structural bounds permit an unbounded necessary move
+length. The proof applies to every $q\ge3$.
+
+\bibliographystyle{unsrtnat}
+\bibliography{PC-6117_references}
+\end{document}

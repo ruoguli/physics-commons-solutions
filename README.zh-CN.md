@@ -8,20 +8,20 @@
 
 [English](README.md)
 
-| 题目 | 结果 | 论文预览 | 本地验证 | 公开审查 | 扩展结论 |
+| 题目 | 结果 | 论文预览 | 本地验证 | 公开审查 | 后续探索 |
 | --- | --- | --- | --- | --- | --- |
-| [PC-1363](problems/PC-1363/) | 两阶段热化加速的必要充分有限中点判据 | [PDF](problems/PC-1363/paper/PC-1363_thermal_acceleration_revised.pdf) · [TeX](problems/PC-1363/paper/PC-1363_thermal_acceleration.tex) · [MD](problems/PC-1363/analysis/solution.md) | 原始检查器通过，valid=true、L4 | 已提交，待专家决定（[#237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237)） | [不能加速的情形与后续控制问题](problems/PC-1363/extensions.md) |
-| [PC-3070](problems/PC-3070/) | 三节点路径上的通量型代价障碍定理 | [PDF](problems/PC-3070/paper/PC-3070_flux_law_obstruction.pdf) · [TeX](problems/PC-3070/paper/PC-3070_flux_law_obstruction.tex) · [MD](problems/PC-3070/manuscript.md) | 原始检查器通过，valid=true、L4 | 已接收，Machine-verified（[#236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236)） | [通量分布不变性、误差界与控制约束](problems/PC-3070/extensions.md) |
-| [PC-6029](problems/PC-6029/) | 无碰撞基频三阶 RPA 响应中的布居极点 | [MD](problems/PC-6029/analysis.md) | 解析推导，复现 35 组连续模型区间计算 | 已接收，AI-checked（[#273](https://github.com/OpenRSI-Foundation/physics-commons/issues/273)） | [联合极限与弛豫机制问题](problems/PC-6029/extensions.md) |
-| [PC-6117](problems/PC-6117/) | 三角晶格平行四边形的四边环翻转连通性，最小整数门槛为 17 个顶点 | [MD](problems/PC-6117/manuscript.md) | 原始检查器在延长本地时限后通过，获 L4 | 线上检查在 900 秒时超时，待延长时限重跑（[#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)） | [图分解、障碍族与翻转路径界](problems/PC-6117/extensions.md) |
+| [PC-1363](problems/PC-1363/) | 两阶段热化加速的必要充分有限中点判据 | [PDF](problems/PC-1363/paper/PC-1363_thermal_acceleration_revised.pdf) · [TeX](problems/PC-1363/paper/PC-1363_thermal_acceleration.tex) · [MD](problems/PC-1363/analysis/solution.md) | 原始检查器通过，valid=true、L4 | 已提交，待专家决定（[#237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237)） | [尚未开展](problems/PC-1363/extensions.md) |
+| [PC-3070](problems/PC-3070/) | 三节点路径上的通量型代价障碍定理 | [PDF](problems/PC-3070/paper/PC-3070_flux_law_obstruction.pdf) · [TeX](problems/PC-3070/paper/PC-3070_flux_law_obstruction.tex) · [MD](problems/PC-3070/manuscript.md) | 原始检查器通过，valid=true、L4 | 已接收，Machine-verified（[#236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236)） | [尚未开展](problems/PC-3070/extensions.md) |
+| [PC-6029](problems/PC-6029/) | 无碰撞基频三阶 RPA 响应中的布居极点 | [PDF](problems/PC-6029/paper/PC-6029_cubic_response.pdf) · [TeX](problems/PC-6029/paper/PC-6029_cubic_response.tex) · [MD](problems/PC-6029/analysis.md) | 解析推导，复现 35 组连续模型区间计算 | 已接收，AI-checked（[#273](https://github.com/OpenRSI-Foundation/physics-commons/issues/273)） | [尚未开展](problems/PC-6029/extensions.md) |
+| [PC-6117](problems/PC-6117/) | 三角晶格平行四边形的四边环翻转连通性，最小整数门槛为 17 个顶点 | [PDF](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.pdf) · [TeX](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.tex) · [MD](problems/PC-6117/manuscript.md) | 原始检查器在延长本地时限后通过，获 L4 | 线上检查在 900 秒时超时，待延长时限重跑（[#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)） | [尚未开展](problems/PC-6117/extensions.md) |
 
-检查器通过适用于其记录的定义和假设下的注册形式化定理。物理解释、新颖性及审查结论仍需要相应证据。各题的扩展页面注明已有结论的依据，并列出尚待探索的问题。
+检查器通过适用于其记录的定义和假设下的注册形式化定理。物理解释、新颖性及审查结论仍需要相应证据。后续探索页面记录更广泛的研究方向，这些探索目前尚未开展。
 
 ## 管理方式
 
 - 每个问题使用 `problems/PC-题号/`，保存论文推导、检查器输入、真实验证输出、工作记录与辅助代码。
 - 根目录表格与 `problems/index.json` 记录论文入口、结果、验证和公开审查状态。
-- 各题的 `extensions.md` 保存扩展结论、证据范围和后续研究问题。
+- 各题的 `extensions.md` 保存尚未开展的广泛探索方向与研究设想。
 - 每题保留独立依赖与复现命令。原始受限任务包由复现者通过授权渠道取得。
 - 后续问题按 [贡献说明](CONTRIBUTING.md) 加入。
 

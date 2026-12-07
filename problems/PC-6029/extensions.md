@@ -1,20 +1,17 @@
-# PC-6029 extended results and further exploration
+# PC-6029 further exploration
 
-The submitted result concerns a specified collisionless switching protocol in a positive-temperature, three-dimensional parabolic electron gas. Its support consists of analytic bounds and continuum interval checks. Physics Commons accepted it with status AI-checked. [Acceptance notice](https://github.com/OpenRSI-Foundation/physics-commons/issues/273#issuecomment-7460096276)
+**Status — not started.** These are proposed directions for broader research after the current problem. They remain to be scoped and investigated.
 
-## Additional conclusions
+## Relaxation and correlations
 
-| Conclusion | Evidence and scope |
-| --- | --- |
-| The ideal cubic kernel has explicit leading and subleading population poles with a bounded remainder. | Proposition 1 gives the expansion at positive switching rate under the stated finite-temperature assumptions. [Population-pole proof](proofs/population-poles.md) |
-| A joint low-frequency limit with frequency divided by switching rate tending to a finite real value has an explicit scaled response. | Equation P13 and the surrounding bounds describe the crossover within the same projected continuum protocol. [Joint-limit argument](proofs/population-poles.md) |
-| An ordered limit through distinct nonzero static transfers recovers the fixed-number thermal response. | The order of momentum, frequency, thermodynamic, and switching limits is specified in the derivation. [Limit orders](proofs/limit-orders.md) · [Fixed-number preparation](proofs/fixed-number.md) |
+Explore conserving collision models and correlations beyond time-dependent Hartree, including how they change the interpretation of a stationary nonlinear response.
 
-## Open research questions
+## Finite-time measurements
 
-- With a specified particle-number-conserving relaxation law, which finite stationary coefficient results, and how does it depend on the relaxation rate?
-- How does a finite observation time convert the population poles into observable transient behavior?
-- How are the asymptotics modified by a different dispersion relation, spatial dimension, or the zero-temperature limit?
-- Which coupled momentum, frequency, and switching-rate limits admit uniform bounds and reproducible numerical certificates?
+Connect switching protocols to finite pulses, transient population redistribution, and observables accessible in simulations or experiments.
 
-A follow-up should specify its preparation, conserved quantities, and order of limits before comparing coefficients. [Current conventions and derivation](analysis.md)
+## Other physical regimes
+
+Investigate how dimensionality, dispersion, temperature, and material-specific band structure change the response and its relation to equilibrium measurements.
+
+Ideas, scientific questions, and collaborators are welcome. Contact Ruogu Li at [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com).

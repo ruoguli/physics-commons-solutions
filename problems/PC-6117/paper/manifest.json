@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "files": {
+    "PC-6117_four_cycle_connectivity.bbl": {
+      "bytes": 2622,
+      "sha256": "9d47f6bc5853bd2bbc01ad4a22439c01d931c2fd15132d94a0beb0e0ce6984d3"
+    },
+    "PC-6117_four_cycle_connectivity.pdf": {
+      "bytes": 200964,
+      "sha256": "1cb390b50de33508a95315e417f5b596336034bba1f9a98b65b90d12a695693d"
+    },
+    "PC-6117_four_cycle_connectivity.tex": {
+      "bytes": 26119,
+      "sha256": "dde1b667a015814099fa82293d687cdb55129d2de9aa08d812205a137929627f"
+    },
+    "PC-6117_references.bib": {
+      "bytes": 2262,
+      "sha256": "f97e2d07f739c7ac21736c1fb8cd2a081575bcd60bfd4dad0af704e3f4cb8c1a"
+    },
+    "PC-6117_source_bundle.zip": {
+      "bytes": 1718623,
+      "sha256": "14b3a784836d6a85c69e160065913f6f12e5f7cdce928aed1f38cb305b983ba9"
+    },
+    "build_pc6117.py": {
+      "bytes": 1953,
+      "sha256": "9b453091149b6733d6910bcafaa1787f1d3254ec4f9fde87e7aee914bd7e2cf8"
+    },
+    "pc6117_figures/dimer_sweep.pdf": {
+      "bytes": 26705,
+      "sha256": "0413e3339800605ea6633a351b08294581188a3ef5aaf33bc8ad9314482347b9"
+    },
+    "pc6117_figures/make_figure.py": {
+      "bytes": 2711,
+      "sha256": "0cd735dcbad736a2b97b61d48d933adf08babdabf6b80c3338b986413ca52c55"
+    }
+  }
+}

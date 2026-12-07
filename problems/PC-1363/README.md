@@ -1,6 +1,6 @@
 # PC-1363: a verified finite test for thermal acceleration
 
-[PDF](paper/PC-1363_thermal_acceleration_revised.pdf) · [LaTeX](paper/PC-1363_thermal_acceleration.tex) · [Markdown](analysis/solution.md) · [Source bundle](paper/PC-1363_source_bundle.zip) · [Extended results and open questions](extensions.md)
+[PDF](paper/PC-1363_thermal_acceleration_revised.pdf) · [LaTeX](paper/PC-1363_thermal_acceleration.tex) · [Markdown](analysis/solution.md) · [Source bundle](paper/PC-1363_source_bundle.zip) · [Further exploration — not started](extensions.md)
 
 Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 

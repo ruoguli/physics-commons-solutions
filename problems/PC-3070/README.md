@@ -1,6 +1,6 @@
 # PC-3070: formally verified obstruction for flux-law thermodynamic costs
 
-[PDF](paper/PC-3070_flux_law_obstruction.pdf) · [LaTeX](paper/PC-3070_flux_law_obstruction.tex) · [Markdown](manuscript.md) · [Source bundle](paper/PC-3070_source_bundle.zip) · [Extended results and open questions](extensions.md)
+[PDF](paper/PC-3070_flux_law_obstruction.pdf) · [LaTeX](paper/PC-3070_flux_law_obstruction.tex) · [Markdown](manuscript.md) · [Source bundle](paper/PC-3070_source_bundle.zip) · [Further exploration — not started](extensions.md)
 
 Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 

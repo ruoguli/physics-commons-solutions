@@ -1,6 +1,6 @@
 # PC-6117: four-cycle connectivity of triangular parallelograms
 
-[Manuscript](manuscript.md) · [Extended results and open questions](extensions.md)
+[PDF](paper/PC-6117_four_cycle_connectivity.pdf) · [LaTeX](paper/PC-6117_four_cycle_connectivity.tex) · [Markdown](manuscript.md) · [Source bundle](paper/PC-6117_source_bundle.zip) · [Further exploration — not started](extensions.md)
 
 Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 
@@ -92,3 +92,11 @@ Certificate verification itself does not depend on `dd` or CUDD.
 The manuscript lists the research sources and the Physics Commons materials.
 The work used OpenAI Codex, Lean, Python, C++17, CUDD via `dd`, and CaDiCaL.
 Copyright and source attribution are recorded in [LICENSE_NOTE.md](LICENSE_NOTE.md).
+
+## Paper files
+
+The formal English manuscript and editable LaTeX source are in `paper/`.
+From that directory, run `python3 build_pc6117.py` with pdfLaTeX and BibTeX
+installed. The source bundle also includes the bibliography, figure generator,
+and public supplementary materials. Broader follow-up research is recorded
+as not started in [Further exploration](extensions.md).

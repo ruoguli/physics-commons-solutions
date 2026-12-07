@@ -11,7 +11,7 @@
     {
       "path": "README.md",
       "bytes": 7151,
-      "sha256": "3ea257fe0d3fd59e66ae6a42c8031a915835f5a29690a2cad987c02a34669dc3"
+      "sha256": "69e47dee3819364590620a4a40827c77db0543f2bce042b32be93cb8ee2ec895"
     },
     {
       "path": "analysis/solution.md",
@@ -25,8 +25,8 @@
     },
     {
       "path": "extensions.md",
-      "bytes": 1789,
-      "sha256": "29e17326bb7f622e5391d22013b29cc5efe367a4ca4b1a8e2d07c2e84ba97c58"
+      "bytes": 913,
+      "sha256": "1ec6be5762c8c5ab18196f6b4201842e7f8696e9e470f923917944ef0306b7ae"
     },
     {
       "path": "formal/Contraction.lean",

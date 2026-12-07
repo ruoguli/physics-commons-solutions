@@ -1,0 +1,66 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Hartarsky et~al.(2023)Hartarsky, Lichev, and Toninelli]{HLT2024}
+Ivailo Hartarsky, Lyuben Lichev, and Fabio Toninelli.
+\newblock {Local dimer dynamics in higher dimensions}.
+\newblock arXiv:2304.10930v2, 2023.
+\newblock URL \url{https://arxiv.org/abs/2304.10930v2}.
+
+\bibitem[Emre et~al.(2026)Emre, Jerison, and Veomett]{EJV2026}
+Mehmet Emre, Daniel~C. Jerison, and Ellen Veomett.
+\newblock Connectivity of districting metagraphs.
+\newblock \emph{La Matematica}, 5\penalty0 (4):\penalty0 74, 2026.
+\newblock \doi{10.1007/s44007-026-00252-7}.
+
+\bibitem[R{\o}ising and Zhang(2023)]{RZ2023}
+Henrik~Schou R{\o}ising and Zhao Zhang.
+\newblock {Ergodic Archimedean dimers}.
+\newblock arXiv:2303.04817v2, 2023.
+\newblock URL \url{https://arxiv.org/abs/2303.04817v2}.
+
+\bibitem[Bo{\v s}kovi{\'c}(2026)]{Boskovic2026}
+Vladimir Bo{\v s}kovi{\'c}.
+\newblock {Flip dynamics on perfect matchings beyond bipartite and planar
+  graphs}.
+\newblock arXiv:2607.16101v1, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.16101v1}.
+
+\bibitem[Titov(2026)]{Titov2026}
+Denis Titov.
+\newblock Four-edge dimer flips connect open triangular strips through width
+  ten, with perimeter-order mobility at all widths.
+\newblock Physics Commons issue 253, 2026.
+\newblock URL
+  \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/253}.
+\newblock Public submission, accessed December 7, 2026.
+
+\bibitem[Xu(2026)]{Xu2026}
+Yuanda Xu.
+\newblock {Spectral gap, stability, and $\mathbb{Z}_2$ topological order for
+  triangular-lattice Rokhsar-Kivelson and Moessner-Sondhi quantum dimer
+  models}.
+\newblock arXiv:2612.02204, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.02204}.
+
+\bibitem[Li(2026{\natexlab{a}})]{Li6117Artifact}
+Ruogu Li.
+\newblock {PC-6117} proof, finite certificates, and verification records.
+\newblock Physics Commons Solutions, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://github.com/ruoguli/physics-commons-solutions/tree/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6117}.
+\newblock Pinned research materials.
+
+\bibitem[Li(2026{\natexlab{b}})]{Li6117Issue}
+Ruogu Li.
+\newblock {PC-6117} solution submission and hosted checker report.
+\newblock Physics Commons issue 262, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/262}.
+\newblock Accessed December 7, 2026.
+
+\end{thebibliography}

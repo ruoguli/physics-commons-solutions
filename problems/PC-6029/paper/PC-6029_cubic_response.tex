@@ -1,0 +1,1024 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,courier}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr,listings}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdfauthor={Ruogu Li}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small R. Li}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20},backgroundcolor=\color{black!2},xleftmargin=0.5em,xrightmargin=0.5em}
+\author{Ruogu Li\\[3pt]\normalsize DEEPCURVE\\[3pt]\normalsize\href{mailto:ruoguli96@gmail.com}{\texttt{ruoguli96@gmail.com}}}
+\date{December 7, 2026}
+
+\fancyhead[R]{\small Population poles in the cubic density response}
+\hypersetup{pdftitle={Population poles and noncommuting limits in the first-harmonic cubic Hartree response},pdfsubject={Physics Commons PC-6029}}
+\title{\LARGE\bfseries Population poles and noncommuting limits\protect\\ in the first-harmonic cubic Hartree response}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We examine the first-harmonic cubic density response of a neutral,
+three-dimensional parabolic electron gas in time-dependent Hartree theory
+at fixed particle density and positive temperature. A monochromatic scalar
+potential is turned on with a common exponential rate $\eta>0$. Exact
+projection of the spatially constant Coulomb mode removes two Hartree
+cascades, while a trace-free redistribution of momentum populations remains.
+Taking the amplitude derivative and thermodynamic limit before
+$\eta\downarrow0$, we obtain an ideal cubic kernel with leading residue
+$-i\operatorname{Im}L_0^R(k,\omega)$ at order $\eta^{-2}$ for nonzero real
+frequency. At zero frequency the leading term is
+$g_sm^2f_\beta(k^2/(8m)-\mu)/(4\pi k\eta)$. Explicit contour estimates bound
+the remainder and show that screening preserves these pole orders.
+A different ordered limit, through distinct nonzero static transfers,
+recovers the fixed-number thermal RPA coefficient. Its ideal cubic derivative
+contains the correction $2(\partial_\mu L_0^{\rm eq})^2/\kappa$.
+We give the finite-rate response, the two limiting constructions, and
+reproducible interval enclosures for 35 dynamic cases and a thermal case.
+A finite stationary coefficient for the specified drive requires an
+additional preparation or relaxation prescription.
+\end{abstract}
+\noindent\textbf{Keywords}\quad nonlinear density response, electron gas,
+Hartree approximation, random-phase approximation, population poles,
+canonical preparation, interval arithmetic.
+
+\section*{Introduction}
+Higher-order density response links microscopic dynamics to harmonic
+signals in quantum many-body systems. The first harmonic of a cubic response
+contains opposite-sign inputs, so intermediate momentum sums can vanish.
+A neutral Coulomb model fixes the spatially constant density and removes
+the corresponding Hartree potential. Determining the remaining response
+requires tracking the preparation and the analytic frequencies of every
+input and output.
+
+Vorberger and collaborators derived the Green-function structure of cubic
+Hartree response and discussed the zero-transfer terms
+\cite{Vorberger2024}. Static density-functional and free-energy approaches
+provide a number-constrained thermal response
+\cite{Moldabekov2026}. Quadratic response and canonical simulation formulas
+clarify the uniform density constraint and normalization conventions
+\cite{SvenssonQuadratic2026,SvenssonPIMC2026}. Earlier ideal-gas calculations
+identified difficulties and divergent contributions in off-diagonal cubic
+response \cite{Dornheim2021,Tolias2023}. Population-related singularities
+also occur in third-order optical response \cite{Cheng2018}.
+
+The present derivation specifies a common real-time switching envelope and
+computes the full first-harmonic response for that protocol. The principal
+result gives explicit residues, remainder bounds, and screened pole orders
+for the positive-temperature continuum gas. It also compares the exactly
+projected dynamics with two ordered approaches through nonzero transfers.
+The fixed-number equilibrium formula is rederived with attribution to the
+published thermal framework. The current contribution is the controlled
+comparison of those preparations and the population poles of the specified
+collisionless amplitude derivative.
+
+\paragraph{Order of operations.}
+At fixed positive switching rate, take the zero-field amplitude derivatives
+from an exactly fixed-particle-number state in a finite periodic box and
+then the thermodynamic limit at fixed density. The limit in $\eta$ is taken
+last. The wave number $k$ is nonzero and fixed, the mass and temperature are
+positive, and the chemical potential is finite. The Hartree interaction is
+repulsive. Appendix~\ref{app:number} gives the preparation and conditioning
+arguments that connect the finite-box state to the Fermi occupations.
+
+\paragraph{Main asymptotic statement.}
+With the derivative normalization of Section~1 and
+$\epsilon_R(k,\omega)=1-v(k)L_0^R(k,\omega)$, the screened cubic coefficient
+satisfies
+\[
+ \chi_{N,\eta}^{(1,3)}(k,\omega)=
+ \begin{cases}
+ \displaystyle\frac{-i\operatorname{Im}L_0^R(k,\omega)}
+ {16\epsilon_R(k,\omega)^2|\epsilon_R(k,\omega)|^2\eta^2}
+ +O(\eta^{-1}),&\omega\ne0,\\[7pt]
+ \displaystyle\frac{C_{\rm stat}}{16\epsilon_R(k,0)^4\eta}+O(1),&\omega=0,
+ \end{cases}
+\]
+Here
+\[
+ C_{\rm stat}=\frac{g_sm^2}{4\pi k}f_\beta\!\left(\frac{k^2}{8m}-\mu\right)>0.
+\]
+For every fixed nonzero real frequency, the dynamic residue is nonzero.
+The proof and explicit constants appear in Sections~7--8 and
+Appendix~\ref{app:poles}. Equation~(24) gives the finite equilibrium
+coefficient obtained from re-equilibrated occupations. The subsequent
+comparison describes the precise order in which nonzero transfers recover
+that thermal expression.
+\hypertarget{conventions-and-the-finite-switching-rate-response}{%
+\section{Conventions and the finite-switching-rate response}\label{conventions-and-the-finite-switching-rate-response}}
+
+Set \(\hbar=k_{\mathrm B}=1\), take the perturbation to be a potential \emph{energy}, and use Fourier factors \(e^{i\mathbf k\cdot\mathbf x-izt}\). The density \(n_+(A)\) is the positive fundamental Fourier coefficient. For the real cosine drive, at \(t=0\),
+
+\[
+n_+(A)=\frac A2\chi^{(1)}(q)+A^3\chi^{(1,3)}(q)+O(A^5).
+\tag{1}
+\]
+
+A convention using \(2a\cos\), with the cubic coefficient of \(a^3\), gives eight times the coefficient in (1). A convention reporting the density's cosine amplitude gives an additional factor of two in a static real response.
+
+Define ideal response kernels by the Taylor expansion in the total scalar field \(\phi\), with momentum/frequency matching implicit:
+
+\[
+\delta n=L_0\phi+\frac12Y_0[\phi,\phi]
+                    +\frac16Z_0[\phi,\phi,\phi]+\cdots.
+\tag{2}
+\]
+
+Thus \(Y_0,Z_0\) are symmetric functional derivatives, not kernels with the factorial already absorbed.
+
+For a switched-on real drive take
+
+\[
+ q_+=(\mathbf k,\omega+i\eta),\quad
+ q_-=(-\mathbf k,-\omega+i\eta),\quad \eta>0,
+\] \[
+ Q_2=2q_+=(2\mathbf k,2\omega+2i\eta),\qquad
+ Q_o=2q_++q_-=(\mathbf k,\omega+3i\eta).
+\tag{3}
+\]
+
+In particular, \(q_-\ne-q_+\) at finite regulator. An intermediate opposite-sign pair has frequency \(2i\eta\). Equation (3) implements a common exponential switching envelope for the real drive. At order one and three the envelopes are \(e^{\eta t}\) and \(e^{3\eta t}\). The coefficients are compared at \(t=0\), or after factoring out those envelopes.
+
+For nonzero spatial momentum let
+
+\[
+ \epsilon(Q)=1-v(\mathbf Q)L_0^R(Q),\qquad
+ W(Q)=\frac{v(\mathbf Q)}{\epsilon(Q)}.
+\tag{4}
+\]
+
+With the exact spatial zero mode projected out as derived below, the finite-\(\eta\) result is
+
+\[
+\boxed{
+ \chi^{(1,3)}_{N,\eta}
+ =\frac{
+ Z_0^R(q_+,q_+,q_-)
+ +Y_0^R(Q_2,q_-)W(Q_2)Y_0^R(q_+,q_+)
+ }{16\,\epsilon(Q_o)\epsilon(q_+)^2\epsilon(q_-)} .
+}
+\tag{5}
+\]
+
+For the three-dimensional finite-temperature parabolic gas and repulsive Hartree interaction, all the displayed dielectric factors are invertible at positive \(\eta\) by (P7). Their retarded boundary product, including the normalization, is
+
+\[
+16\epsilon_R(\mathbf k,\omega)^2
+          |\epsilon_R(\mathbf k,\omega)|^2.
+\tag{6}
+\]
+
+Equation (6) uses the real-time reality identity \(\epsilon_R(-\mathbf k,-\omega)=\epsilon_R(\mathbf k,\omega)^*\). Even with finite nonzero dielectric factors the numerator can diverge, as proved in Section 7.
+
+\hypertarget{neutral-projection-from-the-hartree-green-function-equation}{%
+\section{Neutral projection from the Hartree Green-function equation}\label{neutral-projection-from-the-hartree-green-function-equation}}
+
+Start in a finite periodic box. The neutral-background Coulomb energy is
+
+\[
+ E_H=\frac{\mathcal V}{2}\sum_{\mathbf K\ne0}
+          v(\mathbf K)\delta n_{\mathbf K}\delta n_{-\mathbf K}.
+\tag{7}
+\]
+
+The spatially constant density is constrained to be \(N/\mathcal V\). Define a projected Coulomb operator \(v_N\) by its action on Fourier components:
+
+\[
+(v_N f)_{\mathbf K}=v(\mathbf K)f_{\mathbf K}
+\quad(\mathbf K\ne0),\qquad (v_Nf)_0=0.
+\tag{8}
+\]
+
+The zero in (8) selects the constant-potential gauge. It is an operator definition on a constrained space, not the value of a continuous function \(4\pi e^2/K^2\) at \(K=0\).
+
+The contour Hartree equation is
+
+\[
+ [i\partial_t-h_0-u_{\rm ext}-v_N\delta n]G=\delta_C,
+ \qquad n(\mathbf x,t)=-iG^<(\mathbf x t,\mathbf x t).
+\tag{9}
+\]
+
+Subtract its left and right equations at equal time. The one-body density matrix \(\rho=-iG^<(t,t)\) obeys
+
+\[
+ i\dot\rho=[h_0+u_{\rm ext}+v_N\delta n,\rho],
+ \qquad \frac{d}{dt}\operatorname{Tr}\rho=0.
+\tag{10}
+\]
+
+A spatially constant real-time scalar \(c(t)\) transforms \(G\) by \(e^{-i\int_{t'}^t c(s)ds}\). Its equal-time density is unchanged. This transformation holds with the initial density operator fixed; it does not change the imaginary-time preparation of that operator.
+
+Consequently, the following identities hold.
+
+\begin{itemize}
+\tightlist
+\item
+  A density response whose \textbf{output spatial momentum is exactly zero} vanishes at every perturbative order in this real-time problem.
+\item
+  A density response with a \textbf{spatially uniform scalar input} vanishes, at any input frequency.
+\item
+  The Hartree operator does not act on the constant mode. Its screened counterpart is \(W_N=(1-v_NL_0^R)^{-1}v_N\), which is exactly zero on that mode.
+\end{itemize}
+
+These statements are imposed before Fourier limits and before any quotient involving \(v\) is written. They also hold for a canonical initial state: no reservoir can change its particle number.
+
+The second-order density matrix at zero spatial transfer can still redistribute the momentum populations. Its trace vanishes, and the redistribution contributes to the ideal cubic kernel in (5). The finite-basis check illustrates this distinction with a matrix norm of about \(1.36\) and a trace magnitude below \(6\times10^{-17}\).
+
+\hypertarget{an-ideal-kernel-recursion-at-positive-regulators}{%
+\section{An ideal-kernel recursion at positive regulators}\label{an-ideal-kernel-recursion-at-positive-regulators}}
+
+For a parabolic free gas, let \(e_{\mathbf p}=p^2/(2m)\). Let \(f_{\mathbf p}\) be its initial one-body occupation. Start with exact finite-volume canonical occupations and take the amplitude derivatives at zero field at fixed \(\eta>0\). Their thermodynamic limit uses the Fermi function at the chemical potential giving the prescribed density. The conditioning argument and the causal preparation are detailed in Appendix\textasciitilde{}\ref{app:number}. The real-time recursion follows from one-body propagation under the self-consistent Hartree Hamiltonian.
+
+Label the incoming fields by a finite set \(S\), and write
+
+\[
+ \mathbf K_S=\sum_{j\in S}\mathbf k_j,\qquad
+ z_S=\sum_{j\in S}z_j,\qquad \operatorname{Im}z_j>0.
+\]
+
+The differentiated version of (10), without the Hartree field, gives
+
+\[
+ R_\varnothing(\mathbf p)=f_{\mathbf p},\qquad
+ R_S(\mathbf p)=
+ \frac{\displaystyle\sum_{j\in S}
+       [R_{S\setminus\{j\}}(\mathbf p)
+        -R_{S\setminus\{j\}}(\mathbf p+\mathbf k_j)]}
+      {z_S-e_{\mathbf p+\mathbf K_S}+e_{\mathbf p}}.
+\tag{11}
+\]
+
+This follows because the first term of \([\phi,\rho]_{\mathbf p+\mathbf K_S,\mathbf p}\) is \(R_{S-j}(\mathbf p)\), while the second is \(R_{S-j}(\mathbf p+\mathbf k_j)\). The sum over labels supplies all permutations, including when two inputs happen to be equal. The density derivatives are
+
+\[
+ \mathcal K_{0,S}^R=g_s\int\frac{d^3p}{(2\pi)^3}R_S(\mathbf p),
+ \qquad |S|=1,2,3\longleftrightarrow L_0^R,Y_0^R,Z_0^R.
+\tag{12}
+\]
+
+Every denominator in (11) has positive imaginary part. At fixed positive regulators the Fermi tail makes these integrals absolutely convergent. If \(\mathbf K_S=0\), integration of the numerator is zero by translation of \(\mathbf p\). If any input \(\mathbf k_j=0\), induction in (11) gives zero for the whole derivative matrix. This proves both density Ward identities directly.
+
+For the collinear momenta in PC-6029, the transverse momentum integral can be done exactly. In (11) replace \(f_p\) by
+
+\[
+ F(p)=\frac{g_s mT}{4\pi^2}
+       \log\left[1+e^{(\mu-p^2/(2m))/T}\right],
+\tag{13}
+\]
+
+use longitudinal kinetic energies, and integrate \(dp\) with no additional measure factor. Thus the regularized first-harmonic ideal kernels are one-dimensional integrals.
+
+\hypertarget{hartree-chain-rule-and-harmonic-normalization}{%
+\section{Hartree chain rule and harmonic normalization}\label{hartree-chain-rule-and-harmonic-normalization}}
+
+Insert \(\phi=u+v_N\delta n\) into (2). For three labeled inputs \(q_1,q_2,q_3\), with \(Q_o=\sum q_i\), direct differentiation gives
+
+\[
+ Z_H(1,2,3)=\frac{
+ Z_0(1,2,3)+
+ \sum_{\{i,j\}|l}
+ Y_0(q_i+q_j,q_l)W_N(q_i+q_j)Y_0(q_i,q_j)
+ }{\epsilon(Q_o)\epsilon(q_1)\epsilon(q_2)\epsilon(q_3)}.
+\tag{14}
+\]
+
+The sum has the three unordered choices of the paired labels. This identity can also be obtained by first solving the linear field \(\phi^{(1)}=u/\epsilon\), then the quadratic field \(\phi^{(2)}=W_NY_0[\phi^{(1)},\phi^{(1)}]/2\), and substituting into the cubic density.
+
+For \((q_+,q_+,q_-)\), two pairs have exactly zero spatial momentum and their Hartree lines vanish by (8). The remaining pair is \(Q_2\). The three permutations in the density expansion multiply \((1/6)(A/2)^3\), yielding \(A^3/16\), which proves (5).
+
+\hypertarget{limits-through-distinct-nonzero-transfers}{%
+\section{Limits through distinct nonzero transfers}\label{limits-through-distinct-nonzero-transfers}}
+
+This comparison must be made for the complete product of vertices and screened line. The line alone is insufficient. In three dimensions set \(v(P)=C/P^2\), \(C=4\pi e^2\), and \(\omega_p^2=Cn/m\). Fix a nonzero complex intermediate frequency \(\nu\), keep positive input regulators, and take \(\mathbf P=P\hat{\mathbf e}\to0\). For the parabolic gas,
+
+\[
+ L_0(\mathbf P,\nu)=\frac{nP^2}{m\nu^2}+O(P^4),\qquad
+ W(\mathbf P,\nu)=\frac{C}{P^2(1-\omega_p^2/\nu^2)}+O(1).
+\tag{15}
+\]
+
+For a spectator \((\mathbf r,z_r)\) and a hard pair \((\mathbf k,z),(-\mathbf k+\mathbf P,w)\), with \(z+w=\nu\), the two ideal vertices have leading terms
+
+\[
+ Y_0((\mathbf P,\nu),(\mathbf r,z_r))
+ =\frac{\mathbf P\cdot\mathbf r}{m\nu^2}
+     [L_0(\mathbf r,z_r)-L_0(\mathbf r,z_r+\nu)]+O(P^2),
+\tag{16}
+\] \[
+ Y_0((\mathbf k,z),(-\mathbf k+\mathbf P,w))
+ =\frac{\mathbf P\cdot\mathbf k}{m\nu^2}
+     [L_0(\mathbf k,w)-L_0(\mathbf k,z)]+O(P^2).
+\tag{17}
+\]
+
+To derive (16), retain the term linear in \(\mathbf P\) in the soft potential. It is a spatially uniform force and produces a displacement \(\boldsymbol\xi=i\mathbf P\phi_P/(m\nu^2)\). The hard response transforms as \(e^{-i\mathbf r\cdot\boldsymbol\xi(t)}\int dt' L_0(\mathbf r,t-t')e^{i\mathbf r\cdot\boldsymbol\xi(t')}\phi_r(t')\). Its term linear in \(\boldsymbol\xi\) is (16).
+
+For (17), use continuity \(\nu\delta n_{\mathbf P}=\mathbf P\cdot\mathbf j_{\mathbf P}\). The momentum equation at quadratic order gives \(m\nu\mathbf j_{\mathbf P}=\mathbf k[L_0(\mathbf k,w)-L_0(\mathbf k,z)]\phi_1\phi_2+O(P)\); the stress divergence only enters the \(O(P)\) remainder at this fixed frequency. Combining the equations proves (17). These two identities can alternatively be obtained by expanding (11).
+
+Equations (15)--(17) give the complete soft-cascade limit
+
+\[
+\boxed{
+ \lim_{P\to0}Y_{\rm out}W(\mathbf P,\nu)Y_{\rm in}
+ =\frac{C(\hat{\mathbf e}\cdot\mathbf r)(\hat{\mathbf e}\cdot\mathbf k)}
+ {m^2\nu^4(1-\omega_p^2/\nu^2)}
+ [L_0(\mathbf r,z_r)-L_0(\mathbf r,z_r+\nu)]
+ [L_0(\mathbf k,w)-L_0(\mathbf k,z)] .
+}
+\tag{18}
+\]
+
+This is generically nonzero and direction dependent. Hence even \textbf{taking spatial momentum to zero first, while the positive regulators are still fixed}, does not in general reproduce the exact projected channel. A generated scalar potential can grow as \(P^{-1}\) while its electric field stays finite. At exactly \(P=0\) it is a pure gauge. There is no contradiction with the Ward identities.
+
+For the triplet in question use \(\mathbf r=\mathbf k\), \(z_r=z=\omega+i\eta\), \(w=-\omega+i\eta\), and \(\nu=2i\eta\). A small additional difference of order \(P^2\) between the two positive inputs makes all three four-vectors distinct without changing (18). The comparison is therefore applicable to distinct inputs, rather than relying on an accidental equality of the two positive ones. At fixed positive regulators, the ideal cubic integral and every external nonzero-momentum dielectric factor are continuous in these small momentum changes. If both almost-opposite pairs approach along the same direction, both soft cascades have the same limit \(B\) given by (18). The limiting full cubic derivative (14) therefore differs from the exact projected derivative by \(2B/[\epsilon(Q_o)\epsilon(q_+)^2\epsilon(q_-)]\). This establishes a difference in the complete response, not merely in an isolated screened line.
+
+The comparison uses the following ordered limits.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Exactly neutral dynamics.} Project in finite volume, differentiate at zero amplitude and take the thermodynamic limit at positive input regulators. The exactly zero Hartree line stays zero as the boundary is approached. The ideal kernel keeps the population term.
+\item
+  \textbf{Spatial limit through nonzero transfers at fixed regulators.} Take \(P\to0\) at fixed complex \(\nu\), obtaining (18). For the common switching rates, (D1) gives the subsequent scaled \(\eta\downarrow0\) limit of that cascade at fixed real \(\omega\). Its growth is at most \(\eta^{-1}\). At strictly zero real frequency this ordered soft cascade vanishes. The expansion at fixed complex \(\nu\) is not uniform for finite \(\nu/P\).
+\item
+  \textbf{Static limit through nonzero transfers.} Set all real frequencies to zero, take \(\eta\downarrow0\) at distinct nonzero collinear spatial transfers, then take \(P\downarrow0\). The path (D2) has a continuum proof using cancellation in divided differences at each free-energy crossing. The vertices tend to their static values and \(W(P,0)\to1/\kappa\), giving the fixed-number result in Section 6. \(P=0\) at the outset gives the distinct collisionless limit.
+\end{itemize}
+
+These orders already establish nonuniqueness of a continuation through nonzero four-transfers. They leave general coupled soft momentum and frequency scalings outside the comparison. See Appendix\textasciitilde{}\ref{app:limits}.
+
+\hypertarget{the-fixed-number-thermal-response}{%
+\section{The fixed-number thermal response}\label{the-fixed-number-thermal-response}}
+
+Use superscript \texttt{eq} for grand-canonical ideal \emph{static} derivatives. This is a different preparation from (10). In the thermodynamic number-constrained ideal gas the density matrix is
+
+\[
+ \rho=f_\beta(h_0+\phi-\mu-\delta\mu),\qquad
+ \operatorname{Tr}\rho=N.
+\tag{19}
+\]
+
+This Fermi-function formulation fixes the mean number and is the thermodynamic canonical prescription; it is not an assertion of exact finite-size canonical equivalence.
+
+The ideal kernels in (19) have a regular formula. For each ordering of scalar-potential insertions, sum the Hermite divided difference
+
+\[
+ f_\beta[e_{\mathbf p}-\mu,
+ e_{\mathbf p+\mathbf k_{\pi_1}}-\mu,\ldots,
+ e_{\mathbf p+\sum_j\mathbf k_j}-\mu]
+\tag{20}
+\]
+
+over momentum and all input permutations. Repeated energies are replaced by derivatives: \(f[x,\ldots,x]=f^{(r)}(x)/r!\) for \(r+1\) equal arguments. Thus the static ideal cubic kernel is evaluable without treating repeated denominators as separate infinities. Formula (20) is the expansion of the contour resolvent representation of \(f(h)\), or equivalently its Fréchet derivative; for finite matrices it follows by expanding \((\zeta-h_0-\phi)^{-1}\) under the Cauchy integral. The repeated-node limits follow by differentiation.
+
+Write \(\phi_0=-\delta\mu\), and let \(b=\phi_{\mathbf k}\), \(b^*=\phi_{-\mathbf k}\). Number conservation to second order is
+
+\[
+ 0=L_{00}^{\rm eq}\phi_0+
+       Y_0^{\rm eq}(\mathbf k,-\mathbf k)|b|^2,
+ \qquad L_{00}^{\rm eq}=-\kappa.
+\tag{21}
+\]
+
+The constant effective field changes the fundamental by \(Y_0^{\rm eq}(\mathbf k,0)b\phi_0\). Therefore the constrained ideal cubic derivative relevant to this harmonic is
+
+\[
+\boxed{
+ Z_{0,N}^{\rm eq}(\mathbf k,\mathbf k,-\mathbf k)
+ =Z_{0,\mu}^{\rm eq}(\mathbf k,\mathbf k,-\mathbf k)
+ -\frac{2Y_0^{\rm eq}(\mathbf k,0)
+             Y_0^{\rm eq}(\mathbf k,-\mathbf k)}{L_{00}^{\rm eq}}.
+}
+\tag{22}
+\]
+
+There are two zero-transfer pairings, which explains the factor two. Constant energy shift and thermodynamic permutation symmetry imply
+
+\[
+ Y_0^{\rm eq}(\mathbf k,0)
+ =Y_0^{\rm eq}(\mathbf k,-\mathbf k)
+ =-\partial_\mu L_0^{\rm eq}(\mathbf k),
+\tag{23}
+\]
+
+so the correction to \(Z\) is \(+2(\partial_\mu L_0)^2/\kappa\). In the collinear continuum integral, \(\partial_\mu L_0^{\rm eq}(k)\) is the integral of the first divided difference of \(\partial_\mu\mathcal F(E)=A_F f_\beta(E-\mu)/T\). This function is strictly decreasing in \(E\), so the derivative of \(L_0^{\rm eq}\) is strictly negative. In particular \(\delta\mu=-Y_0^{\rm eq}(k,-k)|b|^2/\kappa<0\) at this order.
+
+The resulting static Hartree coefficient, in convention (1), is
+
+\[
+\boxed{
+ \chi_{N,\rm eq}^{(1,3)}(\mathbf k)
+ =\frac{
+ Z_{0,N}^{\rm eq}(\mathbf k,\mathbf k,-\mathbf k)
+ +Y_0^{\rm eq}(2\mathbf k,-\mathbf k)
+   \dfrac{v(2\mathbf k)}{\epsilon(2\mathbf k,0)}
+   Y_0^{\rm eq}(\mathbf k,\mathbf k)
+ }{16\epsilon(\mathbf k,0)^4}.
+}
+\tag{24}
+\]
+
+If instead the static calculation approaches zero transfer from distinct nonzero momenta, each of the two cascades tends to \(Y_0^{\rm eq}(\mathbf k,0)Y_0^{\rm eq}(\mathbf k,-\mathbf k)/\kappa\). Their sum changes \(Z_{0,\mu}^{\rm eq}\) into (22). This explains the agreement between the properly constrained equilibrium calculation and that particular ordered static Coulomb limit. Simply dropping the two lines while retaining the grand-canonical \(Z\) fails this comparison.
+
+For a direct comparison with the free-energy paper, let \(\Gamma_3,\Gamma_4\) denote derivatives of the ideal density free energy \textbf{restricted to zero-average density variations}, in the convention where the Euler equation contains \(\Gamma_3\delta n^2/2+\Gamma_4\delta n^3/6\). Inverting that equation gives
+
+\[
+ Y_0(\mathbf k,\mathbf k)=L_0(2\mathbf k)L_0(\mathbf k)^2
+                         \Gamma_3(2\mathbf k|\mathbf k,\mathbf k),
+\] \[
+ Z_{0,N}=L_0(\mathbf k)^4
+ [\Gamma_4(\mathbf k|\mathbf k,\mathbf k,-\mathbf k)
+  +\Gamma_3(\mathbf k|2\mathbf k,-\mathbf k)
+   \Gamma_3(2\mathbf k|\mathbf k,\mathbf k)L_0(2\mathbf k)].
+\tag{25}
+\]
+
+The Hartree free energy is quadratic, so it does not change \(\Gamma_3\) or \(\Gamma_4\). Combining (24)--(25) yields
+
+\[
+ \chi_{N,\rm eq}^{(1,3)}
+ =\frac{\chi_H^{(1)}(\mathbf k)^4}{16}
+ [\Gamma_4+
+  \Gamma_3(\mathbf k|2\mathbf k,-\mathbf k)
+  \Gamma_3(2\mathbf k|\mathbf k,\mathbf k)
+  \chi_H^{(1)}(2\mathbf k)].
+\tag{26}
+\]
+
+With the source's potential \(2a\cos\), multiply (26) by eight. Its reduced kernels have \(K^{(3)}=\Gamma_3/2\) and \(K^{(4)}=\Gamma_4/6\). This gives exactly the RPA specialization of the structure in Eq. (60) of Ref.\textasciitilde{}\cite{Moldabekov2026}: \(\chi_H^4[3K^{(4)}+2K^{(3)}K^{(3)}\chi_H(2k)]\).
+
+As a sign and normalization check, the classical ideal equilibrium density is proportional to \(e^{-\beta A\cos}/I_0(\beta A)\). Its fundamental is \(-n\beta A/2+n\beta^3A^3/16+\cdots\). Here \(L_{00}=-n\beta\), \(Y=n\beta^2\), \(Z_{\mu}=-n\beta^3\), so (22) gives \(Z_N=+n\beta^3\), as required.
+
+\hypertarget{population-poles-in-the-complete-response}{%
+\section{Population poles in the complete response}\label{population-poles-in-the-complete-response}}
+
+For \(k>0\), \(\omega\in\mathbb R\) and the common input rates (3), write
+
+\[
+ D(p)=\omega-\frac{kp}{m}-\frac{k^2}{2m},\qquad
+ d(p)=F(p)-F(p+k),\qquad
+ S_\eta(p)=\frac{d(p)}{D(p)^2+\eta^2}.
+\]
+
+The exact opposite-input second-order density matrix is
+
+\[
+ R_{+-}(p)=S_\eta(p-k)-S_\eta(p).
+\tag{27}
+\]
+
+Its integral is zero, but it contains a resonant population redistribution. The third-order recursion is
+
+\[
+ R_{++-}(p)=
+ \frac{2[S_\eta(p-k)-2S_\eta(p)+S_\eta(p+k)]
+       +R_{++}(p)-R_{++}(p-k)}{D(p)+3i\eta},
+\tag{28}
+\] \[
+ R_{++}(p)=
+ \frac{2\left[d(p)/(D(p)+i\eta)
+              -d(p+k)/(D(p+k)+i\eta)\right]}
+      {2\omega+2i\eta-e_{p+2k}+e_p}.
+\tag{29}
+\]
+
+Let \(p_*=m\omega/k-k/2\), \(b=m/k\), and \(h_\omega(x)=d(p_*-bx)\). In the variable \(x=D(p)\), shift the complete integration contour upwards by a positive displacement independent of \(\eta\). The only upper poles are at \(i\eta\) and \(\pm k^2/m+i\eta\). Adding the two separated residues cancels their potential \(\eta^{-1}\) contributions. The remaining contour integral is bounded uniformly in \(\eta\). The resulting expansion, proved with explicit constants in (P1)--(P6), is
+
+\[
+ \boxed{Z_0^R(q_+,q_+,q_-)
+   =-\frac{i\operatorname{Im}L_0^R(k,\omega)}{\eta^2}
+       -\frac{\pi b h_\omega'(0)}{\eta}+O(1).}
+\tag{30}
+\]
+
+The leading coefficient uses the linear boundary value
+
+\[
+ \operatorname{Im}L_0^R(k,\omega)
+ =-\frac{\pi m}{k}[F(p_*)-F(p_*+k)].
+\tag{31}
+\]
+
+For fixed \(k>0\) and finite \(T>0\), the two energies at the resonance differ by \(\omega\), and \(F\) strictly decreases with energy. Thus (31) is nonzero for every nonzero real frequency. Equation (P7) proves nonvanishing of each dielectric in the upper half-plane and on the real retarded boundary of this repulsive continuum model. Equations (P8)--(P9) bound their variation by \(O(\eta)\) and give a bounded second-harmonic cascade. Consequently
+
+\[
+ \chi^{(1,3)}_{N,\eta}(k,\omega)
+ = -\frac{i\,\operatorname{Im}L_0^R(k,\omega)}
+ {16\,\epsilon_R(k,\omega)^2|\epsilon_R(k,\omega)|^2\eta^2}
+ +O(\eta^{-1})\qquad(\omega\ne0).
+\]
+
+The closed formula (5) gives the coefficient at positive switching rate. ``Away from independent response resonances'' could exclude dielectric zeros or stipulate the existence of the needed ideal boundary kernels. The former condition holds here and leaves the population pole. If the individual ideal boundary values exist, (5) can be evaluated at them. The theorem shows that this condition fails on the monochromatic real-frequency slice in the finite-temperature continuum considered here. Finite observation time or specified broadening already defines a regulated response. A finite stationary coefficient for the same drive would require specifying a different quantity or dynamics, such as population relaxation. The Abel limit alone supplies no finite-part prescription.
+
+\hypertarget{the-zero-frequency-pole-and-the-static-comparison}{%
+\section{The zero-frequency pole and the static comparison}\label{the-zero-frequency-pole-and-the-static-comparison}}
+
+At \(\omega=0\) the occupation difference at the resonance vanishes. Its derivative with respect to \(x\) is \(h_0'(0)=-g_sm f_\beta(k^2/(8m)-\mu)/(4\pi^2)\). Thus (P1) gives
+
+\[
+ \boxed{
+ Z_0^R((k,i\eta),(k,i\eta),(-k,i\eta))
+ =\frac{g_sm^2}{4\pi k\eta}
+       f_\beta\left(\frac{k^2}{8m}-\mu\right)+O(1).
+ }
+\tag{32}
+\]
+
+The full leading term is \(C_{\rm stat}/[16\epsilon_R(k,0)^4\eta]\), with a bounded remainder and positive residue. The estimate (P1) is uniform in real frequency for fixed gas parameters. As \(\omega\to0\) and \(\eta\downarrow0\), the magnitude of the complete coefficient diverges along every joint approach with the exact spatial projection in place. If \(\omega/\eta\to s\in\mathbb R\), the scaled limit is \(C_{\rm stat}(1+i s)/[16\epsilon_R(k,0)^4]\).
+
+For a complementary check, the finite-basis calculation holds the dimension fixed and compares adiabatic following with frozen occupations to thermal readjustment at fixed mean particle number. The causal small-rate sequence and frozen-occupation diagonalization approach \(0.06805027\). Thermal diagonalization gives \(0.0023283159\). The continuum divergence in (32) uses the opposite order between the thermodynamic and rate limits.
+
+Equation (24) describes re-equilibrated occupations. The distinct-transfer static path in Section 5 reaches (24) from the causal formula by removing the regulators first. With the exact spatial projection in place the zero-frequency causal protocol gives (32) and its Hartree counterpart. A dynamics for re-equilibration at fixed number would need a separate specification.
+
+\hypertarget{verification-and-reproducibility}{%
+\section{Verification and reproducibility}\label{sec:verification}\label{verification-and-reproducibility}}
+
+The archived supporting calculations include independent time evolution, finite-basis thermal diagonalization, Ward identities, frozen-occupation calculations, and soft-transfer convergence checks. Continuum interval computations enclose the full continuum kernels, their dielectric factors and the reported residues by Arb quadrature with analytic Gaussian tail bounds. Two contours and different cutoffs give overlapping enclosures for all five parameter sets and seven switching rates. A separate interval calculation evaluates the constrained equilibrium continuum coefficient using Hermite divided differences. The algorithm, precise bounds and run records are described in Section\textasciitilde{}\ref{sec:verification}. The analytic theorems are proved under their stated parameter assumptions.
+
+The versioned literature audit documents equation-level comparisons with prior results, and the research log records the source accesses. \href{https://github.com/ruoguli/physics-commons-solutions/blob/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029/literature.md}{Literature audit} and \href{https://github.com/ruoguli/physics-commons-solutions/blob/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029/log.md}{research log} accompany the reproducibility materials.
+The analytic conclusions follow from the contour, spectral and divided-difference proofs in Appendices\textasciitilde{}\ref{app:poles}--\ref{app:number}. For independent numerical review the bundle includes the original comparisons against time-dependent Hartree evolution and thermal diagonalization, and new interval enclosures for the continuum coefficients.
+
+\hypertarget{causal-continuum-enclosures}{%
+\subsection{Causal continuum enclosures}\label{causal-continuum-enclosures}}
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Parameter set & $k$ & $\omega$ & $T$ & $\mu$ & $m$ & $g_s$ & $e^2$ \\
+\midrule
+Positive frequency & 1.1 & 1.3 & 0.8 & 1 & 1 & 2 & 0.35 \\
+Negative frequency & 1.1 & -1.3 & 0.8 & 1 & 1 & 2 & 0.35 \\
+Zero frequency & 1.1 & 0 & 0.8 & 1 & 1 & 2 & 0.35 \\
+Larger mass and spin & 0.9 & 0.7 & 1.1 & 0.8 & 1.7 & 4 & 0.35 \\
+Lower temperature & 1.4 & -0.55 & 0.35 & 1.2 & 0.6 & 1 & 0.35 \\
+\bottomrule
+\end{tabular}
+\caption{Decimal target parameters for the archived continuum checks, in
+units with $\hbar=k_{\rm B}=1$. The Coulomb potential is
+$v(k)=4\pi e^2/k^2$. Each set uses
+$\eta=0.06/2^j$ for $j=0,\ldots,6$.}
+\label{tab:parameters}
+\end{table}
+
+
+\texttt{interval\_verify.py} evaluates the explicit momentum integrands (P4), (P7) and (P9) with 192-bit Arb arithmetic. It uses both the real line and a line displaced into the lower half of the complex \(p\) plane, corresponding to the upper contour in \(x\). It includes the residues on the displaced line. The output reports all four dielectric factors, both quadratic vertices, the cascade, and the complete complex coefficient with its output dielectric and negative-frequency factor. A separate displaced integral at \(\eta=0\) encloses \(L_0^R\) for the normalized residue comparison. The negative-frequency linear kernel is integrated independently on the real axis.
+
+The finite integrals use \texttt{acb.integral}, which encloses quadrature and rounding errors using adaptive subdivision and complex analyticity bounds. Every complex logarithm receives the analytic flag from the quadrature callback. Arithmetic at poles or a crossed logarithm cut returns an indeterminate enclosure, allowing subdivision where analytic bounds cannot be supplied. Decimal inputs are enclosed as exact-decimal targets and integration endpoints are exact integers. Numerical tolerances are goals. The returned interval radii, overlap checks and strict interval comparisons are the acceptance criteria. \cite{Johansson2018} · \href{https://flintlib.org/doc/acb_calc/index.html}{FLINT documentation}
+
+For real cutoff \(R\) and maximum momentum shift \(Sk\), set \(d_R=R-Sk>0\), \(\lambda=(2mT)^{-1}\). Every occupation integral on \(|p|>R\) is bounded by
+
+\[
+ A_F\,e^{\mu/T-\lambda d_R^2}/(\lambda d_R).
+\]
+
+On the displaced contour \(p=u-ih\), the corresponding bound has factor \(2e^{\lambda h^2}\), using the logarithm bound in (P3) when \(e^{\mu/T+\lambda h^2-\lambda d_R^2}<1/2\). For a rational kernel multiply this by its sum of absolute occupation weights and the inverse powers of the distance lower bound for its linear denominators. The distances used are \(\eta\) on the real line, and \(kh/m-\eta\) on the displaced line. For \(L,L_-,L_o\) the triple (maximum shift \(S\), weight, denominator count) is \((1,2,1)\). For \(L_2,Y_{\rm in},Y_{\rm out},Z\) the triples are \((2,2,1),(2,4,2),(2,8,2),(2,24,3)\), respectively, by expansion of their displayed integrands. Adding the tail bound as an absolute error to each complex component gives a whole-line enclosure. The two runs have cutoffs \(R=24\) (real) and \(R=18\) (displaced). The JSON records contain the finite-interval quadrature radii, tail upper bounds, and exact outward dyadic endpoints.
+
+For \(j=2\) at nonzero \(\omega\), and \(j=1\) at zero \(\omega\), the reported relative errors enclose \(|\eta^jZ/c_j-1|\) and \(|\eta^j\chi/(c_j/(16D_0))-1|\). At the smallest \(\eta=0.0009375\), coarse outward decimal bounds are:
+
+\begin{table}[tb]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Parameter set & Ideal error & Hartree error & Cascade magnitude \\
+\midrule
+Positive frequency & $1.72\times10^{-4}$ & $1.26\times10^{-3}$ & $1.51\times10^{-7}$ \\
+Negative frequency & $1.72\times10^{-4}$ & $1.26\times10^{-3}$ & $1.51\times10^{-7}$ \\
+Zero frequency & $2.61\times10^{-5}$ & $1.53\times10^{-3}$ & $2.84\times10^{-5}$ \\
+Larger mass and spin & $7.82\times10^{-4}$ & $5.76\times10^{-3}$ & $1.74\times10^{-6}$ \\
+Lower temperature & $1.63\times10^{-3}$ & $1.59\times10^{-3}$ & $1.74\times10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\caption{Coarse outward bounds at $\eta=0.0009375$ for the normalized
+residue deviations and the magnitude of the normalized screened cascade.
+These are bounds derived from the recorded interval results.}
+\label{tab:bounds}
+\end{table}
+
+The complex ratio interval radii are below \(10^{-15}\) componentwise in all 35 cases. These radii are different from the finite-rate deviations in the table. Signs and nonvanishing of the ideal coefficients and the nonzero screening factors are additionally established analytically for the full parameter domain of the propositions.
+
+\hypertarget{equilibrium-continuum-enclosures}{%
+\subsection{Equilibrium continuum enclosures}\label{equilibrium-continuum-enclosures}}
+
+\texttt{interval\_equilibrium.py} integrates the Hermite divided differences over another pair of displaced lines, for \(R=18,24\) and heights \(h,h/2\). They are holomorphic in \(p\) within the strip from (P3). At repeated energies one can integrate \(\mathcal F(\zeta)/\prod_j(\zeta-E_j(p))\) over small contours enclosing each local cluster of energies, which proves removability and yields the Hermite derivative there. This justifies translating the \(p\) contour without residues. On the translated line, distinct integer shifts give an energy gap of modulus at least \(hk/m\). The numerical recurrence inserts exact derivatives for repeated shifts.
+
+For \(|w|\le1/2\), \(w=e^{(\mu-E)/T}\), the absolute bounds on \(\mathcal F^{(r)}(E)/r!\) for \(r=0,1,2,3\) are \(A_F|w|\) times \(2,\,2/T,\,2/T^2,\,2/T^3\). For example the third derivative divided by \(3!\) is \(-A_F w(1-w)/(6T^3(1+w)^3)\). The recurrence adds the weights of the two shorter divided differences and divides by the gap lower bound. Combined with the same Gaussian integral this gives an explicit tail error for each static kernel. For the documented values \(k=1.1,\ T=0.8,\ \mu=1,\ m=1,\ g_s=2,\ e^2=0.35\), the tighter run encloses the fixed-number thermal coefficient in
+
+\[
+ 0.0009028985218439981090103\ \pm\ 5.1\times10^{-27}.
+\]
+
+The correction to the ideal cubic derivative in (22) is \(0.06204918491335501634878\) to the accuracy recorded in the output. The same exercise checks the static identity \(Y_0(k,0)=Y_0(k,-k)\). The two contours yield overlapping intervals for all static kernels and for (24).
+
+\hypertarget{original-comparisons}{%
+\subsection{Original comparisons}\label{original-comparisons}}
+
+\texttt{validate.py} computes the Taylor coefficients and independently compares with finite-amplitude self-consistent evolution and diagonalization in a finite basis.
+
+\path{check_convergence.py} repeats the time comparison at tighter tolerances and checks the dynamic soft-transfer limit with independent quadrature orders. \path{check_secular.py} implements the original adaptive quadrature via the subset recursion. The original archived relative errors are about \(1.39\times10^{-9}\) for the thermal fit and \(8.51\times10^{-8}\) for the refined time evolution. A separately reported replication gave about \(2.33\times10^{-10}\) and \(8.52\times10^{-8}\) respectively. The additional implementation and its scope are logged in \href{https://github.com/ruoguli/physics-commons-solutions/blob/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029/results/v2/external_review_note.md}{replication note}. The finite-amplitude fits, finite history of the numerical evolution and original floating-point quadratures have no interval error guarantee. Each recorded continuum enclosure includes its entire momentum tail and numerical rounding, discretization and parameter representation errors under the stated decimal inputs.
+
+The archived revision-2 run in a fresh virtual environment gave \(1.66\times10^{-9}\) for the thermal fit and \(8.50\times10^{-8}\) for refined time evolution. The instructions for reproducing the results and verifying hashes are in \href{https://github.com/ruoguli/physics-commons-solutions/blob/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029/README.md}{README.md}. The exact package versions and file hashes used for the new runs are in \href{https://github.com/ruoguli/physics-commons-solutions/blob/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029/results/v2/run-manifest.json}{run-manifest.json}.
+
+A separate Linux replay using Python 3.10.12 and python-flint 0.9.0 reproduced all 35 dynamic case records and the complete equilibrium JSON from the server. \href{https://github.com/ruoguli/physics-commons-solutions/blob/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029/results/v2/interval_verify.json}{Dynamic enclosures} · \href{https://github.com/ruoguli/physics-commons-solutions/blob/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029/results/v2/interval_equilibrium.json}{Equilibrium enclosures}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\linewidth]{pc6029_figures/population_pole_convergence.pdf}
+\caption{Recorded outward bounds on the relative deviation of the scaled
+complete Hartree coefficient from its analytic residue. Each curve uses
+seven switching rates for one of the five parameter sets. The values are
+extracted from the archived continuum interval calculation. Positive- and
+negative-frequency bounds overlap at this plotting scale. Finite-rate
+deviations are distinct from the much smaller numerical enclosure radii.}
+\label{fig:convergence}
+\end{figure}
+
+\section*{Discussion}
+The neutral projection controls the trace of a spatially uniform density
+response. A zero-transfer intermediate density matrix can still alter
+momentum populations, and those populations enter the next commutator.
+The contour calculation isolates the resulting poles and bounds the
+second-harmonic cascade. The result therefore depends on more than the
+presence of a finite screened Coulomb line.
+
+The static thermal coefficient includes the second-order change of chemical
+potential that enforces the density constraint. The ordered static path
+through distinct transfers reproduces that term, while the exactly projected
+real-time amplitude derivative retains the population singularity. These
+conclusions rely on the stated order of the amplitude, volume, transfer,
+and rate limits. A relaxation law, a finite observation interval, or a
+finite-part prescription specifies a further response problem and should be
+stated explicitly when comparing stationary coefficients.
+
+\section*{Data, verification status, and AI assistance}
+The original derivation, programs, interval enclosures, run records, and
+source audit are available at the pinned research revision
+\cite{Li6029Artifact}. Physics Commons accepted the submission with status
+AI-checked on December 6, 2026 \cite{Li6029Issue}. The result is supported
+by the analytic arguments and the documented interval checks. The problem
+has no automatic proof checker. OpenAI Codex assisted with the derivation,
+implementation, numerical review, literature checks, and preparation of
+this manuscript. The computations use Python, NumPy, SciPy, mpmath, and
+python-flint with Arb arithmetic.
+
+The accompanying source bundle includes the manuscript, bibliography,
+figure data and generator, and the public supplementary materials.
+The five reproduction scripts are run from the supplementary directory.
+The environment and exact package versions are specified there.
+\begin{lstlisting}
+python3 code/validate.py
+python3 code/check_secular.py
+python3 code/check_convergence.py
+python3 code/interval_verify.py
+python3 code/interval_equilibrium.py
+\end{lstlisting}
+The figure uses archived certified bounds. Its regeneration requires
+Matplotlib and does not rerun the interval integrations.
+\appendix
+\section{Population-pole estimates and screening}\label{app:poles}
+Use \(\hbar=k_{\mathrm B}=1\), \(k>0\), \(m,T>0\), \(g_s\in\mathbb N_{>0}\) and \(\mu\in\mathbb R\). Take the thermodynamic limit at fixed density and positive common switching rate \(\eta\), after taking the amplitude derivatives at zero field. The unperturbed spin occupation is \(f_\beta(e-\mu)=(1+e^{(e-\mu)/T})^{-1}\). The density normalization per unit volume and the symmetric derivative conventions are those of Sections 1 and 3.
+
+Write \(q_+=(k,\omega+i\eta)\), \(q_-=(-k,-\omega+i\eta)\), \(Z_\eta=Z_0(q_+,q_+,q_-)\), \(b=m/k\), \(a=k^2/m\), and
+
+\[
+ \begin{aligned}
+ F(p)&=A_F\log(1+e^{(\mu-p^2/(2m))/T}),\qquad A_F=\frac{g_s mT}{4\pi^2},\\
+ h_\omega(x)&=F(b(\omega-x)-k/2)-F(b(\omega-x)+k/2).
+ \end{aligned}
+\]
+
+All integrals below are Lebesgue integrals at positive \(\eta\), or explicitly specified contour integrals. \(F\) includes the exact transverse momentum integral and the spin multiplicity.
+
+\begin{proposition}[Ideal population-pole expansion]\label{prop:poles}
+For real \(\omega\), set \(c_2=i\pi b\,h_\omega(0)\) and \(c_1=-\pi b\,h_\omega'(0)\). Then
+
+\[
+ Z_\eta=\frac{c_2}{\eta^2}+\frac{c_1}{\eta}+R_\eta,\qquad |R_\eta|\le C_Z .
+\tag{P1}
+\]
+
+A cutoff \(\eta_0>0\) and \(C_Z\) valid for \(0<\eta\le\eta_0\) appear below. They depend on \(k,m,T,\mu,g_s\) and are independent of real \(\omega\). For \(\omega\ne0\), \(c_2=-i\,\operatorname{Im}L_0^R(k,\omega)\ne0\). For \(\omega=0\) one has \(c_2=0\) and
+
+\[
+ c_1=C_{\rm stat}:=\frac{g_s m^2}{4\pi k} f_\beta(k^2/(8m)-\mu)>0.
+\tag{P2}
+\]
+\end{proposition}
+
+\hypertarget{strip-and-tail-estimates}{%
+\subsection{Strip and tail estimates}\label{strip-and-tail-estimates}}
+
+Define
+
+\[
+ \lambda=\frac{1}{2mT},\qquad
+ P_0=\sqrt{2m(|\mu|+2T)},\qquad
+ s_p=\min\{\sqrt{mT},\,\pi mT/(4P_0)\},\qquad
+ \delta=\frac{k s_p}{2m}.
+\]
+
+For \(p=u+iv\) and \(|v|\le s_p\), the argument of the exponential in \(F(p)\) has imaginary part \(-uv/(mT)\). On \(|u|\le P_0\) its magnitude is at most \(\pi/4\) in imaginary part. On \(|u|\ge P_0\) the exponential has modulus at most \(e^{-3/2}\). Thus \(1+\exp((\mu-p^2/(2m))/T)\) has strictly positive real part throughout the strip. Use the principal logarithm there. On the tail, \(|\log(1+w)|\le 2|w|\) for \(|w|\le 1/2\), giving
+
+\[
+ |F(u+iv)|\le 2A_F \exp(|\mu|/T+1/2)\exp(-\lambda u^2)
+ \quad (|u|\ge P_0).
+\tag{P3}
+\]
+
+For \(|u|\le P_0\), its modulus is bounded by \(A_F[\log(1+\exp(|\mu|/T+1/2))+\pi/2]\). The following two constants bound its supremum and the integral of its absolute value along each horizontal line in the strip:
+
+\[
+ M_F=A_F[\log(1+\exp(|\mu|/T+1/2))+\pi/2+1],\quad
+ B_F=2P_0 M_F+\frac{2A_F e^{|\mu|/T+1/2-\lambda P_0^2}}{\lambda P_0}.
+\]
+
+Here and below, \(\int_{|u|>R} e^{-\lambda u^2}\,du\le e^{-\lambda R^2}/(\lambda R)\), by the substitution \(u\,du\) on each tail. Consequently \(H_\infty=2M_F\), \(H_1=2B_F/b\) are respective bounds for \(h_\omega\) on \(|\operatorname{Im}x|\le 2\delta\) and its \(L^1\) norm on each horizontal line there. Real shifts of \(x\) satisfy the same bounds. In particular, all vertical edges in the contour shifts below tend to zero by (P3). The bounds also apply to sequences of parameters in compact subsets of the specified domain.
+
+\hypertarget{exact-integrand-and-contour-shift}{%
+\subsection{Exact integrand and contour shift}\label{exact-integrand-and-contour-shift}}
+
+Use \(x=\omega-kp/m-a/2\), so \(dp\) corresponds to \(b\,dx\) after reversing the integration limits. Let
+
+\[
+ S(x)=\frac{h_\omega(x)}{x^2+\eta^2},\qquad
+ U(x)=\frac{h_\omega(x)/(x+i\eta)-h_\omega(x-a)/(x-a+i\eta)}
+                 {x-a/2+i\eta}.
+\]
+
+The opposite input pair has an intermediate matrix element \(S(x+a)-S(x)\) and the two positive inputs have \(U(x)\). The recursion (11) gives
+
+\[
+ Z_\eta=b\int_{\mathbb R}
+ I(x)\,dx,\qquad
+ I(x)=\frac{2[S(x+a)-2S(x)+S(x-a)]+U(x)-U(x+a)}{x+3i\eta}.
+\tag{P4}
+\]
+
+The factor two reflects the two choices of a positive input in the last commutator. In the opposite pair recursion the difference of the two usual one-body denominators gives \(2i\eta/(x^2+\eta^2)\). The pair's zero spatial momentum then gives the divisor \(2i\eta\). Thus only the trace of this intermediate matrix vanishes.
+
+Take \(\eta_0=\delta/2\). Shift \(I\) to \(\mathbb R+i\delta\). Its only upper poles are at \(x=i\eta,\,-a+i\eta,\,a+i\eta\), with the latter two separated from the central pole by \(a\). Every denominator belonging to \(U\), including its shift, has its poles below the real axis. The residue theorem gives the exact identity
+
+\[
+ Z_\eta=i\pi b\,h_\omega(i\eta)
+       \left(\frac{1}{\eta^2}-\frac{16}{a^2+16\eta^2}\right)
+       +b\int_{\mathbb R+i\delta} I(x)\,dx .
+\tag{P5}
+\]
+
+Indeed the central upper pole contributes \(i\pi b h_\omega(i\eta)/\eta^2\). The combined residue contribution of the separated peaks is \(2\pi b h_\omega(i\eta)\,[(-a+4i\eta)^{-1}+(a+4i\eta)^{-1}]/\eta\), which equals the second term of the prefactor in (P5). The opposite signs of \(a\) in this sum remove its potential \(1/\eta\) term. This cancellation holds at every real \(\omega\). Every factor of the three linear divisors of each term on the shifted contour has modulus at least \(\delta/2\). The sum of numerator weights is at most \(8+4=12\), so the absolute value of the contour contribution is bounded by \(96 b H_1/\delta^3\). This estimate covers both the neighborhoods of all real resonance centers and the integral away from them.
+
+Cauchy's coefficient bound on the circle of radius \(\delta\) yields
+
+\[
+ |h_\omega(i\eta)-h_\omega(0)-i\eta h_\omega'(0)|
+ \le 2H_\infty \eta^2/\delta^2,
+\]
+
+which proves (P1) with, for example,
+
+\[
+ C_Z=b\left(\frac{96 H_1}{\delta^3}
+       +\frac{2\pi H_\infty}{\delta^2}+\frac{16\pi H_\infty}{a^2}\right).
+\tag{P6}
+\]
+
+To identify the coefficients, put \(p_*=m\omega/k-k/2\). The linear retarded boundary has imaginary part \(-\pi b\,h_\omega(0)\), since \(y/(x^2+y^2)\) is an approximate identity of mass \(\pi\). Its real boundary exists by the same upward contour shift used below. The two energies at \(p_*\) and \(p_*+k\) differ by \(\omega\), and \(F(p)\) strictly decreases with \(p^2/(2m)\). This gives \(\operatorname{sgn} h_\omega(0)=\operatorname{sgn}\omega\). At \(\omega=0\), \(p_*=-k/2\); differentiating \(F\) gives \(F'(p)=-g_s\,p\,f_\beta(p^2/(2m)-\mu)/(4\pi^2)\), hence \(h_0'(0)=-g_s m f_\beta(k^2/(8m)-\mu)/(4\pi^2)\). This proves (P2). The original \(O(\eta^{-1})\) and \(O(1)\) remainder orders follow, with (P1) also identifying the subleading dynamic term.
+
+\hypertarget{linear-screening}{%
+\subsection{Linear screening}\label{linear-screening}}
+
+For any \(K>0\), let \(b_K=m/K\) and set \(w_K(t)=b_K[F(b_Kt-K/2)-F(b_Kt+K/2)]\). It is odd and strictly positive for \(t>0\). The spectral representation is
+
+\[
+ L_0(K,z)=\int_{\mathbb R}\frac{w_K(t)}{z-t}\,dt
+           =\int_0^\infty\frac{2t\,w_K(t)}{z^2-t^2}\,dt.
+\tag{P7}
+\]
+
+For \(\operatorname{Im}z>0\) and \(\operatorname{Re}z\ne0\), the imaginary part of \(L_0\) has strict sign opposite to \(\operatorname{Re}z\), by the sign of \(\operatorname{Im}z^2\). For purely imaginary \(z\), (P7) is strictly negative and real. On the real boundary the imaginary part is \(-\pi w_K(\Omega)\), nonzero at \(\Omega\ne0\). At zero real frequency \(L_0^R(K,0)=-2\int_0^\infty w_K(t)\,dt/t<0\), a convergent integral since \(w_K(t)=O(t)\) at zero. Thus for \(0<v(K)<\infty\) there are no zeros of \(\epsilon(K,z)=1-v(K)L_0(K,z)\) in the open upper half-plane or on the real retarded boundary at \(K>0\) in this finite-temperature model. One has \(|\epsilon_R(K,\Omega)|\ge v(K)\pi |w_K(\Omega)|\) when \(\Omega\ne0\), and \(\epsilon_R(K,0)>1\). For \(v(K)=0\) simply use \(\epsilon=1\).
+
+There is a quantitative boundary estimate. With \(h_{K,\Omega}\), \(H_{1,K}\), \(\delta_K\) defined by replacing \(k,\omega\) by \(K,\Omega\), shift \(x\) to \(\mathbb R+i\delta_K\) in the linear integral \(b_K\int h_{K,\Omega}(x)/(x+iy)\,dx\). There are no upper poles for \(y>0\), and the integral on the shifted line extends to \(y=0\). Subtracting the two fractions gives
+
+\[
+ |L_0(K,\Omega+iy)-L_0^R(K,\Omega)|
+ \le b_K H_{1,K}y/\delta_K^2,\qquad y\ge0 .
+\tag{P8}
+\]
+
+This representation is differentiable in \(\Omega\), locally with bounded derivative, by the same strip bounds and differentiation under the integral. Alternatively, in \(L_0(K,\Omega+iy)\) move the contour for \(t\) below the real axis in (P7) before varying the real part of the denominator. Isotropy gives \(L_0(-k,-\omega+i\eta)=L_0(k,\omega+i\eta)^*\).
+
+\hypertarget{quadratic-cascade}{%
+\subsection{Quadratic cascade}\label{quadratic-cascade}}
+
+Write \(Y_{\rm in}=Y_0(q_+,q_+)\) and \(Y_{\rm out}=Y_0(2q_+,q_-)\). The former is \(b\int U(x)\,dx\). The latter is \(b\int J(x)\,dx\), with \(h=h_\omega\) and
+
+\[
+ J(x)=\frac{1}{x+3i\eta}
+ \left[\frac{h(x+a)}{x+a-i\eta}-\frac{h(x-a)}{x-a-i\eta}
+       +\frac{h(x)+h(x-a)}{2(x-a/2+i\eta)}
+       -\frac{h(x+a)+h(x)}{2(x+a/2+i\eta)}\right].
+\tag{P9}
+\]
+
+Both formulas follow directly by applying the two-input recursion to the indicated fields. Shifting as in (P5) gives \(|Y_{\rm in}|\le M_{\rm in}:=2bH_1/\delta^2\). The two upper poles of \(J\) are at \(\pm a+i\eta\); the extra denominator at either pole has modulus at least \(a\). Thus \(|Y_{\rm out}|\le M_{\rm out}:=b(16H_1/\delta^2+4\pi H_\infty/a)\). The shifted integrals and explicit residues have finite limits and are continuous as \(\eta\downarrow0\). All estimates here are for \(0<\eta\le\delta/2\), including for \(\omega=0\).
+
+\hypertarget{proposition-2}{%
+\subsection{Proposition 2}\label{proposition-2}}
+
+In the repulsive Hartree model with the exact spatial constant mode projected out, let \(\chi_\eta\) be the coefficient of \(A^3\) in the positive fundamental Fourier component of \(Ae^{\eta t}\cos(kx-\omega t)\), with \(e^{3\eta t}\) factored out. Set \(D_\eta=\epsilon(2q_++q_-)\epsilon(q_+)^2\epsilon(q_-)\), \(D_0=\epsilon_R(k,\omega)^2|\epsilon_R(k,\omega)|^2\). Then
+
+\[
+ \chi_\eta=\frac{Z_\eta+Y_{\rm out}\,\dfrac{v(2k)}{\epsilon(2q_+)}\,Y_{\rm in}}{16D_\eta}.
+\tag{P10}
+\]
+
+Equation (14) of the main analysis is a symmetric third derivative, with three pairings. Two pairings have exactly zero spatial transfer and vanish under the projection. The other pairs the two positive inputs. The three permutations of \(+,+,-\) give \(3(A/2)^3/3!=A^3/16\). The output rate is \(3\eta\) and \(\epsilon(q_-)\) has the conjugate boundary value specified above.
+
+In particular, for fixed \(\omega\ne0\),
+
+\[
+ \chi_\eta=\frac{-i\,\operatorname{Im} L_0^R(k,\omega)}{16D_0\eta^2}
+ +O(\eta^{-1}),
+\tag{P11}
+\]
+
+and at strictly zero real frequency,
+
+\[
+ \chi_\eta=\frac{C_{\rm stat}}{16\epsilon_R(k,0)^4\eta}+O(1).
+\tag{P12}
+\]
+
+For explicit bounds, index the four external factors (including the two repeated factors) and the second harmonic by \(j\). Denote their nonzero boundary values by \(\epsilon_{j,0}\), their momentum magnitude by \(K_j\), and their imaginary frequency by \(c_j^{\rm rate}\eta\), with rates \(3,1,1,1,2\). Set \(s_j=v(K_j)c_j^{\rm rate} b_{K_j} H_{1,K_j}/\delta_{K_j}^2\) and
+
+\[
+ \eta_*=\min\!\left\{\delta/2,\ \min_{j:\,s_j>0}\frac{|\epsilon_{j,0}|}{2s_j}\right\},
+ \qquad M_D=\prod_{j\ {\rm external}} \frac{2}{|\epsilon_{j,0}|},\qquad
+ B_D=M_D\sum_{j\ {\rm external}}\frac{s_j}{|\epsilon_{j,0}|}.
+\]
+
+Omit the inner minimum for vanishing interaction. For \(0<\eta\le\eta_*\), (P8) gives \(|\epsilon_j(\eta)|\ge|\epsilon_{j,0}|/2\). Telescoping the product of reciprocals gives \(|D_\eta^{-1}|\le M_D\) and \(|D_\eta^{-1}-D_0^{-1}|\le B_D\eta\). Define \(M_C=2v(2k)M_{\rm in}M_{\rm out}/|\epsilon_{2,0}|\) for the second-harmonic factor. The difference in (P11) is bounded by
+
+\[
+ \frac{|c_2| B_D+M_D[|c_1|+(C_Z+M_C)\eta_*]}{16\eta}.
+\]
+
+At zero frequency the difference in (P12) is bounded by \([|c_1|B_D+M_D(C_Z+M_C)]/16\). These constants depend only on the stated gas parameters, the interaction at the two momenta and the indicated boundary dielectric values. They can be chosen uniformly on compact subsets with \(k,m,T>0\), finite \(\mu,\omega\) and bounded repulsive Coulomb strength, since the dielectric values are continuous and nonzero there. Neither leading term can be canceled by the bounded cascade.
+
+\hypertarget{joint-low-frequency-approach}{%
+\subsection{Joint low-frequency approach}\label{joint-low-frequency-approach}}
+
+Since \(h_\omega(x)=h_0(x-\omega)\) and \(h_0\) is odd, \(-\pi b h_\omega'(0)\to C_{\rm stat}\) as \(\omega\to0\). The leading dynamic term \(c_2/\eta^2\) is purely imaginary for real \(\omega\). The bounded remainder in (P1) implies \(\operatorname{Re}Z_\eta\ge C_{\rm stat}/(2\eta)-C_Z\) for all sufficiently small \(|\omega|\). The cascade stays bounded and \(D_\eta\) stays bounded above in that neighborhood. Thus \(|\chi_\eta|\) diverges along every joint real \(\omega\to0,\eta\downarrow0\) in the same exact spatial projection and continuum protocol. If \(\omega/\eta\to s\in\mathbb R\), the more precise limit is
+
+\[
+ \eta\chi_\eta\longrightarrow
+ \frac{C_{\rm stat}(1+i s)}{16\epsilon_R(k,0)^4}.
+\tag{P13}
+\]
+
+This uses \(h_\omega(0)=-\omega h_0'(0)+O(\omega^3)\). The constants in that expansion depend on the same strip bounds. The theorem concerns an amplitude derivative taken at positive switching rate. Interchanging it with a finite-amplitude evolution for an unlimited time, or with an equilibrium preparation, defines a different response problem.
+
+\section{Distinct-transfer limits}\label{app:limits}
+Use the normalization and ideal recursion of Sections 1 and 3. In real time the Coulomb operator annihilates the exactly constant spatial mode. All four-vectors below have nonzero spatial components unless a limit is explicitly taken.
+
+\hypertarget{positive-switching-rates}{%
+\subsection{Positive switching rates}\label{positive-switching-rates}}
+
+Write the one-body single-input kernel
+
+\[
+ A_{\mathbf r,z}(\mathbf p)
+ =\frac{f_{\mathbf p}-f_{\mathbf p+\mathbf r}}{z-\Delta_{\mathbf r}(\mathbf p)},
+ \qquad \Delta_{\mathbf r}(\mathbf p)=e_{\mathbf p+\mathbf r}-e_{\mathbf p}.
+\]
+
+Integrals in this section include \(g_s\,d^3p/(2\pi)^3\). At fixed positive imaginary parts every denominator in the ideal recursion is bounded away from zero. Differentiation in momenta through any fixed order is dominated locally by a polynomial times a translated Gaussian. This follows by differentiating \(f\), using \(f(E)\le e^{(\mu-E)/T}\), and observing that derivatives of each kinetic-energy difference are at most affine in \(\mathbf p\). Taylor expansions at zero transfer and limits at fixed positive regulators therefore commute with the momentum integral.
+
+For the linear kernel, translate the second occupation term to write
+
+\[
+ L_0(\mathbf P,\nu)=\int f_{\mathbf p}
+ \left[\frac{1}{\nu-\mathbf P\cdot\mathbf p/m-P^2/(2m)}
+       -\frac{1}{\nu-\mathbf P\cdot\mathbf p/m+P^2/(2m)}\right]\,d\Pi_p .
+\]
+
+The leading quadratic term at fixed \(\operatorname{Im}\nu>0\) is \(nP^2/(m\nu^2)\). The remainder is \(O(P^4)\) by the Taylor bounds and inversion symmetry. Hence \(W=v/\epsilon\) has expansion (15) for \(v=C/P^2\), \(C>0\).
+
+For the hard pair \((\mathbf k,z),(-\mathbf k+\mathbf P,w)\) with \(\nu=z+w\), the integral of its quadratic numerator in (11) is zero for every \(\mathbf P\). Its derivative integrates to zero as well. In the denominator the derivative produces \(\mathbf P\cdot\mathbf p/(m\nu^2)\). For any integrable \(B\) with finite first moment, \(\int \mathbf p[B(\mathbf p)-B(\mathbf p+\mathbf k)]\,d\Pi_p=\mathbf k\int B\,d\Pi_p\). This yields the coefficient in (17).
+
+For \(Y_0((\mathbf P,\nu),(\mathbf r,z))\) the numerator itself vanishes at \(\mathbf P=0\). Its first-order term is
+
+\[
+ \mathbf P\cdot\left[
+ -\nabla_{\mathbf p} A_{\mathbf r,z}(\mathbf p)
+ -\frac{\nabla f_{\mathbf p}-\nabla f_{\mathbf p+\mathbf r}}{\nu}\right].
+\]
+
+Write \(u=\mathbf r/m\), \(H=z-\Delta_{\mathbf r}\) and \(H'=H+\nu\). Integration by parts with \(1/H'\) gives an integral of \((\mathbf P\cdot u) (f_{\mathbf p}-f_{\mathbf p+\mathbf r})(1/H+1/\nu)/(H')^2\). The identity \((1/H+1/\nu)/(H')^2=(1/H-1/H')/\nu^2\) gives (16). In the screened cascade the two linear terms in \(\mathbf P\) multiply the \(P^{-2}\) in \(W\), yielding (18). Its directional dependence excludes an order-independent continuation from \(P>0\) to the exact projected mode.
+
+There is also an explicit comparison after subsequently removing the common \(\eta\). In (18), set \(\nu=2i\eta\), \(z_r=z=\omega+i\eta\), \(w=-\omega+i\eta\), \(\mathbf r=\mathbf k\) and choose the direction of the spatial approach. Let \(B_\eta\) be (18) with these arguments. By the boundary regularity in (P8),
+
+\[
+ \lim_{\eta\downarrow0}\eta B_\eta
+ = -\frac{C(\hat{\mathbf e}\cdot\mathbf k)^2}{m^2\omega_p^2}
+    \operatorname{Im} L_0^R(k,\omega)\,\partial_\omega L_0^R(k,\omega).
+\tag{D1}
+\]
+
+Indeed, \(\nu^4(1-\omega_p^2/\nu^2)=\nu^2(\nu^2-\omega_p^2)\), the first bracket in (18) is \(-2i\eta\,\partial_\omega L_0^R+O(\eta^2)\), and the second is \(-2i\,\operatorname{Im}L_0^R+O(\eta)\). This ordered change in the cascade is at most \(O(\eta^{-1})\) at fixed nonzero real \(\omega\). It preserves the leading \(\eta^{-2}\) pole in the full coefficient. At \(\omega=0\), the second bracket vanishes for every \(\eta>0\), by (P7), so \(B_\eta=0\) in this spatial-first path. In particular, taking the spatial limit first at zero real frequency leaves the \(\eta^{-1}\) pole.
+
+\hypertarget{the-static-real-frequency-path-through-nonzero-transfers}{%
+\subsection{The static real-frequency path through nonzero transfers}\label{the-static-real-frequency-path-through-nonzero-transfers}}
+
+Fix a small positive \(P\) and use collinear input momenta
+
+\[
+ k_1=k,\qquad k_2=k+P^2/k,\qquad k_3=-k+P .
+\tag{D2}
+\]
+
+For \(0<P<k/10\), each nonempty subset has nonzero total momentum. Set all their real frequencies to zero and use \(z_j=i\eta\). The proof below shows that at fixed \(P\), the continuum retarded limit equals the static equilibrium derivative at these distinct momenta through cubic order. The limit \(P\downarrow0\) is taken last.
+
+For a permutation of \(n\) input labels, let \(\sigma_0=0,\ \sigma_j=\sum_{\ell=1}^j k_{\pi_\ell}\), \(E_j=(p+\sigma_j)^2/(2m)\), \(w_j=E_j-ij\eta\). Define \(\mathcal F(E)=A_F\log(1+e^{(\mu-E)/T})\). The contribution of this ordered momentum chain to the \(n\)-th ideal density derivative is
+
+\[
+ \int_{\mathbb R}\sum_{j=0}^n
+ \frac{\mathcal F(E_j)}{\prod_{\ell\ne j}(w_j-w_\ell)}\,dp .
+\tag{D3}
+\]
+
+To derive (D3), view the finite sum at fixed \(p\) as the divided difference at \(w_0,\ldots,w_n\) of the interpolation data \(\mathcal F(E_j)\). Its recurrence subtracts the divided difference on \(w_1,\ldots,w_n\) from the one on \(w_0,\ldots,w_{n-1}\), then divides by \(w_0-w_n\). The first slice omits the first input and starts at its shifted momentum. The second omits the last input and starts at \(p\). In the sum over permutations these give the shifted and unshifted terms of (11), since \(w_0-w_n=i n\eta-E_n+E_0\). The base case is the occupation \(\mathcal F(E_0)\). Mixed positive rates use their accumulated sum in \(w_j\) instead of \(j\eta\). This covers the induced-field input with rate \(2\eta\) in the quadratic cascade.
+
+All \(\sigma_j\) in each chain are distinct, since their differences are subset sums. A degeneracy \(E_j=E_\ell\) occurs only at \(p=-(\sigma_j+\sigma_\ell)/2\). At a fixed \(p\), each degenerate cluster is at most a pair, because \(p+\sigma\) has at most two distinct values with a given squared modulus on the line. Simultaneous disjoint pairs are allowed. Use disjoint neighborhoods of the finite set of crossing locations. In each neighborhood, noncoincident gaps at the center stay bounded below, including their complex counterparts for \(\eta>0\) since their real parts are bounded below in absolute value. For a coincident pair write \(P_j=\prod_{r\notin\{j,\ell\}}(w_j-w_r)^{-1}\). Their sum is
+
+\[
+ \frac{(\mathcal F(E_j)-\mathcal F(E_\ell))P_j+
+                 \mathcal F(E_\ell)(P_j-P_\ell)}{w_j-w_\ell}.
+\]
+
+The first numerator has an absolute bound proportional to \(|E_j-E_\ell|\le |w_j-w_\ell|\), by the mean value theorem. The second has a bound proportional to \(|w_j-w_\ell|\) by telescoping the reciprocals in the products. Dividing gives a bound uniform in \(p,\eta\) in the neighborhood for this fixed list of shifts. Outside these neighborhoods the real gaps bound the denominators directly. For large \(|p|\), each gap has absolute value bounded below by a positive constant times \(|p|\), and each occupation has a translated Gaussian bound. This gives an integrable dominator. Dominated convergence in (D3) therefore yields the divided difference of \(\mathcal F\) with the real nodes \(E_0,\dots,E_n\).
+
+The equilibrium divided difference is continuous under coalescence of real nodes. Its simplex integral is the average of \(\mathcal F^{(n)}\) at the convex combination of the nodes divided by \(n!\), as follows from the fundamental theorem of calculus iterated in the divided difference. For momenta from a bounded set, all nodes at sufficiently large \(|p|\) have energy at least \((|p|-\max_j|\sigma_j|)^2/(2m)\). The derivatives of \(\mathcal F\) through cubic order decay exponentially in that energy. This proves continuity of the integrated equilibrium kernels under \(P\downarrow0\) including repeated momenta and energies.
+
+All static dielectrics are strictly positive by (P7). At each nonzero intermediate momentum the static expression is the equilibrium one, by (D3). As \(P\downarrow0\), \(L_0(P,0)\to L_{00}^{\rm eq}=-\kappa\), so \(W(P,0)\to1/\kappa\). Each soft cascade tends to \(Y_0^{\rm eq}(k,0)Y_0^{\rm eq}(k,-k)/\kappa\). With both soft pairs, (14) tends to the numerator and external factors in (24), after the \(1/16\) normalization of the eventual monochromatic response. Thus two successive limits through (D2), first \(\eta\downarrow0\) at fixed \(P\) and static real frequencies and then \(P\downarrow0\), recover the re-equilibrated fixed-density result. The estimates in the crossing proof are at fixed \(P\) and do not claim uniformity in \(P,\eta\). They also explain why setting \(P=0\) in (D3) before discarding the regulator invalidates the pair cancellation whenever the chain has repeated spatial nodes.
+
+\section{Fixed particle number and thermodynamic preparation}\label{app:number}
+\hypertarget{causal-derivatives}{%
+\subsection{Causal derivatives}\label{causal-derivatives}}
+
+In a periodic box of volume \(\mathcal V\) the free canonical one-body density matrix is diagonal in plane waves and spin. The equal-time Hartree equation (10) is a commutator equation. Thus it propagates the canonical one-body occupations, and its trace per volume is \(N/\mathcal V\) throughout. For any finite time interval the amplitude derivatives can be taken at \(A=0\) in this equation. For a collinear drive and homogeneous preparation only modes at integer multiples of \(k\) occur. The projected Hartree potential is a bounded operator along this sector because \(|n_{\ell k}|\le\|\rho\|_1/\mathcal V\) and \(\sum_{\ell\ne0}v(\ell k)<\infty\). On a finite time interval the equation in the interaction picture has a locally Lipschitz quadratic term in the trace norm. Differentiating the resulting integral equation produces (11) for the ideal part and the Hartree chain rule (14).
+
+For the causal protocol the past cutoff may then be moved to \(-\infty\) at fixed \(\eta>0\). Through cubic order only finitely many spatial modes occur. For each nonzero such mode the linear screened propagator has a causal convolution representation with at most polynomial growth. To see this, in the linear response (P7) use the finite-volume positive measure \(d\lambda(t)=2t\,dw_K(t)\) on \(t>0\), in place of \(2t\,w_K(t)\,dt\). It is finite by the kinetic-energy moment bound of the initial occupation. The canonical occupation decreases with the energy. For any two orbitals with ordered energies, pair the configurations in which exactly one of them is occupied and compare their Boltzmann weights. Inversion makes the full spectral weight odd, so (P7) follows in the box as well. If \(T_0\) denotes multiplication by \(t^2\) on \(L^2(d\lambda)\) and \(u=1\), then \(L_0=\langle u,(z^2-T_0)^{-1}u\rangle\). Direct rank-one inversion represents \(L_0/(1-vL_0)\) with \(T_0+v|u\rangle\langle u|\) replacing \(T_0\). This operator is nonnegative. The inverse time transform of its resolvent has causal kernel \(-\theta(s)\sin(s\sqrt{T_0+v|u\rangle\langle u|})/\sqrt{T_0+v|u\rangle\langle u|}\) between \(u\)'s. Its magnitude is at most \(s\|u\|^2\) for \(s\ge0\), with the formula interpreted by continuity at spectral value zero. The linear total-field operator is \(1+v L_0/(1-vL_0)\). This estimate and the unitarity of the free one-body propagator give integrable exponential bounds for the causal convolutions at each fixed perturbative order. At a time \(t\), each factor of the drive brings \(e^{\eta t}\). In particular the derivatives at zero with finite past cutoff converge to the switched-on coefficients used here. No bound uniform in \(\eta\) is used in taking that cutoff away.
+
+\hypertarget{thermodynamic-limit-of-the-initial-occupations}{%
+\subsection{Thermodynamic limit of the initial occupations}\label{thermodynamic-limit-of-the-initial-occupations}}
+
+Fix finite positive density \(n\) and temperature \(T\). Use boxes along a sequence for which the given \(k\) is a Fourier momentum and \(N/\mathcal V\to n\). For each box choose \(\mu_{\mathcal V}\) so that the sum of independent grand-canonical Bernoulli occupations equals \(N\) in expectation. Their success probabilities are \(f_j=f_\beta(e_j-\mu_{\mathcal V})\), with \(j\) including spin. Ordinary Riemann sums and Gaussian tails show \(\mu_{\mathcal V}\to\mu\), where \(\mu\) is the unique solution of \(g_s\int d^3p/(2\pi)^3\,f_\beta(e_{\mathbf p}-\mu)=n\). In detail, choose two finite chemical potentials with the limiting densities on either side of \(n\). Monotonicity and Riemann sum convergence trap \(\mu_{\mathcal V}\) between them. Repeat with any sufficiently small interval about the limiting \(\mu\). The variance \(\sigma^2=\sum_j f_j(1-f_j)\) grows proportionally to \(\mathcal V\), with a positive limiting ratio by the same sums.
+
+For these Bernoulli variables \(S=\sum_j X_j\), conditioning on \(S=N\) gives the canonical state exactly. Its one-body occupation is
+
+\[
+ f_{N,j}= f_j\,\frac{\Pr(S-X_j=N-1)}{\Pr(S=N)} .
+\tag{N1}
+\]
+
+For completeness the ratio tends to one uniformly in \(j\). For the centered characteristic function, each factor at small real \(t\) is \(1-t^2 f_j(1-f_j)/2+O(|t|^3 f_j(1-f_j))\), using the third absolute centered moment. For \(t=u/\sigma\) the product tends to \(e^{-u^2/2}\) for fixed \(u\), from the logarithm of the product. For all \(|t|\le\pi\) its modulus is at most \(\exp(-2\sigma^2\sin^2(t/2))\le\exp(-2u^2/\pi^2)\). Apply dominated convergence in the Fourier inversion formula for a point of the integer law at a distance at most one from its mean. This gives \(\sigma\Pr(S=\ell)\to1/\sqrt{2\pi}\) uniformly over such \(\ell\). Removing a single factor changes the variance by at most \(1/4\) and its rescaled factor tends uniformly to one on compact \(u\)-sets. The same argument gives the corresponding estimate for \(S-X_j\), uniformly in \(j\). Countably many orbitals are allowed since the sum of probabilities is finite in a given box. This proves (N1)'s convergence.
+
+At fixed positive regulators, every integrand in (11) through order three is a finite linear combination of shifted occupations with uniformly bounded denominators. Thus the density derivatives with exactly \(N\) initial particles and those using \(f_j\) differ by a term tending to zero per volume, by (N1). The latter converge by Riemann sums to (12). The finite-volume linear spectral argument and the continuum nonzero dielectric factors justify solving the Hartree equations and passing to their limits at fixed \(\eta\). The order in the theorem is therefore finite-volume amplitude differentiation and causal preparation at positive rate, thermodynamic limit at that rate, then the boundary limit in frequency and rate as specified in (P11)--(P13).
+
+\hypertarget{thermal-branch}{%
+\subsection{Thermal branch}\label{thermal-branch}}
+
+At temperature \(T\) the ideal one-body thermal free energy at prescribed mean density is the Legendre transform of the pressure with respect to \(\mu\). In finite volume for any bounded static one-body perturbation, the same Bernoulli conditioning in the perturbed eigenbasis gives the ratio of canonical partition function to the grand partition function multiplied by \(e^{-\beta\mu N}\) as \(\Pr(S=N)\). The latter has \(\log \Pr(S=N)/\mathcal V\to0\) at the mean-matching \(\mu\), since the variance is proportional to \(\mathcal V\). The bounds on that variance follow from the min-max comparison of eigenvalues with the free eigenvalues shifted by the bounded perturbation norm. This is the equivalence at the level of thermodynamic free energies. The static coefficients in (19)--(24) differentiate the thermodynamic thermal branch at fixed density. They do not assert equality with finite-box derivatives in an exactly canonical ensemble. The constrained \(\mu\) is a scalar Lagrange multiplier on that branch, and its derivative is determined by the strictly positive ideal compressibility \(\kappa\).
+
+At finite \(T\) the needed equilibrium derivatives can be evaluated by divided differences of the Fermi function. Replacing their real divided differences by simplex integrals gives bounds on tails and repeated-node limits as in Appendix\textasciitilde{}\ref{app:limits}. The result includes the uniform occupation readjustment and produces (22). Isolated adiabatic following in a finite nondegenerate model instead preserves the initial occupations of the instantaneous states. No thermal branch is selected by that operation.
+
+\bibliographystyle{unsrtnat}
+\bibliography{PC-6029_references}
+\end{document}

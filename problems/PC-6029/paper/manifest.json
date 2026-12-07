@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "files": {
+    "PC-6029_cubic_response.bbl": {
+      "bytes": 4225,
+      "sha256": "b4d58913fedefc6eb7f704c2461d736e3fbfd6c0ba9184c2b517c11ee083f73e"
+    },
+    "PC-6029_cubic_response.pdf": {
+      "bytes": 284358,
+      "sha256": "39416c3fc0146074c16241d2fda4b9cf38d9740c757d8fc414843fc8cb01daf8"
+    },
+    "PC-6029_cubic_response.tex": {
+      "bytes": 74180,
+      "sha256": "8788ddad17ebb122fc632b3bc929403e9ab5d94e487f3165c581796a0533f520"
+    },
+    "PC-6029_references.bib": {
+      "bytes": 3540,
+      "sha256": "f8cc5bc6986a9cb7ec740b3cf97272dc5775ce39d1275dfc39822e07513ec8ed"
+    },
+    "PC-6029_source_bundle.zip": {
+      "bytes": 726807,
+      "sha256": "e0d64b0155bb5e2253e0f4dbd9a9e5a7af8aed74cc3ef21620777ee7723d1a9a"
+    },
+    "build_pc6029.py": {
+      "bytes": 1960,
+      "sha256": "24f01c1072a46537b9780fce6a232bf4e5aaa4e629d07ed5ea88a9f69be4f1f2"
+    },
+    "pc6029_figures/convergence_data.json": {
+      "bytes": 7212,
+      "sha256": "1e1ecb8b9e83c6e5ef5f63393e7a3dbbd31639dd5dda3eb249af51dd3e56766b"
+    },
+    "pc6029_figures/make_figure.py": {
+      "bytes": 1598,
+      "sha256": "c231c0c2f2bde813b6d50082c2a813e868eab9eede813963ee12dff425973521"
+    },
+    "pc6029_figures/population_pole_convergence.pdf": {
+      "bytes": 27061,
+      "sha256": "afd0ba8a417baff327f3689f03516f2cf71beb706cda04631e44c3a02248b6c6"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Vorberger et~al.(2024)Vorberger, Dornheim, B{\"o}hme, Moldabekov, and
+  Tolias]{Vorberger2024}
+Jan Vorberger, Tobias Dornheim, Maximilian~P. B{\"o}hme, Zhandos Moldabekov,
+  and Panagiotis Tolias.
+\newblock {Green's function perspective on the nonlinear density response of
+  quantum many-body systems}.
+\newblock arXiv:2410.01845v1, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.01845v1}.
+
+\bibitem[Moldabekov et~al.(2025)Moldabekov, Ma, Shao, Schwalbe, Svensson,
+  Tolias, Vorberger, and Dornheim]{Moldabekov2026}
+Zhandos~A. Moldabekov, Cheng Ma, Xuecheng Shao, Sebastian Schwalbe, Pontus
+  Svensson, Panagiotis Tolias, Jan Vorberger, and Tobias Dornheim.
+\newblock {Generalized density functional theory framework for the non-linear
+  density response of quantum many-body systems}.
+\newblock arXiv:2512.07457v2, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.07457v2}.
+
+\bibitem[Svensson et~al.(2026{\natexlab{a}})Svensson, Vorberger, Moldabekov,
+  Tolias, Hamann, Shao, Ma, and Dornheim]{SvenssonQuadratic2026}
+Pontus Svensson, Jan Vorberger, Zhandos~A. Moldabekov, Panagiotis Tolias, Paul
+  Hamann, Xuecheng Shao, Cheng Ma, and Tobias Dornheim.
+\newblock {The quadratic density response function for non-interacting fermions
+  at arbitrary temperature}.
+\newblock arXiv:2609.29257v1, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2609.29257v1}.
+
+\bibitem[Svensson et~al.(2026{\natexlab{b}})Svensson, Chuna, Vorberger,
+  Moldabekov, Hamann, Schwalbe, Tolias, and Dornheim]{SvenssonPIMC2026}
+Pontus Svensson, Thomas Chuna, Jan Vorberger, Zhandos~A. Moldabekov, Paul
+  Hamann, Sebastian Schwalbe, Panagiotis Tolias, and Tobias Dornheim.
+\newblock {Reweighting Estimators for Density Response in Path Integral Monte
+  Carlo: Applications to linear, nonlinear and cross-species density response}.
+\newblock arXiv:2604.15934v1, 2026{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2604.15934v1}.
+
+\bibitem[Dornheim et~al.(2021)Dornheim, B{\"o}hme, Moldabekov, Vorberger, and
+  Bonitz]{Dornheim2021}
+Tobias Dornheim, Maximilian B{\"o}hme, Zhandos~A. Moldabekov, Jan Vorberger,
+  and Michael Bonitz.
+\newblock Density response of the warm dense electron gas beyond linear
+  response theory: Excitation of harmonics.
+\newblock \emph{Physical Review Research}, 3:\penalty0 033231, 2021.
+\newblock \doi{10.1103/PhysRevResearch.3.033231}.
+
+\bibitem[Tolias et~al.(2023)Tolias, Dornheim, Moldabekov, and
+  Vorberger]{Tolias2023}
+Panagiotis Tolias, Tobias Dornheim, Zhandos~A. Moldabekov, and Jan Vorberger.
+\newblock {Unravelling the nonlinear ideal density response of many-body
+  systems}.
+\newblock arXiv:2303.09223v2, 2023.
+\newblock URL \url{https://arxiv.org/abs/2303.09223v2}.
+
+\bibitem[Cheng et~al.(2018)Cheng, Sipe, Wu, and Guo]{Cheng2018}
+J.~L. Cheng, J.~E. Sipe, S.~W. Wu, and Chunlei Guo.
+\newblock {Intraband divergences in third order optical response of 2D
+  systems}.
+\newblock arXiv:1808.08354v2, 2018.
+\newblock URL \url{https://arxiv.org/abs/1808.08354v2}.
+
+\bibitem[Johansson(2018)]{Johansson2018}
+Fredrik Johansson.
+\newblock {Numerical integration in arbitrary-precision ball arithmetic}.
+\newblock arXiv:1802.07942v1, 2018.
+\newblock URL \url{https://arxiv.org/abs/1802.07942v1}.
+
+\bibitem[Li(2026{\natexlab{a}})]{Li6029Artifact}
+Ruogu Li.
+\newblock {PC-6029} response derivation and continuum interval certificates.
+\newblock Physics Commons Solutions, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://github.com/ruoguli/physics-commons-solutions/tree/787b6246e3db3a9458c79895849a6df30e3f3d84/problems/PC-6029}.
+\newblock Pinned revision of the public research materials.
+
+\bibitem[Li(2026{\natexlab{b}})]{Li6029Issue}
+Ruogu Li.
+\newblock {PC-6029} solution submission and review.
+\newblock Physics Commons issue 273, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/273}.
+\newblock Accepted with AI-checked status on December 6, 2026.
+
+\end{thebibliography}

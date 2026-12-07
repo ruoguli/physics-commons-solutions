@@ -35,7 +35,7 @@ submissions, confirm the contributors, the exact claim, and the public materials
 
 The root tables link to available PDF, LaTeX, and Markdown manuscripts. Keep
 those links and the corresponding entries in `problems/index.json` current.
-Each problem's `extensions.md` collects additional conclusions with their
-evidence and open questions for further work. Reproductions, corrections,
+Each problem's `extensions.md` records broader research directions and their
+progress. The current proposals are marked as not started. Reproductions, corrections,
 explanations, and proposed extensions are welcome through repository issues
 or pull requests. Contact Ruogu Li at [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com).
