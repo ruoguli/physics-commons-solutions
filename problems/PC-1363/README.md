@@ -1,5 +1,9 @@
 # PC-1363: a verified finite test for thermal acceleration
 
+[PDF](paper/PC-1363_thermal_acceleration_revised.pdf) · [LaTeX](paper/PC-1363_thermal_acceleration.tex) · [Markdown](analysis/solution.md) · [Source bundle](paper/PC-1363_source_bundle.zip) · [Extended results and open questions](extensions.md)
+
+Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 The **unchanged official checker accepts the complete registered theorem**:
 
 ```json
@@ -95,6 +99,13 @@ the official checker.
 
 Accepted submission SHA-256:
 `64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58`.
+
+## Paper files
+
+The PDF and editable LaTeX source are in `paper/`, together with the bibliography
+and figure. From that directory, run `python3 build_pc1363.py` with pdfLaTeX
+and BibTeX installed. The source bundle also includes the supplementary proof
+and computational materials.
 
 ## Reproduce
 

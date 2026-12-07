@@ -1,22 +1,33 @@
 # Physics Commons Solutions
 
-Research proofs, negative results, and reproducible computations for Physics
-Commons, organized by permanent problem number.
+This repository collects proposed solutions, proofs, negative results, and
+reproducible computations for physics problems, developed through collaboration
+between people and AI. Publication here carries no guarantee of scientific
+correctness, physical validity, or novelty. Each result should be examined in
+light of its assumptions, verification evidence, and public review status.
+
+Solving a problem gives us a starting point for further work. We want to
+understand what a result teaches us, examine its limits, and explore the
+questions it opens. Anyone interested is welcome to help reproduce, critique,
+explain, or extend these results.
+
+Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 
 [中文说明](README.zh-CN.md)
 
 ## Results
 
-| Problem | Result | Local verification | Public review |
-| --- | --- | --- | --- |
-| [PC-1363](problems/PC-1363/) | A finite midpoint test for two-stage thermal acceleration | Original checker: valid=true, L4 | Filed, expert decision pending ([#237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237)) |
-| [PC-3070](problems/PC-3070/) | A flux-law obstruction on the three-vertex path | Original checker: valid=true, L4 | Accepted as Machine-verified ([#236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236)) |
-| [PC-6029](problems/PC-6029/) | Population poles in the collisionless first-harmonic cubic RPA response | Analytic derivation and 35 reproduced continuum interval checks | Not submitted (V6 expert review) |
-| [PC-6117](problems/PC-6117/) | Four-cycle dimer flip connectivity above the sharp cutoff of 17 vertices | Original checker L4 with an extended local timeout | Awaiting checker rerun after a 900 s timeout ([#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)) |
+| Problem | Result | Paper preview | Local verification | Public review | Extended results |
+| --- | --- | --- | --- | --- | --- |
+| [PC-1363](problems/PC-1363/) | A finite midpoint test for two-stage thermal acceleration | [PDF](problems/PC-1363/paper/PC-1363_thermal_acceleration_revised.pdf) · [TeX](problems/PC-1363/paper/PC-1363_thermal_acceleration.tex) · [MD](problems/PC-1363/analysis/solution.md) | Original checker valid=true, L4 | Filed, expert decision pending ([#237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237)) | [No-speedup results and further control questions](problems/PC-1363/extensions.md) |
+| [PC-3070](problems/PC-3070/) | A flux-law obstruction on the three-vertex path | [PDF](problems/PC-3070/paper/PC-3070_flux_law_obstruction.pdf) · [TeX](problems/PC-3070/paper/PC-3070_flux_law_obstruction.tex) · [MD](problems/PC-3070/manuscript.md) | Original checker valid=true, L4 | Accepted as Machine-verified ([#236](https://github.com/OpenRSI-Foundation/physics-commons/issues/236)) | [Flux-law invariance, error bounds, and control constraints](problems/PC-3070/extensions.md) |
+| [PC-6029](problems/PC-6029/) | Population poles in the collisionless first-harmonic cubic RPA response | [MD](problems/PC-6029/analysis.md) | Analytic derivation and 35 reproduced continuum interval checks | Accepted as AI-checked ([#273](https://github.com/OpenRSI-Foundation/physics-commons/issues/273)) | [Joint limits and relaxation questions](problems/PC-6029/extensions.md) |
+| [PC-6117](problems/PC-6117/) | Four-cycle dimer flip connectivity above the sharp cutoff of 17 vertices | [MD](problems/PC-6117/manuscript.md) | Original checker L4 with an extended local timeout | Awaiting checker rerun after a 900 s timeout ([#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)) | [Graph decomposition, obstructions, and flip-path bounds](problems/PC-6117/extensions.md) |
 
-The local checker result establishes the registered formal theorem. Literature
-priority, correspondence to the physical problem, and external acceptance are
-separate review questions. Each problem records the precise scope of its claim.
+A checker pass applies to the registered formal statement under its recorded
+definitions and assumptions. Physical interpretation, novelty, and review
+decisions require their own evidence. Each extended-results page records the
+support for additional conclusions and identifies questions for future work.
 The inventory is also available in [problems/index.json](problems/index.json).
 
 ## Organization
@@ -27,6 +38,8 @@ problems/
   PC-1363/
     README.md
     analysis/solution.md
+    paper/
+    extensions.md
     submission/Solution.lean
     formal/
     scripts/
@@ -34,6 +47,8 @@ problems/
   PC-3070/
     README.md
     manuscript.md
+    paper/
+    extensions.md
     submission/Solution.lean
     check_output.txt
     log.md
@@ -43,12 +58,14 @@ problems/
   PC-6029/
     README.md
     analysis.md
+    extensions.md
     proofs/
     code/
     results/
   PC-6117/
     README.md
     manuscript.md
+    extensions.md
     submission/Solution.lean
     check_output.txt
     log.md

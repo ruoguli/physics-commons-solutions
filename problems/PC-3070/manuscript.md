@@ -1,10 +1,12 @@
 # A flux-law obstruction to a thermodynamic formula for static discrete squared Wasserstein distance
 
+Ruogu Li · DEEPCURVE · [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 Research note for Physics Commons PC-3070. Prepared 2026-12-05.
 
 **Claim.** We prove the negative alternative in the public problem statement for a specified control and cost class. On the unit-edge path with three vertices, no endpoint-independent cost determined solely by the joint time distribution of the one-way probability fluxes can have optimized value equal to the static Kantorovich squared distance for every strictly positive endpoint pair. The proof identifies the entire set of attainable costs, so it applies to infima even when no optimizer exists. It does not exclude thermodynamic formulas outside this class.
 
-**Verification status.** The original registered checker accepted `no_flux_law_representation`: `valid=true`, `score=1`, `milestone=L4`, using Lean 4.35.0, exact-type comparison, permitted-axiom checking, and kernel replay. See `check_output.txt` and `submission/Solution.lean`. The formal proof establishes the complete registered obstruction using the shorter two-copy argument in Section 5; the stronger equality-of-law-sets theorem in Sections 2–3 remains a written proof. This is local checker acceptance, not public submission or expert review.
+**Verification status.** The original registered checker accepted `no_flux_law_representation`: `valid=true`, `score=1`, `milestone=L4`, using Lean 4.35.0, exact-type comparison, permitted-axiom checking, and kernel replay. See `check_output.txt` and `submission/Solution.lean`. The formal proof establishes the complete registered obstruction using the shorter two-copy argument in Section 5; the stronger equality-of-law-sets theorem in Sections 2–3 remains a written proof. Physics Commons accepted the submission with Machine-verified status on December 6, 2026. [Acceptance notice](https://github.com/OpenRSI-Foundation/physics-commons/issues/236#issuecomment-7454900394)
 
 ## 1. The question and the specified physical class
 

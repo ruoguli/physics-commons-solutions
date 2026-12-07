@@ -10,18 +10,23 @@
     },
     {
       "path": "README.md",
-      "bytes": 6536,
-      "sha256": "730b92a005cd0602d89f64331830db2a266e64741b80145b54b1a68b09f2dc01"
+      "bytes": 7151,
+      "sha256": "3ea257fe0d3fd59e66ae6a42c8031a915835f5a29690a2cad987c02a34669dc3"
     },
     {
       "path": "analysis/solution.md",
-      "bytes": 28473,
-      "sha256": "de1ce566dca493789a6bb18cf3afedf93718f90d08f0a18871cacb79895b6969"
+      "bytes": 28549,
+      "sha256": "bd68929fdfc3d7e5b99f3c8a9ee78b8197293cda6a90c548f3e499aad096b95f"
     },
     {
       "path": "check_output.txt",
       "bytes": 139,
       "sha256": "26d6129357ac22e918f7469a47e209269bc74b326f86127b5e1687ee3c022739"
+    },
+    {
+      "path": "extensions.md",
+      "bytes": 1789,
+      "sha256": "29e17326bb7f622e5391d22013b29cc5efe367a4ca4b1a8e2d07c2e84ba97c58"
     },
     {
       "path": "formal/Contraction.lean",
@@ -67,6 +72,41 @@
       "path": "log.md",
       "bytes": 13377,
       "sha256": "717192791ea305b0de5edab6f03e62ed6a4572deef5e99ba3c39c25a42da1890"
+    },
+    {
+      "path": "paper/PC-1363_references.bib",
+      "bytes": 2784,
+      "sha256": "47926836b59ec3cc9658a309d44281317cc640ecfff236f46c976f6b142c26db"
+    },
+    {
+      "path": "paper/PC-1363_source_bundle.zip",
+      "bytes": 501356,
+      "sha256": "098da02ce796d622180ae7a547b78afc62faffbc9a9907d849901b8650743564"
+    },
+    {
+      "path": "paper/PC-1363_thermal_acceleration.bbl",
+      "bytes": 3085,
+      "sha256": "298bf10a373af7b614dbc61b9188e4431a9566e687eaca313dede5aaeafc465c"
+    },
+    {
+      "path": "paper/PC-1363_thermal_acceleration.tex",
+      "bytes": 48559,
+      "sha256": "8708c4a2dd6b6657c39f097eb988a9b313a02500bd601e4aea1227d8592deb63"
+    },
+    {
+      "path": "paper/PC-1363_thermal_acceleration_revised.pdf",
+      "bytes": 254894,
+      "sha256": "f36fc9365d709796e41c50679e1454b138464e026e0314d936f2208891ed3ca1"
+    },
+    {
+      "path": "paper/build_pc1363.py",
+      "bytes": 1958,
+      "sha256": "89642ccca83804aef95a80f9b5a4895bbd1ff97e05bd0a614da69dd4cdfae6fa"
+    },
+    {
+      "path": "paper/pc1363_figures/thermal_acceleration.pdf",
+      "bytes": 37226,
+      "sha256": "ede7472b1859cbc69b73e1d64b1036a0ce3fc71dcc809f804eba6f778e87da7d"
     },
     {
       "path": "problem.json",

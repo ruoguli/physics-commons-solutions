@@ -1,5 +1,9 @@
 # PC-6117: four-cycle connectivity of triangular parallelograms
 
+[Manuscript](manuscript.md) · [Extended results and open questions](extensions.md)
+
+Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 **Computer-assisted mathematical result:** for all m,n≥2 with mn even,
 four-edge flips connect all perfect matchings of the triangular-lattice
 parallelogram T(m,n), except for **3×4, 4×3, and 4×4**.

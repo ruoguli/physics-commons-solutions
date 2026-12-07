@@ -1,0 +1,72 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Lu and Raz(2017)]{LuRaz2017}
+Zhiyue Lu and Oren Raz.
+\newblock Nonequilibrium thermodynamics of the {Markovian Mpemba} effect and
+  its inverse.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114\penalty0
+  (20):\penalty0 5083--5088, 2017.
+\newblock \doi{10.1073/pnas.1701264114}.
+\newblock URL \url{https://arxiv.org/abs/1609.05271}.
+
+\bibitem[Gal and Raz(2020)]{GalRaz2020}
+A.~Gal and O.~Raz.
+\newblock Precooling strategy allows exponentially faster heating.
+\newblock \emph{Physical Review Letters}, 124\penalty0 (6):\penalty0 060602,
+  2020.
+\newblock \doi{10.1103/PhysRevLett.124.060602}.
+\newblock URL
+  \url{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.060602}.
+
+\bibitem[Teza et~al.(2026)Teza, Bechhoefer, Lasanta, Raz, and
+  Vucelja]{Teza2026}
+Gianluca Teza, John Bechhoefer, Antonio Lasanta, Oren Raz, and Marija Vucelja.
+\newblock Speedups in nonequilibrium thermal relaxation: {Mpemba} and related
+  effects.
+\newblock \emph{Physics Reports}, 1164:\penalty0 1--97, 2026.
+\newblock \doi{10.1016/j.physrep.2025.10.009}.
+\newblock URL \url{https://arxiv.org/abs/2502.01758}.
+\newblock arXiv:2502.01758v3 (2025); see Sec. 8.1.1.
+
+\bibitem[Nava and Egger(2025)]{NavaEgger2025}
+Andrea Nava and Reinhold Egger.
+\newblock {Pontus--Mpemba} effects.
+\newblock \emph{Physical Review Letters}, 135\penalty0 (14):\penalty0 140404,
+  2025.
+\newblock \doi{10.1103/hhgj-89gj}.
+\newblock URL \url{https://arxiv.org/abs/2505.14622v2}.
+\newblock arXiv:2505.14622v2.
+
+\bibitem[Peluso et~al.(2026)Peluso, Egger, and Nava]{Peluso2026}
+Marco Peluso, Reinhold Egger, and Andrea Nava.
+\newblock Optimal speed-up of multi-step {Pontus--Mpemba} protocols.
+\newblock \emph{Journal of Physics A: Mathematical and Theoretical},
+  59\penalty0 (18):\penalty0 185001, 2026.
+\newblock \doi{10.1088/1751-8121/ae66bc}.
+\newblock URL \url{https://arxiv.org/abs/2602.17296}.
+\newblock arXiv:2602.17296v2.
+
+\bibitem[{OpenRSI Foundation}(2026)]{PhysicsCommons1363}
+{OpenRSI Foundation}.
+\newblock {Physics Commons PC-1363}: Necessary and sufficient conditions for
+  pre-cooling or pre-heating protocols to accelerate equilibration.
+\newblock Problem statement and registered formal target, 2026.
+\newblock URL
+  \url{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-1363}.
+\newblock Consulted December 5, 2026; task identifier PC-001363.
+
+\bibitem[Li(2026)]{Li2026Artifact1363}
+Ruogu Li.
+\newblock {PC-1363}: Verified finite midpoint test for two-stage thermal
+  acceleration---formal proof and reproducibility artifacts.
+\newblock GitHub repository, physics-commons-solutions, 2026.
+\newblock URL
+  \url{https://github.com/ruoguli/physics-commons-solutions/tree/a00b5a6b1809e33aab38ef33e383637763c5b043/problems/PC-1363}.
+\newblock Commit a00b5a6b1809e33aab38ef33e383637763c5b043.
+
+\end{thebibliography}

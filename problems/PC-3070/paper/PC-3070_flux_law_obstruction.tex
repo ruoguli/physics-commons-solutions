@@ -1,0 +1,917 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{courier}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,tabularx,array,float}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+ pdftitle={A flux-law obstruction to thermodynamic representations of static discrete quadratic transport},
+ pdfauthor={Ruogu Li},pdfsubject={Physics Commons PC-3070; stochastic thermodynamics and discrete optimal transport},
+ pdfkeywords={Wasserstein distance, Markov jump process, entropy production, occupation measure, Lean}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small R. Li}
+\fancyhead[R]{\small Flux-law obstruction to static transport}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathcal{D}_{+}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\MM}{\mathcal{M}_{+}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\W}{\mathsf{W}}
+\newcommand{\Leb}{\mathcal{L}^{1}}
+\newcommand{\pA}{p^{\mathrm A}}
+\newcommand{\qA}{q^{\mathrm A}}
+\newcommand{\pB}{p^{\mathrm B}}
+\newcommand{\qB}{q^{\mathrm B}}
+\newcommand{\muF}{\mu_f}
+\newcommand{\V}{V_{\Phi,\tau}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20},
+ backgroundcolor=\color{black!2},xleftmargin=0.5em,xrightmargin=0.5em}
+\title{\LARGE\bfseries A flux-law obstruction to thermodynamic\protect\\
+ representations of static discrete quadratic transport}
+\author{Ruogu Li\\[3pt]\normalsize DEEPCURVE\\[3pt]\normalsize\href{mailto:ruoguli96@gmail.com}{\texttt{ruoguli96@gmail.com}}}
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+Variational formulas relating discrete optimal transport to dissipation and
+kinetic observables raise the question of whether the static squared
+Wasserstein distance admits a similar thermodynamic representation. We prove
+an obstruction on the unit-edge path with three vertices. The admissible
+controls are bounded Borel one-way probability fluxes, with reversible edge
+support and strictly positive state probabilities, over any prescribed
+positive duration. For positive endpoint pairs with the same probability
+increment, the sets of attainable joint time distributions of the fluxes are
+identical. The proof uses finitely many compressed repetitions of an arbitrary
+protocol, without rescaling its flux amplitudes. Consequently, every
+endpoint-independent functional of this distribution has the same optimized
+value at such endpoint pairs. Two explicit rational pairs have static squared
+transport costs $1/2$ and $3/4$, respectively, which rules out a universal
+representation in this cost class. The obstruction includes nonlinear
+combinations of integrated total entropy production, dynamical activity, and
+logarithmic mobility. The registered obstruction theorem has been verified in
+Lean using exact-type comparison and kernel replay; the more general
+invariance theorem is proved analytically. Population-dependent costs,
+time-ordered observables, and restricted control classes remain outside the
+result.
+\end{abstract}
+\noindent\textbf{Keywords:} stochastic thermodynamics; discrete optimal transport;
+Wasserstein distance; flux occupation measure; Markov jump processes;
+formal verification.
+
+\section{Introduction}\label{sec:introduction}
+Relations between optimal transport and nonequilibrium thermodynamics provide
+variational characterizations of the cost of transforming probability
+ distributions. In discrete Markovian systems, Vu and Saito
+\cite{VuSaito2023} obtained formulas for the static $L^1$-Wasserstein distance
+in terms of irreversible entropy production and dynamical state mobility.
+Their discussion of the static $L^2$ distance asks whether it also has a
+thermodynamic interpretation. A central issue is to specify both the allowed
+controls and the information retained by the proposed cost.
+
+Several distinct transport geometries arise on a finite state space. The
+static Kantorovich problem uses a prescribed distance between vertices and
+optimizes a coupling of the initial and final distributions. By contrast,
+dynamical metrics associated with a reversible Markov kernel use the kernel
+and the evolving density in their action. Maas \cite{Maas2011} constructed
+such a metric to realize finite-state Markov evolution as an entropy gradient
+flow, and explicitly distinguished it from the static $L^2$-Wasserstein
+metric. More recently, Sawchuk and Sivak \cite{SawchukSivak2026} related
+linear-response thermodynamic geometry to a dynamical transport action along
+equilibrium paths. These constructions motivate a careful distinction between
+a fixed graph metric and a transport geometry determined by the dynamics.
+
+The present paper considers the following precise class. The graph and the
+duration are fixed, while the transition rates are freely controlled subject
+to local detailed balance. A protocol is observed only through the time spent
+at each value of its complete vector of simultaneous one-way probability
+fluxes. The cost is an arbitrary functional of this occupation measure,
+with the same functional used for every endpoint pair. This class retains
+joint statistics across edges, allows nonlinear combinations of integrated
+observables, and permits infinite penalties for violations of budgets on
+those statistics. It does not retain the temporal order of flux values or
+the population trajectory as additional data.
+
+We show that this information is insufficient to recover static quadratic
+transport, already on a path of three vertices. The main structural result is
+an equality of \emph{attainable occupation-measure sets} for endpoint pairs
+with the same increment. This is stronger than producing two trajectories
+with identical costs: it identifies the admissible sets seen by every
+functional in the class and therefore controls their infima, including
+unattained infima. Exact static transport certificates then give a
+contradiction.
+
+The negative result addresses the specified obstruction branch of Physics
+Commons problem PC-3070 \cite{PhysicsCommons3070}. A shorter argument for two
+particular endpoint pairs proves the entire registered formal statement and
+has passed its original Lean checker. The paper also gives an analytic proof
+of the general occupation-measure invariance, an extension to static costs
+with distance exponent greater than one, and a quantitative error lower bound.
+The formal and analytic scopes are distinguished in
+Section~\ref{sec:verification}.
+
+\section{Admissible controls and the main obstruction}\label{sec:setting}
+
+\subsection{Static transport on a fixed path}
+Let $G$ be the path $0-1-2$, with both edge lengths equal to one. Its
+shortest-path distance is $d(i,j)=|i-j|$, independently of all transition
+rates. Denote the strictly positive probability simplex by
+\begin{equation}
+ \D=\left\{p\in(0,1)^3:\ \sum_{i=0}^{2}p_i=1\right\}.
+\end{equation}
+For $p,q\in\D$, let $\Pi(p,q)$ be the set of nonnegative $3\times3$
+matrices with row sums $p$ and column sums $q$. The static squared transport
+cost is
+\begin{equation}\label{eq:static}
+ \W_2(p,q)^2=
+ \min_{\pi\in\Pi(p,q)}\sum_{i,j=0}^{2}(i-j)^2\pi_{ij}.
+\end{equation}
+The feasible set is nonempty, since $pq^{\mathsf T}\in\Pi(p,q)$, and compact;
+hence the minimum in \eqref{eq:static} is attained.
+
+\subsection{Flux protocols}
+Fix a duration $\tau>0$. Write
+\begin{equation}
+ f=(f_{01},f_{10},f_{12},f_{21}),\qquad
+ j_0=f_{01}-f_{10},\quad j_1=f_{12}-f_{21},
+\end{equation}
+and define the divergence map
+\begin{equation}\label{eq:divergence}
+ Df=(-j_0,\ j_0-j_1,\ j_1).
+\end{equation}
+For a protocol $f:[0,\tau]\to\R^4$ and an initial distribution $p$, the
+associated state path is
+\begin{equation}\label{eq:state}
+ \rho^f_p(t)=p+\int_0^t Df(u)\,\dd u.
+\end{equation}
+
+\begin{definition}[Admissible fluxes]\label{def:admissible}
+A protocol belongs to $\F_\tau(p,q)$ if it is Borel measurable and bounded,
+if each edge has either two strictly positive fluxes or two zero fluxes at
+every $t\in[0,\tau]$, and if
+\begin{equation}\label{eq:admissible}
+ \rho^f_p(t)\in\D\quad(0\le t\le\tau),
+ \qquad \rho^f_p(\tau)=q.
+\end{equation}
+The bound on the fluxes may depend on the protocol; no common bound is imposed
+on the whole admissible class.
+\end{definition}
+
+Boundedness gives an absolutely continuous state path. Since
+$\sum_i(Df)_i=0$, its total mass is one. On each active directed edge,
+\begin{equation}\label{eq:rates}
+ k_{ij}(t)=\frac{f_{ij}(t)}{\rho^f_{p,i}(t)}
+\end{equation}
+realizes \eqref{eq:state} as the master equation of a time-inhomogeneous
+Markov jump process. An inactive edge has both rates zero. Positivity and
+continuity on the compact time interval give a positive minimum for every
+coordinate of $\rho^f_p$, so the rates in \eqref{eq:rates} are bounded for
+each protocol. They define a nonexplosive finite-state process. On a path,
+the reversible edge support also permits a local-detailed-balance
+realization with freely chosen energies and symmetric kinetic prefactors;
+Section~\ref{sec:thermodynamics} gives it explicitly.
+
+\begin{lemma}[Nonemptiness]\label{lem:nonempty}
+For every $p,q\in\D$ and every $\tau>0$, the set $\F_\tau(p,q)$ is nonempty.
+\end{lemma}
+\begin{proof}
+Set $\delta=q-p$, $j_0=-\delta_0/\tau$, and $j_1=\delta_2/\tau$.
+For any $c>0$, choose constant edge fluxes
+$f_e^+=c+(j_e)_+$ and $f_e^-=c+(-j_e)_+$, where
+$x_+=\max(x,0)$. Their differences are $j_e$, so
+$\rho^f_p(t)=p+(t/\tau)\delta$. This path stays in $\D$, and all fluxes
+are strictly positive.
+\end{proof}
+
+\subsection{Costs determined by a flux occupation measure}
+Let $\MM(\R^4)$ denote the finite nonnegative Borel measures on $\R^4$.
+The joint flux occupation measure is
+\begin{equation}\label{eq:occupation}
+ \mu_f=f_\#\bigl(\Leb\!\restriction[0,\tau]\bigr),\qquad
+ \mu_f(B)=\int_0^\tau\mathbf{1}_{B}(f(t))\,\dd t.
+\end{equation}
+Its total mass is $\tau$. This is the occupation measure of the
+deterministic \emph{ensemble probability flux}; it is not the stochastic path
+law of individual particle trajectories. It records simultaneous flux values
+on the two labeled edges but discards their order in time. Normalizing by
+$\tau$ gives an equivalent description at fixed duration.
+
+For an arbitrary functional
+$\Phi:\MM(\R^4)\to[0,+\infty]$, define
+\begin{equation}\label{eq:optimalcost}
+ \V(p,q)=\inf_{f\in\F_\tau(p,q)}\Phi(\mu_f).
+\end{equation}
+The same $\Phi$ is used for all $p,q$ at the chosen $\tau$. It may depend on
+$G$, its metric, and $\tau$. No continuity, measurability, convexity, or
+additivity of $\Phi$ is assumed; an infimum of its values is defined without
+such assumptions. Infinite values allow occupation-measure constraints to
+be imposed as penalties.
+
+\begin{theorem}[Obstruction to a static quadratic representation]
+\label{thm:obstruction}
+For every $\tau>0$, there is no functional
+$\Phi:\MM(\R^4)\to[0,+\infty]$ such that
+\begin{equation}\label{eq:impossible}
+ \V(p,q)=\W_2(p,q)^2\qquad\text{for every }p,q\in\D.
+\end{equation}
+\end{theorem}
+
+The theorem concerns endpoint-independent costs evaluated on freely
+controlled reversible fluxes. In particular, it is not a claim about all
+possible thermodynamic costs. We prove it below using the endpoint pairs
+\begin{equation}\label{eq:witnesses}
+\begin{aligned}
+ \pA&=(1/2,1/4,1/4), &\qA&=(1/4,1/4,1/2),\\
+ \pB&=(1/2,1/8,3/8), &\qB&=(1/4,1/8,5/8).
+\end{aligned}
+\end{equation}
+Their common increment is $(-1/4,0,1/4)$. Their static costs, computed
+exactly in Section~\ref{sec:static}, are nevertheless different.
+
+\section{Finite repetition and invariance of attainable flux laws}
+\label{sec:invariance}
+Define the set of attainable occupation measures by
+\begin{equation}
+ \LL_\tau(p,q)=\{\mu_f:\ f\in\F_\tau(p,q)\}.
+\end{equation}
+The following result identifies the endpoint information retained by this
+set. Its proof treats every admissible protocol, rather than selected
+trajectories.
+
+\begin{theorem}[Occupation-measure invariance]\label{thm:invariance}
+Let $p,q,r,s\in\D$ satisfy
+\begin{equation}\label{eq:equalincrement}
+ q-p=s-r=:\delta.
+\end{equation}
+Then, for every $\tau>0$,
+\begin{equation}\label{eq:lawsets}
+ \LL_\tau(p,q)=\LL_\tau(r,s).
+\end{equation}
+Consequently, every functional in \eqref{eq:optimalcost} satisfies
+\begin{equation}\label{eq:valueinvariance}
+ \V(p,q)=\V(r,s).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take any $f\in\F_\tau(p,q)$ and write $\rho=\rho^f_p$. Set
+\begin{equation}\label{eq:mstar}
+ m_* =\min_{i\in\{0,1,2\}}\{r_i,s_i\}>0,
+ \qquad N\in\mathbb{N}_{>0},\quad \frac1N<m_*.
+\end{equation}
+For $k=0,\ldots,N-1$ and $0\le u<\tau$, introduce
+\begin{equation}\label{eq:repetition}
+ t=\frac{k\tau+u}{N},\qquad
+ f^{(N)}(t)=f(u),\qquad
+ \eta^{(N)}(t)=r+\frac{k}{N}\delta+\frac{\rho(u)-p}{N}.
+\end{equation}
+Set $\eta^{(N)}(\tau)=s$ and give the flux at $\tau$ any admissible
+edge-supported value, for example $f(\tau)$. Each of the $N$ copies of the
+original flux schedule occupies a time interval of length $\tau/N$.
+The flux amplitudes themselves are unchanged.
+
+\emph{State path and endpoints.}
+At a joining time, the left-hand value of the state in \eqref{eq:repetition}
+is $r+(k+1)\delta/N$, since $\rho(\tau)-p=\delta$; this is the right-hand
+value for the next interval. Thus $\eta^{(N)}$ is continuous and absolutely
+continuous on $[0,\tau]$. It starts at $r$, ends at $s$, and has total mass
+one. Differentiating away from the finitely many joining times gives
+\begin{equation}\label{eq:repeateddynamics}
+ \frac{\dd}{\dd t}\eta^{(N)}(t)
+ =\dot\rho(u)=Df(u)=Df^{(N)}(t)
+ \quad\text{for almost every }t.
+\end{equation}
+It follows that $\eta^{(N)}=\rho^{f^{(N)}}_r$ in the integral formulation
+\eqref{eq:state}.
+
+\emph{Positivity.}
+Using $t/\tau=k/N+u/(N\tau)$, rewrite the state as
+\begin{equation}\label{eq:positive_decomposition}
+ \eta^{(N)}(t)=r+\frac{t}{\tau}\delta
+ +\frac1N\left[\rho(u)-\left(p+\frac{u}{\tau}\delta\right)\right].
+\end{equation}
+Both vectors in square brackets are probability vectors. The absolute value
+of each coordinate of their difference is at most one. Meanwhile,
+$r+(t/\tau)\delta=(1-t/\tau)r+(t/\tau)s$ has every coordinate at least
+$m_*$. Therefore
+\begin{equation}\label{eq:positivitybound}
+ \eta^{(N)}_i(t)\ge m_*-\frac1N>0
+ \quad\text{for all }i\text{ and }t.
+\end{equation}
+The endpoint $t=\tau$ satisfies the same estimate. This bound is uniform in
+the original protocol. Directly translating $\rho$ to a different initial
+state would not give this positivity guarantee.
+
+\emph{Admissibility.}
+The time changes in \eqref{eq:repetition} preserve Borel measurability and
+boundedness. At each time, an edge remains either active in both directions
+or inactive in both directions. Equations~\eqref{eq:repeateddynamics} and
+\eqref{eq:positivitybound} establish all remaining conditions of
+Definition~\ref{def:admissible}. Hence $f^{(N)}\in\F_\tau(r,s)$.
+If rates are desired explicitly, they are
+\begin{equation}\label{eq:transferrates}
+ \ell_{ij}(t)=\frac{f^{(N)}_{ij}(t)}{\eta^{(N)}_i(t)}.
+\end{equation}
+They are bounded and nonnegative, with the same reversible edge support.
+
+\emph{Exact preservation of the measure.}
+For every nonnegative Borel function $H:\R^4\to[0,+\infty]$,
+\begin{equation}\label{eq:measurepreservation}
+ \begin{aligned}
+ \int_0^\tau H(f^{(N)}(t))\,\dd t
+ &=\sum_{k=0}^{N-1}\frac1N\int_0^\tau H(f(u))\,\dd u\\
+ &=\int_0^\tau H(f(u))\,\dd u.
+ \end{aligned}
+\end{equation}
+The identity also holds for bounded real Borel $H$. Taking indicator
+functions proves $\mu_{f^{(N)}}=\mu_f$. We have therefore transferred every
+member of $\LL_\tau(p,q)$ to $\LL_\tau(r,s)$. Interchanging the two endpoint
+pairs gives the reverse inclusion. Equality of the occupation-measure sets
+implies equality of their images under $\Phi$, and then equality of their
+infima, even when the common value is infinite.
+\end{proof}
+
+\begin{remark}[Finite construction]
+The proof uses one finite $N$ satisfying \eqref{eq:mstar}. No high-frequency
+limit, approximation of $\Phi$, interchange of a limit with an infimum, or
+assumption of an attained minimum is involved. Increasing $N$ reduces the
+state excursion within each repeated cycle while leaving the flux-value
+distribution exactly unchanged.
+\end{remark}
+
+\begin{corollary}[Dependence on the increment]\label{cor:increment}
+For fixed $\tau$ and $\Phi$, the value $\V(p,q)$ depends on $p,q$ only through
+$q-p$. Moreover, attainable occupation-measure sets for unequal increments
+are disjoint.
+\end{corollary}
+\begin{proof}
+The first assertion is \eqref{eq:valueinvariance}. Every attainable measure
+satisfies
+\begin{equation}\label{eq:momentincrement}
+ \int_{\R^4} Dv\,\mu_f(\dd v)
+ =\int_0^\tau Df(t)\,\dd t=q-p.
+\end{equation}
+The integral is finite because $f$ is bounded. Thus a measure cannot be
+attained by endpoint pairs with different increments.
+\end{proof}
+
+The same argument preserves any restriction expressed solely as a condition
+on $\mu_f$: both pairs attain exactly the same measures satisfying that
+condition. In particular, a prescribed collection of integrated-observable
+budgets does not restore endpoint sensitivity. By contrast, conditions on
+the state path or on the temporal ordering of the protocol need not be
+preserved.
+
+\section{Exact static costs and the contradiction}\label{sec:static}
+
+\subsection{A transport formula on the path}
+\begin{proposition}\label{prop:costformula}
+Let $u,b,v>0$, $u+b+v=1$, and $0<a<u$. For
+\begin{equation}
+ p=(u,b,v),\qquad q=(u-a,b,v+a),
+\end{equation}
+one has
+\begin{equation}\label{eq:costformula}
+ \W_2(p,q)^2=2a+2(a-b)_+=\max\{2a,4a-2b\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $h=\min(a,b)$. The matrix
+\begin{equation}\label{eq:primalgeneral}
+ \pi=\begin{pmatrix}
+ u-a &h&a-h\\
+ 0&b-h&h\\
+ 0&0&v
+ \end{pmatrix}
+\end{equation}
+is nonnegative and has the required row and column sums. Its cost is
+$2h+4(a-h)=2a+2(a-b)_+$, establishing an upper bound.
+
+For the lower bound, if $\alpha_i+\zeta_j\le(i-j)^2$ for all $i,j$, every
+$\pi\in\Pi(p,q)$ satisfies
+\begin{equation}\label{eq:weakdual}
+ \sum_{i,j}(i-j)^2\pi_{ij}
+ \ge\sum_i\alpha_i p_i+\sum_j\zeta_jq_j.
+\end{equation}
+The following two pairs of potentials satisfy all nine inequalities:
+\begin{equation}\label{eq:dualpotentials}
+ \begin{aligned}
+ \alpha^{(1)}&=(2,1,0), &\zeta^{(1)}&=(-2,-1,0),\\
+ \alpha^{(2)}&=(4,1,0), &\zeta^{(2)}&=(-4,-3,0).
+ \end{aligned}
+\end{equation}
+Their respective objectives are $2a$ and $4a-2b$. Their maximum equals the
+cost of \eqref{eq:primalgeneral}, proving \eqref{eq:costformula}. Only the
+elementary inequality \eqref{eq:weakdual} is required; no appeal to a
+strong-duality theorem is needed.
+\end{proof}
+
+For the witnesses in \eqref{eq:witnesses}, $a=1/4$, while $b$ is $1/4$ for
+pair A and $1/8$ for pair B. Thus
+\begin{equation}\label{eq:costAB}
+ \W_2(\pA,\qA)^2=\frac12,\qquad
+ \W_2(\pB,\qB)^2=\frac34.
+\end{equation}
+Explicit optimal couplings are
+\begin{equation}\label{eq:couplingsAB}
+ \pi^{\mathrm A}=\begin{pmatrix}
+ 1/4&1/4&0\\0&0&1/4\\0&0&1/4
+ \end{pmatrix},\qquad
+ \pi^{\mathrm B}=\begin{pmatrix}
+ 1/4&1/8&1/8\\0&0&1/8\\0&0&3/8
+ \end{pmatrix}.
+\end{equation}
+Although both pairs require the same net displacement of probability, the
+smaller amount of mass initially present at the middle vertex in pair B
+forces a positive distance-two assignment in an optimal static coupling.
+This changes its quadratic cost.
+
+\subsection{A direct two-copy proof of the obstruction}
+Theorem~\ref{thm:invariance} and \eqref{eq:costAB} already prove
+Theorem~\ref{thm:obstruction}. The witnesses admit an even shorter transfer,
+which is the one used in the formal verification.
+
+\begin{lemma}[Two-copy transfer]\label{lem:twice}
+For every $f\in\F_\tau(\pA,\qA)$, define
+\begin{equation}\label{eq:twice}
+ g(t)=\begin{cases}
+ f(2t),&0\le t\le\tau/2,\\
+ f(2t-\tau),&\tau/2<t\le\tau.
+ \end{cases}
+\end{equation}
+Then $g\in\F_\tau(\pB,\qB)$ and $\mu_g=\mu_f$.
+\end{lemma}
+\begin{proof}
+Write $\rho=\rho^f_{\pA}$. Direct integration of $Dg$ gives
+\begin{equation}\label{eq:twicestate}
+ \rho^g_{\pB}(t)=
+ \begin{cases}
+ (1/4,0,1/4)+\tfrac12\rho(2t),&0\le t\le\tau/2,\\[2pt]
+ (1/8,0,3/8)+\tfrac12\rho(2t-\tau),&\tau/2<t\le\tau.
+ \end{cases}
+\end{equation}
+Both expressions are strictly positive coordinatewise, agree at the
+midpoint, and have total mass one. Their endpoint values are $\pB$ and
+$\qB$. The flux is bounded and Borel, and its edge support remains
+reversible. Finally, each half of the time interval contributes precisely
+one half of the original pushforward measure, so $\mu_g=\mu_f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+Lemma~\ref{lem:twice} transfers every admissible A protocol to a B protocol
+with the same value of every occupation-measure cost. Consequently,
+\begin{equation}\label{eq:BAineq}
+ \V(\pB,\qB)\le\V(\pA,\qA).
+\end{equation}
+If \eqref{eq:impossible} held for all endpoints, \eqref{eq:costAB} would
+turn \eqref{eq:BAineq} into $3/4\le1/2$, a contradiction.
+\end{proof}
+
+The proof of \eqref{eq:BAineq} does not select an optimizer. It uses inclusion
+of the attainable cost sets: for every A cost there is an equal B cost.
+The stronger equality $\V(\pA,\qA)=\V(\pB,\qB)$ follows from
+Theorem~\ref{thm:invariance}, but is unnecessary for the registered theorem.
+
+\subsection{Approximation error and other distance exponents}
+\begin{corollary}[A fixed error floor]\label{cor:error}
+If the common optimized value at the pairs in \eqref{eq:witnesses} is finite,
+then
+\begin{equation}\label{eq:error}
+ \max\left\{
+ \left|\V(\pA,\qA)-\frac12\right|,
+ \left|\V(\pB,\qB)-\frac34\right|
+ \right\}\ge\frac18.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The two optimized values coincide by Theorem~\ref{thm:invariance}.
+For any real number $z$, the triangle inequality gives
+$1/4\le|z-1/2|+|z-3/4|$, which yields \eqref{eq:error}.
+\end{proof}
+
+The obstruction is not specific to exponent two. For $\gamma\ge1$, define
+\begin{equation}
+ \W_\gamma(p,q)^\gamma
+ =\min_{\pi\in\Pi(p,q)}\sum_{i,j}|i-j|^\gamma\pi_{ij}.
+\end{equation}
+\begin{proposition}\label{prop:exponent}
+For the family of endpoints in Proposition~\ref{prop:costformula},
+\begin{equation}\label{eq:exponent}
+ \W_\gamma(p,q)^\gamma
+ =2a+(2^\gamma-2)(a-b)_+\qquad(\gamma\ge1).
+\end{equation}
+For every $\gamma>1$, no occupation-measure functional of the class
+\eqref{eq:optimalcost} represents this cost for all positive endpoints.
+\end{proposition}
+\begin{proof}
+The coupling \eqref{eq:primalgeneral} has cost
+$2h+2^\gamma(a-h)$. One feasible dual pair is
+$(2,1,0)$ and $(-2,-1,0)$, giving $2a$.
+A second is
+\begin{equation}
+ \alpha=(2^\gamma,1,0),\qquad
+ \zeta=(-2^\gamma,1-2^\gamma,0),
+\end{equation}
+giving $2^\gamma a+(2-2^\gamma)b$. All nine dual inequalities follow from
+$2^\gamma\ge2$. Their maximum proves \eqref{eq:exponent}.
+At the witness pairs, the costs are $1/2$ and $1/4+2^{\gamma-3}$,
+respectively, and differ when $\gamma>1$. Apply
+Theorem~\ref{thm:invariance}.
+\end{proof}
+
+At $\gamma=1$, the middle-mass term vanishes for this family. The obstruction
+therefore does not contradict the $L^1$ variational relations of
+Vu and Saito \cite{VuSaito2023}.
+
+\section{Thermodynamic realization and scope}\label{sec:thermodynamics}
+
+\subsection{Local detailed balance under free control}
+The admissible fluxes have a direct thermodynamic realization. Fix any inverse
+bath temperature $\beta>0$, with Boltzmann's constant set to one. For the rates
+in \eqref{eq:rates}, define on each edge $e=0,1$
+\begin{equation}
+ h_e(t)=
+ \begin{cases}
+ \log\!\left(k_{e,e+1}(t)/k_{e+1,e}(t)\right),&\text{if the edge is active},\\
+ 0,&\text{if the edge is inactive}.
+ \end{cases}
+\end{equation}
+Choose the energies
+\begin{equation}\label{eq:energies}
+ E_0=0,\qquad E_1=-\beta^{-1}h_0,\qquad
+ E_2=-\beta^{-1}(h_0+h_1).
+\end{equation}
+For every active edge,
+\begin{equation}\label{eq:ldb}
+ \log\frac{k_{ij}}{k_{ji}}=-\beta(E_j-E_i).
+\end{equation}
+With $\gamma_{ij}=\gamma_{ji}=\sqrt{k_{ij}k_{ji}}$ on active edges and
+$\gamma_{ij}=0$ on inactive edges, all rates take the form
+\begin{equation}\label{eq:prefactors}
+ k_{ij}=\gamma_{ij}\exp\!\left[-\frac{\beta}{2}(E_j-E_i)\right].
+\end{equation}
+The functions in \eqref{eq:energies} are Borel and finite at every time,
+although they need not obey a uniform bound across protocols. The
+instantaneous Gibbs distribution
+$\varpi_i=e^{-\beta E_i}/\sum_j e^{-\beta E_j}$ satisfies
+$\varpi_i k_{ij}=\varpi_j k_{ji}$, including on inactive edges. Thus each
+instantaneous generator is detailed balanced. The actual driven state
+$\rho(t)$ need not equal $\varpi(t)$.
+
+This construction uses both the energies and the symmetric prefactors as
+controls. It introduces no hidden states or measurement feedback: the
+reconstructed rates are predetermined functions of time. The absence of a
+cycle in $G$ allows the two energy differences to be assigned independently.
+No assertion about arbitrary rates on graphs with cycles is needed.
+
+\subsection{Dissipation and kinetic observables}
+Write the forward and backward fluxes on an edge as $a_e,b_e$, respectively.
+On an active edge, introduce
+\begin{equation}\label{eq:observables}
+ \begin{aligned}
+ \sigma(f)&=\sum_{e=0}^{1}(a_e-b_e)\log\frac{a_e}{b_e},\\
+ \mathfrak a(f)&=\sum_{e=0}^{1}(a_e+b_e),\\
+ \mathfrak m(f)&=\sum_{e=0}^{1}\Lambda(a_e,b_e),
+ \end{aligned}
+\end{equation}
+where
+\begin{equation}\label{eq:logmean}
+ \Lambda(a,b)=
+ \begin{cases}
+ (a-b)/(\log a-\log b),&a,b>0,\ a\ne b,\\
+ a,&a=b>0,\\
+ 0,&a=b=0.
+ \end{cases}
+\end{equation}
+The entropy-production contribution is also set to zero on an inactive edge.
+Here $\sigma$ is total irreversible entropy production per unit time,
+$\mathfrak a$ is dynamical activity, and $\mathfrak m$ is logarithmic mobility
+in the conventions of Vu and Saito \cite{VuSaito2023}.
+
+Each observable is a Borel function of the simultaneous flux vector.
+Therefore
+\begin{equation}\label{eq:obsintegral}
+ \int_0^\tau H(f(t))\,\dd t=\int_{\R^4}H(v)\,\mu_f(\dd v)
+\end{equation}
+for every nonnegative Borel $H$, with infinite values permitted. In
+particular, the class in \eqref{eq:optimalcost} includes arbitrary nonlinear
+functions of
+\begin{equation}
+ \Sigma_\tau=\int_0^\tau\sigma(f(t))\,\dd t,\quad
+ \mathcal A_\tau=\int_0^\tau\mathfrak a(f(t))\,\dd t,\quad
+ \mathcal M_\tau=\int_0^\tau\mathfrak m(f(t))\,\dd t,
+\end{equation}
+as well as integrals of nonlinear combinations, such as
+$\int_0^\tau\sqrt{\sigma(f(t))\mathfrak m(f(t))}\,\dd t$.
+Theorem~\ref{thm:obstruction} applies even if the functional retains the
+complete joint occupation measure rather than this finite list of
+integrals. Enlarging the list of flux-only observables cannot evade the
+obstruction within the same control class.
+
+The distinction between total entropy production and entropy flow to the
+bath is essential. On active edges,
+\begin{equation}\label{eq:entropydecomposition}
+ \begin{aligned}
+ \dot S_{\mathrm{med}}
+ &=\sum_{i<j,\ i\sim j}(f_{ij}-f_{ji})\log\frac{k_{ij}}{k_{ji}},\\
+ \dot S_{\mathrm{sys}}
+ &=\sum_{i<j,\ i\sim j}(f_{ij}-f_{ji})\log\frac{\rho_i}{\rho_j},\\
+ \sigma&=\dot S_{\mathrm{med}}+\dot S_{\mathrm{sys}}.
+ \end{aligned}
+\end{equation}
+These are almost-everywhere identities where the corresponding integrands
+are defined; integrated balances require the usual integrability conditions.
+Since $k_{ij}/k_{ji}=(f_{ij}/f_{ji})(\rho_j/\rho_i)$, medium entropy flow,
+and hence bath heat at fixed temperature, is not in general determined by
+$\mu_f$ alone. The repetition argument preserves total entropy production
+but need not preserve the two terms in \eqref{eq:entropydecomposition}
+separately.
+
+\subsection{Assumptions under which the obstruction applies}
+The transfer in Section~\ref{sec:invariance} preserves flux values and their
+occupation measure. It changes the population path, the associated rates,
+and the ordering and number of repetitions of the original schedule.
+Accordingly, Theorem~\ref{thm:obstruction} does not address costs with explicit
+population dependence, multitime correlations, time weights, or endpoint
+dependence. Nor does it assert an obstruction under fixed energy landscapes,
+fixed kinetic prefactors, prescribed endpoint Hamiltonians, a common bound
+on transition rates, or restrictions on switching frequency or control
+regularity that exclude the transfer.
+
+A bound imposed solely on flux values or their occupation statistics is a
+different matter: whenever the same bound is used for both pairs, the
+transfer preserves it exactly. For constrained classes of this type, the
+attainable measure sets still coincide; if the constraint makes them empty,
+the optimized value is infinite and cannot equal the finite static cost.
+
+The dynamical metrics in Refs.~\cite{Maas2011,SawchukSivak2026} retain
+additional structure, such as a prescribed Markov kernel, equilibrium
+weights, or a conductance-weighted action. Theorem~\ref{thm:obstruction}
+therefore does not conflict with those representations. It rules out a
+specific route to the static fixed-metric quantity \eqref{eq:static}, rather
+than all notions of discrete thermodynamic transport.
+
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+\subsection{Scope of the Lean result}
+The formal artifact \cite{Li2026Artifact} proves the registered theorem
+\texttt{no\_flux\_law\_representation} for PC-3070. The original problem
+definitions and the required theorem type were retained. Its proof has the
+following structure: exact static costs for the two rational witnesses;
+measure preservation under two compressed copies; admissibility of the
+transferred protocol; comparison of infima; and the contradiction
+$3/4\le1/2$. These are the statements in
+Section~\ref{sec:static} used directly to prove
+Theorem~\ref{thm:obstruction}.
+
+In the formal statement, $\mathrm{EdgeFlux}$ is
+$\mathrm{Fin}\,2\to\R\times\R$, protocols are globally Borel functions,
+and the occupation measure is the pushforward of unnormalized Lebesgue
+measure restricted to $[0,\tau]$. A Borel protocol on $[0,\tau]$ extends
+by zero outside the interval, so the difference in time domains is
+immaterial. All attained occupation measures are finite. A functional on
+finite measures can be extended arbitrarily to other measures; conversely,
+only its restriction to attained finite measures enters the infimum. Thus
+the measure-domain convention in Section~\ref{sec:setting} gives the same
+representation question as the formal interface.
+
+The original checker returned
+\begin{center}
+\texttt{valid: true, milestone: L4, score: 1},
+\end{center}
+accepting the one required theorem. The recorded run used Lean~4.35.0,
+exact-type comparison, checking of the allowed axioms, and kernel replay.
+The allowed axioms were \texttt{propext}, \texttt{Quot.sound}, and
+\texttt{Classical.choice}. The proof contains no \texttt{sorry} or additional
+axiom declarations. This is a local machine-checking result; it is not a
+claim of external expert acceptance.
+
+The verification boundary is summarized in Table~\ref{tab:scope}. In
+particular, the general equality \eqref{eq:lawsets} is not needed by the
+Lean proof and is not claimed to have been formalized.
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}X p{0.34\linewidth}@{}}
+\toprule
+Statement or evidence & Verification status\\
+\midrule
+Theorem~\ref{thm:obstruction}, including all admissible bounded Borel
+protocols and extended nonnegative penalties & Original Lean checker passed\\[3pt]
+Exact witness costs and the two-copy transfer of
+Lemma~\ref{lem:twice} & Included in the formal proof\\[3pt]
+General occupation-measure equality,
+Theorem~\ref{thm:invariance} & Analytic proof in this paper\\[3pt]
+Error bound and arbitrary exponent $\gamma>1$ & Analytic corollary and proof\\[3pt]
+Finite transport and protocol audits & Exact-arithmetic checks and numerical cross-checks\\
+\bottomrule
+\end{tabularx}
+\caption{Scope of the mathematical and computational evidence. A check of
+finite examples does not replace a proof over all admissible protocols.}
+\label{tab:scope}
+\end{table}
+
+\subsection{Artifacts and supporting computations}
+\par\noindent\begin{minipage}{\linewidth}
+The public artifact is pinned to repository commit
+\begin{center}
+\texttt{27350b0dbd0dbbd8b2b5cfe05728e0708c53a9da}.
+\end{center}
+The accepted \texttt{Solution.lean} has SHA-256
+\begin{center}\small\ttfamily
+c0753888c4f241f36cb3ebed65ad9d1952df\\
+119627e41fcffc1fae8babe810ed.
+\end{center}
+\end{minipage}\par
+
+The line break is typographical and is not part of the hash. Checker and
+challenge hashes, the exact environment revisions, and the original verdict
+are included in the artifact. The full original checker requires an
+authorized copy of the task package and its prescribed environment; those
+restricted files are not redistributed with this paper.
+
+The supporting Python program verifies 602 rational primal and dual
+transport certificates and compares their values with 602 generic
+linear-programming solves using SciPy/HiGHS. It also checks 280 finite
+protocol transfers in exact arithmetic, including examples in which direct
+translation makes a probability negative. These computations test the
+explicit formulas and finite constructions; the universal results follow
+from the proofs above. Appendix~\ref{app:example} gives a deterministic
+example, and Appendix~\ref{app:formal} records the formal theorem and
+reproduction commands.
+
+\section{Discussion}\label{sec:discussion}
+The obstruction results from a mismatch between the information retained by
+a flux occupation measure and the information used by static quadratic
+transport. Under free reversible control, finite repetition makes every
+attainable flux law insensitive to a change of endpoint baseline at fixed
+increment. A static coupling still detects how much mass is available at the
+middle vertex. Squaring distance makes that difference affect the optimal
+cost.
+
+This identifies a concrete limitation of extending flux-based $L^1$
+variational formulas to the static $L^2$ problem. Any successful
+representation outside the present obstruction must either retain additional
+information or use a control class that does not admit the transfer. The
+result does not decide which such alternatives yield useful thermodynamic
+representations. Population-dependent actions, constraints with a physical
+control cost, and observables retaining temporal order are distinct
+possibilities for further study.
+
+\section*{Data and code availability}
+The proof, original checker verdict, written derivation, work log, and
+supporting computations are publicly available at the fixed revision cited
+in Ref.~\cite{Li2026Artifact}. The accompanying source bundle contains the
+LaTeX manuscript, bibliography, figure-generation code, and a copy of the
+accepted proof and verification records. It contains no restricted task
+package. The mathematical statements and all exact witness values are
+specified in the paper independently of those supplementary files.
+
+\section*{Disclosure of AI assistance}
+OpenAI Codex assisted in developing the argument, implementing the Lean
+proof and supporting calculations, and preparing the manuscript. The role
+of each verification procedure is stated in
+Section~\ref{sec:verification}; AI assistance is not treated as mathematical
+or expert validation.
+
+\appendix
+\section{A deterministic protocol illustrating the transfer}\label{app:example}
+Choose time units such that $\tau=1$. Starting from $\pA$, take the
+piecewise constant flux
+\begin{equation}\label{eq:exampleflux}
+ f(t)=\begin{cases}
+ (1/10,1/10,1/2,1/10),&0\le t<1/2,\\
+ (3/5,1/10,1/5,1/10),&1/2\le t\le1.
+ \end{cases}
+\end{equation}
+Its state visits $(1/2,1/20,9/20)$ at $t=1/2$ and ends at $\qA$.
+The original middle-vertex probability has minimum $1/20$. Translating the
+state path directly by $\pB-\pA$ would give middle probability
+$-3/40$ at that time, so simple translation is not an admissible transfer.
+
+The two-copy map \eqref{eq:twice} is admissible for this protocol and its
+middle-vertex probability has minimum $1/40$. The general construction
+\eqref{eq:repetition} with $N=9$ has minimum $37/360$. Both exactly preserve
+\begin{equation}
+ \mu_f=\tfrac12\delta_{(1/10,1/10,1/2,1/10)}
+       +\tfrac12\delta_{(3/5,1/10,1/5,1/10)}.
+\end{equation}
+Here $\delta_z$ denotes a Dirac measure, not the endpoint increment.
+Figure~\ref{fig:transfer} shows the original and transferred protocols.
+These examples illustrate positivity restoration; the proof of invariance
+is the argument for arbitrary $f$ in Section~\ref{sec:invariance}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{pc3070_figures/flux_transfer.pdf}
+\caption{Finite repetition for the flux protocol \eqref{eq:exampleflux}.
+\textbf{(a)} Middle-vertex probabilities. Direct translation to the B
+baseline becomes negative. Both two-copy and nine-copy transfers remain
+positive and have the correct B endpoints.
+\textbf{(b)} Net current on edge $1\to2$ for the original and two-copy
+protocols. Repetition changes the ordering but not the time spent at the
+joint flux values. The plotted curves are evaluated from exact piecewise
+linear state paths and piecewise constant currents.}
+\label{fig:transfer}
+\end{figure}
+
+For all three admissible protocols, \eqref{eq:obsintegral} gives
+\begin{equation}\label{eq:examplethermo}
+ \begin{aligned}
+ \Sigma_1&=\frac15\log5+\frac14\log6+\frac1{20}\log2,\\
+ \mathcal A_1&=\frac9{10},\\
+ \mathcal M_1&=\frac1{20}+\frac1{5\log5}
+                   +\frac1{4\log6}+\frac1{20\log2}.
+ \end{aligned}
+\end{equation}
+Numerically these are approximately $0.80448481$, $0.9$, and $0.38592940$,
+respectively. The system entropy change is zero for A, whose endpoints are
+permutations of one another, whereas for B it equals
+$S(\qB)-S(\pB)\approx-0.07405870$.
+Thus the medium entropy changes differ even though total entropy production,
+activity, and mobility coincide, in agreement with
+\eqref{eq:entropydecomposition}.
+
+\section{Formal interface and reproduction}\label{app:formal}
+After opening the original namespace, the accepted theorem has the type
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+theorem no_flux_law_representation :
+    forall tau : Real, 0 < tau ->
+      Not (Exists fun penalty : Measure EdgeFlux -> ENNReal =>
+        forall p q : Distribution,
+          optimalFluxLawCost tau penalty p q =
+            staticWassersteinSquared p q)
+\end{lstlisting}
+\end{minipage}\par
+This display uses ASCII aliases for readability. The submitted file uses
+Lean's standard mathematical notation. Its key declarations are
+\texttt{static\_A}, \texttt{static\_B}, \texttt{twice\_law},
+\texttt{twice\_transfer}, \texttt{optimal\_B\_le\_A}, and the final theorem.
+
+\par\noindent\begin{minipage}{\linewidth}
+With the authorized task package placed in \texttt{package/} and its pinned
+Lean environment installed, the original check is invoked from the research
+directory by
+\begin{lstlisting}
+python3 -I package/tests/verifier/check.py /absolute/path/to/submission
+\end{lstlisting}
+\end{minipage}\par
+The accompanying \texttt{results/lean\_environment.json} records the Lean,
+Mathlib, and Physlib revisions. Merely compiling a file is not a substitute
+for the original comparator: the recorded successful check additionally
+compared the required type and definitions, checked axioms, and replayed the
+exported proof in the kernel checker.
+
+\par\noindent\begin{minipage}{\linewidth}
+The finite arithmetic and LP checks in the supplement can be reproduced
+separately:
+\begin{lstlisting}
+cd pc3070_supplement
+python3 -m pip install -r requirements.txt
+python3 scripts/verify.py
+\end{lstlisting}
+\end{minipage}\par
+\par\noindent\begin{minipage}{\linewidth}
+The manuscript figure is regenerated from the source-bundle root using
+\begin{lstlisting}
+python3 pc3070_figures/make_figure.py
+\end{lstlisting}
+\end{minipage}\par
+Neither command is presented as a new run of the official Lean checker.
+
+\begingroup
+\raggedright
+\bibliographystyle{unsrtnat}
+\bibliography{PC-3070_references}
+\endgroup
+\end{document}

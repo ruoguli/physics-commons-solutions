@@ -1,0 +1,53 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Vu and Saito(2023)]{VuSaito2023}
+Tan~Van Vu and Keiji Saito.
+\newblock Thermodynamic unification of optimal transport: Thermodynamic
+  uncertainty relation, minimum dissipation, and thermodynamic speed limits.
+\newblock \emph{Physical Review X}, 13\penalty0 (1):\penalty0 011013, 2023.
+\newblock \doi{10.1103/PhysRevX.13.011013}.
+\newblock URL \url{https://arxiv.org/abs/2206.02684}.
+\newblock arXiv:2206.02684v4.
+
+\bibitem[Maas(2011)]{Maas2011}
+Jan Maas.
+\newblock Gradient flows of the entropy for finite {Markov} chains.
+\newblock \emph{Journal of Functional Analysis}, 261\penalty0 (8):\penalty0
+  2250--2292, 2011.
+\newblock \doi{10.1016/j.jfa.2011.06.009}.
+\newblock URL \url{https://arxiv.org/abs/1102.5238}.
+\newblock arXiv:1102.5238v2.
+
+\bibitem[Sawchuk and Sivak(2026)]{SawchukSivak2026}
+Jordan~R. Sawchuk and David~A. Sivak.
+\newblock Thermodynamic geometry of friction on graphs: Resistance, commute
+  times, and optimal transport.
+\newblock \emph{Physical Review E}, 114\penalty0 (2):\penalty0 L022105, 2026.
+\newblock \doi{10.1103/bhr1-lplt}.
+\newblock URL \url{https://arxiv.org/abs/2601.01273}.
+\newblock arXiv:2601.01273v3.
+
+\bibitem[{OpenRSI Foundation}(2026)]{PhysicsCommons3070}
+{OpenRSI Foundation}.
+\newblock {Physics Commons PC-3070}: Thermodynamic variational interpretation
+  of the static discrete {$L^2$}-{Wasserstein} distance.
+\newblock Problem statement and registered formal target, 2026.
+\newblock URL
+  \url{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-3070}.
+\newblock Consulted December 5, 2026; task identifier PC-003070.
+
+\bibitem[Li(2026)]{Li2026Artifact}
+Ruogu Li.
+\newblock {PC-3070}: A flux-law obstruction on the three-vertex path---formal
+  proof and reproducibility artifacts.
+\newblock GitHub repository, physics-commons-solutions, 2026.
+\newblock URL
+  \url{https://github.com/ruoguli/physics-commons-solutions/tree/27350b0dbd0dbbd8b2b5cfe05728e0708c53a9da/problems/PC-3070}.
+\newblock Commit 27350b0dbd0dbbd8b2b5cfe05728e0708c53a9da.
+
+\end{thebibliography}

@@ -12,7 +12,8 @@
           "name": "Ruogu Li",
           "affiliation": "DEEPCURVE",
           "github": "ruoguli",
-          "role": "solver"
+          "role": "solver",
+          "email": "ruoguli96@gmail.com"
         }
       ],
       "local_verification": {
@@ -28,7 +29,14 @@
       "public_review": {
         "status": "under_review",
         "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/237"
-      }
+      },
+      "paper_files": {
+        "pdf": "PC-1363/paper/PC-1363_thermal_acceleration_revised.pdf",
+        "tex": "PC-1363/paper/PC-1363_thermal_acceleration.tex",
+        "markdown": "PC-1363/analysis/solution.md",
+        "source_bundle": "PC-1363/paper/PC-1363_source_bundle.zip"
+      },
+      "extensions_file": "PC-1363/extensions.md"
     },
     {
       "id": "PC-3070",
@@ -49,7 +57,14 @@
       "public_review": {
         "status": "accepted",
         "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/236"
-      }
+      },
+      "paper_files": {
+        "pdf": "PC-3070/paper/PC-3070_flux_law_obstruction.pdf",
+        "tex": "PC-3070/paper/PC-3070_flux_law_obstruction.tex",
+        "markdown": "PC-3070/manuscript.md",
+        "source_bundle": "PC-3070/paper/PC-3070_source_bundle.zip"
+      },
+      "extensions_file": "PC-3070/extensions.md"
     },
     {
       "id": "PC-6029",
@@ -62,7 +77,8 @@
           "name": "Ruogu Li",
           "affiliation": "DEEPCURVE",
           "github": "ruoguli",
-          "role": "solver"
+          "role": "solver",
+          "email": "ruoguli96@gmail.com"
         }
       ],
       "local_verification": {
@@ -73,9 +89,16 @@
         "evidence_file": "PC-6029/verification.md"
       },
       "public_review": {
-        "status": "not_submitted",
-        "issue_url": null
-      }
+        "status": "accepted",
+        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/273",
+        "verification_status": "AI-checked",
+        "decision_date": "2026-12-06",
+        "decision_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/273#issuecomment-7460096276"
+      },
+      "paper_files": {
+        "markdown": "PC-6029/analysis.md"
+      },
+      "extensions_file": "PC-6029/extensions.md"
     },
     {
       "id": "PC-6117",
@@ -100,7 +123,17 @@
       "public_review": {
         "status": "under_review",
         "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/262"
-      }
+      },
+      "paper_files": {
+        "markdown": "PC-6117/manuscript.md"
+      },
+      "extensions_file": "PC-6117/extensions.md"
     }
-  ]
+  ],
+  "maintainer": {
+    "name": "Ruogu Li",
+    "affiliation": "DEEPCURVE",
+    "email": "ruoguli96@gmail.com",
+    "github": "ruoguli"
+  }
 }

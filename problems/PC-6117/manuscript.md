@@ -1,5 +1,7 @@
 # Four-cycle connectivity of triangular-lattice parallelograms
 
+Ruogu Li · DEEPCURVE · [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 Computer-assisted mathematical solution of the PC-6117 triangular-parallelogram
 question, December 2026. Independent exact programs verify the finite lemmas.
 The registered Lean 4.35.0 checker accepted the standalone proof at level A,

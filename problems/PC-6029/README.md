@@ -1,5 +1,9 @@
 # PC-6029 | First-harmonic cubic density response
 
+[Manuscript](analysis.md) · [Extended results and open questions](extensions.md)
+
+Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 **Result.** The exactly uniform Coulomb channels vanish in time-dependent Hartree at fixed particle number. Momentum populations still redistribute at zero spatial transfer. That redistribution makes the collisionless cubic coefficient diverge in the thermodynamic gas when the common exponential switching rate $\eta$ is removed. The submission category is **negative result** for that stationary protocol.
 
 Take the amplitude derivative at zero field and at positive $\eta$, then the thermodynamic limit at fixed density. For $q_\pm=(\pm k,\pm\omega+i\eta)$, let $Z_\eta=Z_0(q_+,q_+,q_-)$ in the symmetric derivative convention. The analytic bounds give
@@ -39,6 +43,13 @@ python3 -m venv .venv
 
 The interval checks integrate the complete causal response on two contours for five parameter sets and seven switching rates. They also enclose the equilibrium coefficient on two displaced contours. The nonlinear time evolution and equilibrium diagonalization provide floating-point comparisons. The [run manifest](results/v2/run-manifest.json) records the scripts, outputs, environment, and hashes for the server runs.
 
-Physics Commons specifies expert review (V6). The result is prepared for submission. A relaxation law or a finite-part prescription would define a separate response quantity. [PC-6029](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6029)
+The result was filed as issue #273 on December 6, 2026. Physics Commons
+accepted it that day with status **AI-checked**, following its literature and
+reproduction check. The problem uses review in place of an automatic checker.
+[Issue #273](https://github.com/OpenRSI-Foundation/physics-commons/issues/273) ·
+[Acceptance notice](https://github.com/OpenRSI-Foundation/physics-commons/issues/273#issuecomment-7460096276)
+
+A relaxation law or a finite-part prescription would define a separate response
+quantity. [PC-6029](https://openrsi.foundation/openrsi-physics/#commons/p/PC-6029)
 
 Contributor: Ruogu Li (DEEPCURVE, GitHub `ruoguli`), solver. OpenAI Codex assisted with the derivation, implementation, and reproduction.

@@ -1,5 +1,9 @@
 # PC-3070: formally verified obstruction for flux-law thermodynamic costs
 
+[PDF](paper/PC-3070_flux_law_obstruction.pdf) · [LaTeX](paper/PC-3070_flux_law_obstruction.tex) · [Markdown](manuscript.md) · [Source bundle](paper/PC-3070_source_bundle.zip) · [Extended results and open questions](extensions.md)
+
+Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 **The original registered checker passed: valid=true, score=1, milestone=L4.** The exact theorem `no_flux_law_representation` is proved in [submission/Solution.lean](submission/Solution.lean), with the original definitions. The checker used Lean 4.35.0, exact-type comparison, permitted-axiom checking, and kernel replay. See [check_output.txt](check_output.txt) for its actual verdict and [results/proof_certificate.json](results/proof_certificate.json) for hashes and scope.
 
 The result answers the negative branch of PC-3070 for a specified physically motivated class. On the unit-edge three-vertex path, with freely controlled locally detailed-balanced jumps, **no endpoint-independent functional of the joint time distribution of one-way probability fluxes has optimized value equal to the static squared Wasserstein distance for every positive endpoint pair.**
@@ -18,6 +22,13 @@ Two strictly positive endpoint pairs have the same increment `(-1/4,0,1/4)`:
 For **every** admissible A protocol, executing two compressed copies of its flux schedule, with unchanged flux amplitudes, gives an admissible B protocol with exactly the same joint time distribution. Thus every cost in the class satisfies `V(B) <= V(A)`. The supposed static representation would give `3/4 <= 1/2`, a contradiction. Exact feasible couplings and lower bounds establish the static values.
 
 The [manuscript](manuscript.md) also proves a stronger general equality of attainable flux-law sets for positive endpoint pairs sharing their increment. That stronger result is a written theorem; the Lean file proves the entire registered obstruction using the shorter two-copy argument. The official bounded-Borel controls and simultaneous two-way edge shutoff are handled by the formal proof.
+
+## Paper files
+
+The PDF and editable LaTeX source are in `paper/`, together with the bibliography
+and figure. From that directory, run `python3 build_pc3070.py` with pdfLaTeX
+and BibTeX installed. The source bundle also includes the supplementary proof
+and computational materials.
 
 ## Reproduction
 

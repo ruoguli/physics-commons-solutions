@@ -1,5 +1,7 @@
 # PC-1363: a finite necessary-and-sufficient test for two-stage thermal acceleration
 
+Ruogu Li · DEEPCURVE · [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 **Status (2026-12-06).** The original local checker accepted the full registered
 Lean theorem `speedup_iff_threshold_midpoint` at level `A`, milestone `L4`,
 and score `1` in 526 seconds. The comparator checked the exact statement and

@@ -1,0 +1,1050 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,courier}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,tabularx,array,float}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr,listings}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+ pdftitle={A finite criterion for two-stage acceleration of thermal relaxation},
+ pdfauthor={Ruogu Li},pdfsubject={Physics Commons PC-1363; finite-state thermal control},
+ pdfkeywords={thermal relaxation, Mpemba effect, Markov chains, total variation, exponential polynomials, Lean}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small R. Li}
+\fancyhead[R]{\small Finite criterion for thermal acceleration}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\pa}{\pi_a}
+\newcommand{\pf}{\pi_f}
+\newcommand{\pii}{\pi_i}
+\newcommand{\Lf}{L_f}
+\newcommand{\La}{L_a}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\C}{\mathcal{C}}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20},
+ backgroundcolor=\color{black!2},xleftmargin=0.5em,xrightmargin=0.5em}
+\title{\LARGE\bfseries A finite criterion for two-stage acceleration\protect\\
+ of thermal relaxation}
+\author{Ruogu Li\\[3pt]\normalsize DEEPCURVE\\[3pt]\normalsize\href{mailto:ruoguli96@gmail.com}{\texttt{ruoguli96@gmail.com}}}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+A brief exposure to an auxiliary bath can accelerate subsequent thermal
+relaxation even when the exposure initially moves the system farther from its
+target equilibrium. We give a necessary-and-sufficient finite criterion for
+this effect in irreducible reversible finite-state Markov dynamics, measuring
+completion by a prescribed positive total-variation tolerance and counting
+the duration of both stages. Let $D$ be the direct protocol's first-entry time.
+A two-stage protocol is faster precisely when its distance at the same
+elapsed time $D$ is strictly below the tolerance. Reversibility expresses this
+deadline distance as the sum of absolute values of real exponential
+polynomials. Their coordinate and threshold zeros partition $[0,D]$ into
+finitely many intervals, and one midpoint per interval suffices to decide
+whether a faster protocol exists. The cut set contains at most
+$1+(1+n^3)(1+n^2)$ points for an $n$-state system. The complete registered
+midpoint theorem has been verified in Lean. We also prove that each positive
+opposite-temperature hold leaves the switching state farther from the target,
+exclude acceleration for all two-state systems and reset-type target
+generators, and give an exact rational three-state certificate. The criterion
+is finite per auxiliary bath; it does not assert a finite temperature scan or
+an unconditional finite-bit decision algorithm for arbitrary real inputs.
+\end{abstract}
+\noindent\textbf{Keywords:} thermal relaxation; Mpemba effect; reversible Markov
+chains; total variation; exponential polynomials; formal verification.
+
+\section{Introduction}\label{sec:introduction}
+The relaxation time of a nonequilibrium system need not increase with its
+initial distance from equilibrium. Markovian descriptions of the Mpemba
+effect and its inverse illustrate how different initial preparations can
+excite different relaxation modes \cite{LuRaz2017}. This suggests a control
+strategy: before applying the target bath, briefly expose the system to a
+bath on the opposite side of its initial temperature. Gal and Raz
+\cite{GalRaz2020} demonstrated precooling protocols that accelerate heating.
+The review by Teza et al.\ \cite{Teza2026} discusses preheating, precooling,
+and the distinction between reducing a slow-mode amplitude and shortening
+an actual thermalization protocol.
+
+The duration of the preparatory stage is essential in this comparison. A
+state that relaxes rapidly after the switch may nevertheless require a long
+time to prepare. Furthermore, asymptotic suppression of the slowest mode
+need not optimize the first entry into a prescribed finite tolerance.
+Nava and Egger formalized the elapsed-time comparison as the Pontus--Mpemba
+effect \cite{NavaEgger2025}. Multistep Pontus--Mpemba protocols extend that
+comparison to nonautonomous open-system dynamics
+\cite{Peluso2026}. Here we consider a fixed finite-state classical system,
+one constant auxiliary bath, one subsequent constant target bath, and a
+specified total-variation tolerance.
+
+Our main result is a finite mathematical characterization of when such a
+protocol beats direct relaxation. The first reduction uses the direct
+completion time as a common deadline. A strictly faster protocol exists if
+and only if the two-stage state lies strictly inside the tolerance ball at
+that deadline. The second reduction uses reversibility: each coordinate of
+the deadline deviation is a real exponential polynomial. A finite set of
+coordinate zeros and signed threshold zeros therefore partitions all
+admissible hold times into intervals on which the answer is constant.
+Checking one midpoint per interval gives a necessary-and-sufficient test.
+
+The result addresses the registered statement of Physics Commons problem
+PC-1363 \cite{PhysicsCommons1363}. The proof includes degeneracies, vanishing
+coefficients, identically zero coordinates, tangent roots, and exact equality
+at the tolerance. It does not rely on a simple spectrum, commutation of the
+two generators, or a slow-mode approximation. The complete registered
+criterion has passed the original Lean checker. We supplement it with
+analytic obstructions and a rationally certified three-state example;
+Section~\ref{sec:verification} distinguishes their verification status.
+
+\section{Thermal protocols and the finite criterion}\label{sec:setting}
+
+\subsection{Dynamics and elapsed completion time}
+Consider $n$ states with fixed energies $E_1,\ldots,E_n\in\R$. Set
+Boltzmann's constant to one and define the Gibbs distribution
+\begin{equation}\label{eq:gibbs}
+ \pi_T(j)=\frac{e^{-E_j/T}}{\sum_{k=1}^{n}e^{-E_k/T}},\qquad T>0.
+\end{equation}
+Probabilities are column vectors. For each bath temperature used in a
+protocol, let $L_T$ be a real generator with nonnegative off-diagonal entries,
+zero column sums, and an irreducible transition graph. Assume detailed
+balance with respect to \eqref{eq:gibbs}:
+\begin{equation}\label{eq:db}
+ (L_T)_{jk}\pi_T(k)=(L_T)_{kj}\pi_T(j).
+\end{equation}
+Thus $e^{tL_T}$ is a stochastic semigroup and $L_T\pi_T=0$.
+
+Let $T_i,T_f>0$ be distinct initial and target temperatures. Write
+$\pii=\pi_{T_i}$, $\pf=\pi_{T_f}$, and $\Lf=L_{T_f}$.
+For a specified accessible set of temperatures, the allowed auxiliary set
+$\A$ contains those $T_a>0$ satisfying
+\begin{equation}\label{eq:ordering}
+ T_a<T_i<T_f \quad\text{or}\quad T_f<T_i<T_a.
+\end{equation}
+The first case is precooling before heating; the second is preheating before
+cooling. Each allowed bath is treated separately, and no continuity of
+$T\mapsto L_T$ is assumed. Set $\La=L_{T_a}$ and $\pa=\pi_{T_a}$.
+
+Define distance to the target and its initial value by
+\begin{equation}\label{eq:tv}
+ d_f(p)=\TV(p,\pf)=\frac12\|p-\pf\|_1,\qquad d_0=d_f(\pii).
+\end{equation}
+The main regime is
+\begin{equation}\label{eq:tolerance}
+ 0<\eps<d_0.
+\end{equation}
+For any probability vector $p$, its target-bath first-entry time is
+\begin{equation}\label{eq:hitting}
+ h_f(p)=\inf\{s\ge0:\ d_f(e^{s\Lf}p)\le\eps\}.
+\end{equation}
+The direct completion time is $D=h_f(\pii)$. For a hold of duration
+$\tau\ge0$ in the auxiliary bath followed by the target bath, the total
+completion time is
+\begin{equation}\label{eq:elapsed}
+ H_a(\tau)=\tau+h_f(e^{\tau\La}\pii).
+\end{equation}
+Completion is tested at or after the switch. A speedup means
+$H_a(\tau)<D$ for some strictly positive hold $\tau$. In particular, the
+preparation time is included in \eqref{eq:elapsed}.
+
+For each allowed bath, define the deviation and distance at the direct
+protocol's deadline:
+\begin{equation}\label{eq:deadline}
+ \begin{aligned}
+ g_a(\tau)&=e^{(D-\tau)\Lf}e^{\tau\La}\pii-\pf,\\
+ F_a(\tau)&=\frac12\sum_{j=1}^{n}|g_{a,j}(\tau)|,
+ \qquad 0\le\tau\le D.
+ \end{aligned}
+\end{equation}
+The same formula for $g_a$ defines an analytic function for every real
+$\tau$; outside $[0,D]$ it is an algebraic extension rather than a physical
+protocol.
+
+\subsection{Coordinate and threshold cuts}
+We specify the finite test before proving that it terminates as a
+mathematical construction. For a scalar function $q:\R\to\R$, let
+\begin{equation}
+ Z_*(q)=
+ \begin{cases}
+ \{t\in\R:q(t)=0\},&q\text{ is not identically zero on }\R,\\
+ \varnothing,&q\equiv0.
+ \end{cases}
+\end{equation}
+The coordinate cut set is
+\begin{equation}\label{eq:coordinatecuts}
+ \C_a^{(1)}=\{0,D\}\cup
+ \bigcup_{j=1}^{n}\bigl([0,D]\cap Z_*(g_{a,j})\bigr).
+\end{equation}
+Two members $\ell<r$ of a finite cut set are consecutive if its intersection
+with $(\ell,r)$ is empty. For each consecutive pair in
+$\C_a^{(1)}$, take $u=(\ell+r)/2$, choose
+\begin{equation}\label{eq:signs}
+ \sigma_j=\begin{cases}1,&g_{a,j}(u)>0,\\-1,&g_{a,j}(u)\le0,\end{cases}
+\end{equation}
+and define the globally analytic signed threshold function
+\begin{equation}\label{eq:signedthreshold}
+ q_{\ell,r}(t)=\frac12\sum_{j=1}^{n}\sigma_j g_{a,j}(t)-\eps.
+\end{equation}
+The final cut set is
+\begin{equation}\label{eq:thresholdcuts}
+ \C_a=\C_a^{(1)}\cup
+ \bigcup_{\substack{\ell<r\\\text{consecutive in }\C_a^{(1)}}}
+ \bigl((\ell,r)\cap Z_*(q_{\ell,r})\bigr).
+\end{equation}
+All threshold functions are defined from the \emph{original} coordinate
+gaps. No recursive redefinition after inserting threshold roots is required.
+Let $\mathcal U_a$ be the midpoints of consecutive pairs in $\C_a$.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{theorem}[Finite criterion for two-stage thermal acceleration]
+\label{thm:main}
+Under \eqref{eq:db}--\eqref{eq:tolerance}, the direct time $D$ is positive,
+finite, and the unique solution of $d_f(e^{D\Lf}\pii)=\eps$.
+For every allowed auxiliary bath, the cut set \eqref{eq:thresholdcuts} is
+finite and satisfies
+\begin{equation}\label{eq:cutbound}
+ |\C_a|\le1+(1+n^3)(1+n^2).
+\end{equation}
+The following three assertions are equivalent:
+\begin{enumerate}
+ \item There is a hold $\tau>0$ such that $H_a(\tau)<D$.
+ \item $\displaystyle\min_{0\le\tau\le D}F_a(\tau)<\eps$.
+ \item $F_a(u)<\eps$ for some $u\in\mathcal U_a$.
+\end{enumerate}
+Consequently, acceleration by an allowed auxiliary bath is equivalent to
+\begin{equation}\label{eq:globalcriterion}
+ \exists\,T_a\in\A\ \exists\,u\in\mathcal U_a:
+ \qquad F_a(u)<\eps.
+\end{equation}
+\end{theorem}
+\end{minipage}\par
+
+For a finite set $\A$, this is a finite overall test. For an unrestricted
+infinite set, the quantifier over auxiliary temperatures remains. The
+strict comparison is essential: $F_a(0)=\eps$ for every auxiliary bath,
+so a non-strict test at arbitrary hold times would always succeed.
+Section~\ref{sec:computability} specifies the role of exact real-root
+information in this finite characterization.
+
+\section{Reduction to a common deadline}\label{sec:deadline}
+
+\subsection{Strict contraction and first entry}
+\begin{lemma}\label{lem:positive}
+If $L$ is an irreducible finite-state Markov generator, then $K(t)=e^{tL}$
+is strictly positive and column stochastic for every $t>0$. For every
+nonzero vector $x$ with $\one^{\mathsf T}x=0$,
+\begin{equation}\label{eq:strictcontraction}
+ \|K(t)x\|_1<\|x\|_1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $r>\max_j(-L_{jj})$ and set $P=I+L/r$. Then $P$ is nonnegative and
+column stochastic. Uniformization gives
+\begin{equation}\label{eq:uniformization}
+ K(t)=e^{-rt}\sum_{k=0}^{\infty}\frac{(rt)^k}{k!}P^k.
+\end{equation}
+For any two states, irreducibility gives a finite directed path with positive
+transition probabilities. The corresponding term in \eqref{eq:uniformization}
+is positive, so every entry of $K(t)$ is positive.
+
+A nonzero zero-sum vector $x$ has both positive and negative coordinates.
+In each row of the strictly positive matrix $K(t)$, both signs therefore
+occur in the sum defining $(K(t)x)_i$. The triangle inequality is strict
+in that row. Summing over rows and using column stochasticity proves
+\eqref{eq:strictcontraction}.
+\end{proof}
+
+\begin{lemma}\label{lem:direct}
+For every probability vector $p$, $e^{t\Lf}p\to\pf$ as $t\to\infty$.
+If $p\ne\pf$, the function $t\mapsto d_f(e^{t\Lf}p)$ is positive and
+strictly decreasing at every finite time. In the regime
+\eqref{eq:tolerance}, $D$ has the properties asserted in
+Theorem~\ref{thm:main}.
+\end{lemma}
+\begin{proof}
+Positivity of $K(1)$ gives $\kappa=\min_{ij}K(1)_{ij}>0$ and
+$\theta=1-n\kappa\in[0,1)$. If $\theta>0$, write
+$K(1)=\kappa\one\one^{\mathsf T}+\theta R$ with $R$ column stochastic.
+For a zero-sum vector, this gives
+$\|K(1)x\|_1\le\theta\|x\|_1$. If $\theta=0$, the same conclusion with
+right-hand side zero follows directly. Iteration yields convergence at
+integer times; stochastic contraction on the remaining fractional interval
+gives convergence at all times.
+
+Since $e^{t\Lf}$ is invertible and leaves $\pf$ invariant, it cannot send
+$p\ne\pf$ exactly to $\pf$ at a finite time. Apply
+Lemma~\ref{lem:positive} over every positive time increment to obtain strict
+monotonicity. Continuity, convergence to zero, and
+$0<\eps<d_0$ give a unique positive $D$ with distance $\eps$.
+The target ball is closed, so this time is its first entry. More generally,
+$h_f(p)$ is finite and attained, with $h_f(p)=0$ if $d_f(p)\le\eps$.
+\end{proof}
+
+\subsection{Equivalence of elapsed-time and deadline comparisons}
+\begin{proposition}\label{prop:deadline}
+For a fixed auxiliary generator,
+\begin{equation}\label{eq:deadlineequivalence}
+ \exists\tau>0:\ H_a(\tau)<D
+ \quad\Longleftrightarrow\quad
+ \exists\tau\in(0,D):\ F_a(\tau)<\eps
+ \quad\Longleftrightarrow\quad
+ \min_{[0,D]}F_a<\eps.
+\end{equation}
+This reduction requires target irreducibility but not reversibility of
+either generator.
+\end{proposition}
+\begin{proof}
+Suppose $u=H_a(\tau)<D$. Since the second-stage time is nonnegative,
+$0<\tau\le u<D$. At time $u$ the state is within the target tolerance.
+Applying the target bath for the additional time $D-u>0$ makes its distance
+strictly less than $\eps$ by \eqref{eq:strictcontraction}, unless the state
+is already $\pf$, in which case its distance remains zero. At total time
+$D$, the state is exactly the one in \eqref{eq:deadline}.
+
+Conversely, let $0<\tau<D$ and $F_a(\tau)<\eps$. The target stage has
+positive duration $D-\tau$. By continuity, it can be shortened by a
+positive amount while keeping the distance below $\eps$. Thus a total
+time strictly less than $D$ suffices.
+
+The remaining equivalence follows from continuity of $F_a$ on $[0,D]$.
+The value at zero is $\eps$, so a strict witness is not zero. A strict
+witness at $D$ gives a nearby witness in $(0,D)$ by continuity. Compactness
+ensures that the minimum is attained.
+\end{proof}
+
+The strict inequality at the deadline removes a potential ambiguity at the
+boundary of the tolerance ball. A protocol that is exactly at tolerance at
+time $D$ is not, solely for that reason, faster than the direct protocol.
+The thermal ordering \eqref{eq:ordering} will in fact exclude the endpoint
+$\tau=D$ in Section~\ref{sec:thermal}, but it is unnecessary for the
+continuity argument above.
+
+A strict witness can also be converted into an explicit margin in total
+time. Let $\eta=\eps-F_a(\tau)>0$ and
+$r_f=\max_j(-L_{f,jj})$. In the main regime, $r_f>0$. For any probability
+vector $p$, $\|\Lf p\|_1/2\le r_f$, hence distance to the target is
+$r_f$-Lipschitz along a target trajectory. Therefore
+\begin{equation}\label{eq:timesaving}
+ \delta=\min\left\{\frac{D-\tau}{2},\frac{\eta}{2r_f}\right\}>0
+\end{equation}
+guarantees completion by total time $D-\delta$, with the same auxiliary
+hold. This conclusion uses the strict deadline margin and does not require
+computing the second-stage hitting time.
+
+\section{Real exponential structure and finite midpoint tests}
+\label{sec:finite}
+
+\subsection{Reversible spectral decomposition}
+Let $\Pi_T=\diag(\pi_T)$. Detailed balance implies that
+\begin{equation}\label{eq:symmetry}
+ S_T=\Pi_T^{-1/2}L_T\Pi_T^{1/2}
+\end{equation}
+is real symmetric. To see its sign, put
+$c_{ij}=(L_T)_{ij}\pi_T(j)=c_{ji}\ge0$ and
+$y_i=z_i/\sqrt{\pi_T(i)}$. Then
+\begin{equation}\label{eq:dirichlet}
+ z^{\mathsf T}S_Tz=-\sum_{i<j}c_{ij}(y_i-y_j)^2\le0.
+\end{equation}
+Irreducibility makes the nullspace one-dimensional. The stationary
+projector of $L_T$ is $\pi_T\one^{\mathsf T}$, and its other eigenvalues
+are strictly negative. Repeated eigenvalues are handled with their full
+spectral projectors; those projectors need not be orthogonal in Euclidean
+coordinates.
+
+Let $\Lambda_f$ and $\Lambda_a$ be the distinct negative eigenvalues of
+$\Lf$ and $\La$, with projectors $P_\lambda$ and $Q_\mu$, respectively.
+Set
+\begin{equation}
+ b_0=\pa-\pf,\qquad b_\mu=Q_\mu\pii\quad(\mu\in\Lambda_a).
+\end{equation}
+Every $b_\mu$ has total mass zero. Removing the stationary target component
+gives the identity
+\begin{equation}\label{eq:spectralexpansion}
+ g_a(\tau)=
+ \sum_{\lambda\in\Lambda_f}
+ \sum_{\mu\in\{0\}\cup\Lambda_a}
+ e^{\lambda D}P_\lambda b_\mu\,e^{(\mu-\lambda)\tau},
+ \qquad \tau\in\R.
+\end{equation}
+Equal exponents may be grouped and zero vector coefficients removed, giving
+\begin{equation}\label{eq:grouped}
+ g_a(\tau)=\sum_{r=1}^{m}v_r e^{\beta_r\tau},
+ \qquad \beta_r\in\R\text{ distinct},\quad v_r\ne0,
+ \qquad 1\le m\le n(n-1).
+\end{equation}
+At least one term remains because $F_a(0)=\eps>0$. The exponents can have
+either sign or be zero. No commutation assumption on $\Lf$ and $\La$ was
+used in \eqref{eq:spectralexpansion}.
+
+\subsection{Zero counting}
+\begin{lemma}[Real exponential-polynomial zero bound]\label{lem:zeros}
+If
+\begin{equation}
+ q(t)=\sum_{r=1}^{k}c_r e^{\beta_r t},
+ \qquad c_r\ne0,
+\end{equation}
+with distinct real exponents, then $q$ has at most $k-1$ distinct real zeros.
+\end{lemma}
+\begin{proof}
+Use induction on $k$. A single nonzero exponential has no zero.
+For $k>1$, order the exponents and multiply $q$ by $e^{-\beta_1t}$,
+which preserves zeros. The derivative has $k-1$ nonzero exponential
+terms with distinct exponents. If $q$ had $k$ distinct zeros, Rolle's
+theorem would give at least $k-1$ distinct zeros of that derivative,
+contradicting the induction bound $k-2$. The argument applies to every
+finite selection of zeros, and therefore also excludes an infinite
+zero set.
+\end{proof}
+
+The bound counts distinct zeros, including tangent zeros. Grouping equal
+exponents and removing zero coefficients is necessary before applying the
+lemma. Identically zero functions contribute no cuts by definition.
+
+\subsection{Cardinality and midpoint sufficiency}
+Let $k$ be the number of interior coordinate cuts in
+\eqref{eq:coordinatecuts}. Each nonzero coordinate of \eqref{eq:grouped}
+has at most $m-1$ zeros, so
+\begin{equation}\label{eq:coordinatebound}
+ k\le n(m-1).
+\end{equation}
+There are $k+1$ original coordinate gaps. On such a gap, each nonzero
+coordinate keeps a fixed sign, while an identically zero coordinate
+contributes zero regardless of the sign assigned in \eqref{eq:signs}.
+Consequently
+\begin{equation}\label{eq:thresholdidentity}
+ F_a(t)-\eps=q_{\ell,r}(t),\qquad t\in(\ell,r).
+\end{equation}
+The threshold function has at most $m+1$ distinct exponential terms, since
+subtracting $\eps$ adds at most one constant term. If it is nontrivial,
+it has at most $m$ zeros. Hence
+\begin{equation}\label{eq:refinedbound}
+ \begin{aligned}
+ |\C_a|
+ &\le k+2+(k+1)m\\
+ &=1+(k+1)(m+1)\\
+ &\le1+\bigl[1+n(m-1)\bigr](m+1)\\
+ &\le1+(1+n^3)(1+n^2).
+ \end{aligned}
+\end{equation}
+The last line is the bound in the registered theorem.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:positive}--\ref{lem:direct} establish the direct deadline,
+and \eqref{eq:refinedbound} proves finiteness and the cut bound.
+Consider an open gap between consecutive points of $\C_a$. It lies in an
+original coordinate gap $(\ell,r)$. If $q_{\ell,r}$ is identically zero,
+no point in the gap passes the strict test. Otherwise all its zeros in
+$(\ell,r)$ were inserted into $\C_a$. Thus it has no zero in the final
+gap, and its sign is constant there. By \eqref{eq:thresholdidentity}, the
+strict inequality $F_a<\eps$ holds somewhere in a final gap if and only
+if it holds at that gap's midpoint.
+
+If $F_a(t)<\eps$ at any point of $[0,D]$, continuity gives a relatively
+open set of strict witnesses. Since $D>0$ and $\C_a$ is finite, this set
+contains a point in $(0,D)$ outside the cuts. Its gap midpoint also passes.
+Conversely, a passing midpoint is itself a strict witness. Combining this
+with Proposition~\ref{prop:deadline} proves all equivalences.
+\end{proof}
+
+The argument handles witnesses at cut points by continuity, rather than
+requiring them to be sampled separately. A threshold function that touches
+zero without changing sign is included in the cut construction. Repeated
+eigenvalues, inactive modes, and identically zero coordinates merely reduce
+the number of nontrivial terms or cuts.
+
+For formalization, one can avoid removing the stationary spectral components.
+Keeping all $n^2$ eigenvalue pairs in the product of the two full matrix
+exponentials, then subtracting $\pf$, expresses every coordinate as at most
+$n^2+1$ real exponential terms. Thus there are at most $n^3$ interior
+coordinate cuts. A signed sum and subtraction of $\eps$ changes only the
+constant coefficient, so each threshold function has at most $n^2$ zeros.
+This directly yields \eqref{eq:cutbound}, and is the expansion used in the
+accepted Lean proof.
+
+\subsection{An alternative finite minimization criterion}
+\label{sec:stationary}
+The same zero-counting argument also gives a finite set on which $F_a$
+attains its minimum. Start with all coordinate cuts. On an original
+coordinate gap with signs $\sigma_j$, differentiate its analytic expression:
+\begin{equation}\label{eq:derivativeoninterval}
+ F_a'(t)=\frac12\sum_{r=1}^{m}
+ \beta_r\bigl(\sigma^{\mathsf T}v_r\bigr)e^{\beta_rt}.
+\end{equation}
+If this derivative is not identically zero, add all of its zeros in that
+gap. Let the resulting finite candidate set be $\mathcal V_a$.
+
+\begin{proposition}\label{prop:stationary}
+The function $F_a$ attains its minimum on $\mathcal V_a$, and
+\begin{equation}\label{eq:stationarybound}
+ |\mathcal V_a|\le1+m\bigl[1+n(m-1)\bigr].
+\end{equation}
+\end{proposition}
+\begin{proof}
+A nontrivial derivative in \eqref{eq:derivativeoninterval} has at most
+$m$ terms and hence at most $m-1$ zeros. With $k$ interior coordinate
+cuts, the total number of candidates is at most
+$k+2+(k+1)(m-1)=1+m(k+1)$, giving \eqref{eq:stationarybound}.
+A minimizer on a cut is already included. A minimizer in a nonconstant
+sign interval has zero derivative. If the objective is constant throughout
+that interval, continuity gives the same value at its endpoints, which are
+coordinate cuts. These cases exhaust the compact interval $[0,D]$.
+\end{proof}
+
+This minimization construction is an analytic companion to the threshold
+midpoint test. The latter is the statement verified by the registered
+checker; Proposition~\ref{prop:stationary} is not claimed as an additional
+Lean-verified theorem.
+
+\subsection{Finite characterization and numerical decision}
+\label{sec:computability}
+The cut sets are finite objects defined by real roots and identity tests
+for explicit univariate exponential polynomials. They are not uniform
+time grids. A root recursion follows the proof of Lemma~\ref{lem:zeros}:
+factor out the smallest exponential, determine derivative roots recursively,
+and use monotonicity between those roots to isolate the original roots.
+Values at derivative roots must also be tested to detect tangencies.
+
+For arbitrary real generator entries, the problem specifies no effective
+encoding or exact equality oracle. Therefore finite cardinality does not
+imply an unconditional terminating finite-bit decision algorithm on all
+such inputs. Certified numerical evaluation needs adequate root isolation,
+zero-identity, and sign certificates. In particular, a floating-point value
+close to $\eps$ is not a proof of acceleration or non-acceleration. The
+exploratory implementation in the supplement uses finite precision and
+is labeled accordingly. The separate example in
+Section~\ref{sec:example} is certified with rational arithmetic.
+
+\section{Thermal ordering and obstructions to acceleration}
+\label{sec:thermal}
+
+\subsection{Opposite-temperature preparation increases the target distance}
+The auxiliary stage can improve a later relaxation time without reducing the
+target distance at the instant of switching. In the present reversible
+thermal setting, every positive hold puts the switching state farther from the
+target than the initial Gibbs state.
+
+\begin{lemma}[Outward preparation]\label{lem:outward}
+For an auxiliary bath satisfying \eqref{eq:ordering},
+\begin{equation}\label{eq:outward}
+ d_f(e^{\tau\La}\pii)\ge d_0\qquad(\tau\ge0).
+\end{equation}
+When $d_0>0$, the inequality is strict for $\tau>0$ and the right derivative
+at $\tau=0$ is positive.
+\end{lemma}
+\begin{proof}
+Put $K=e^{\tau\La}$, $f_j=\pii(j)/\pa(j)$, and
+$w_{jk}=K_{jk}\pa(k)$. Detailed balance for the semigroup gives
+$w_{jk}=w_{kj}$, and stationarity gives
+$\sum_k w_{jk}=\pa(j)$.
+Let $S=\{j:\pf(j)>\pii(j)\}$. Then
+\begin{equation}\label{eq:gibbscut}
+ \pf(S)-\pii(S)=\TV(\pii,\pf)=d_0.
+\end{equation}
+For cooling, $\beta_a<\beta_i<\beta_f$, where $\beta_T=1/T$.
+The ratio $\pf(j)/\pii(j)$ decreases with energy, so $S$ is a lower-energy
+set. The ratio $f_j$ also decreases with energy. For heating both
+monotonicities reverse, and $S$ is an upper-energy set. In either case,
+\begin{equation}\label{eq:orderingratios}
+ f_j> f_k\qquad(j\in S,\ k\notin S).
+\end{equation}
+Energy degeneracies do not alter this conclusion.
+
+Using symmetry to cancel internal terms,
+\begin{equation}\label{eq:setmass}
+ \begin{aligned}
+ (K\pii)(S)-\pii(S)
+ &=\sum_{j\in S}\sum_k w_{jk}(f_k-f_j)\\
+ &=\sum_{j\in S,\ k\notin S}w_{jk}(f_k-f_j)\le0.
+ \end{aligned}
+\end{equation}
+The total-variation bound from the event $S$ now gives
+\begin{equation}
+ d_f(K\pii)\ge\pf(S)-(K\pii)(S)
+ \ge\pf(S)-\pii(S)=d_0.
+\end{equation}
+If $d_0>0$, the cut $S$ is nonempty and proper. For $\tau>0$, irreducibility
+makes each entry of $K$ positive, hence \eqref{eq:setmass} is strict.
+At $\tau=0$, the event-mass lower bound equals $d_0$. At least one auxiliary
+rate across the cut is positive, so differentiating \eqref{eq:setmass} at zero
+gives a strictly negative derivative of the mass on $S$. The target distance
+has a right derivative at zero because the coordinate gaps are analytic, and that
+derivative is bounded below by the strictly positive derivative of the
+event-mass lower bound.
+\end{proof}
+
+In particular, $F_a(D)\ge d_0>\eps$, so any strict deadline witness in the
+thermal setting lies in $(0,D)$. The preparation can help by redistributing
+weight among target relaxation modes, even though its distance at the
+switch is no better.
+
+\subsection{Reset targets and all two-state systems}
+\begin{proposition}[A target generator with no acceleration]
+\label{prop:reset}
+If
+\begin{equation}\label{eq:reset}
+ \Lf=\gamma(\pf\one^{\mathsf T}-I),\qquad \gamma>0,
+\end{equation}
+then no allowed auxiliary bath gives a speedup. More precisely, every
+$\tau>0$ satisfies $H_a(\tau)\ge D+\tau>D$.
+\end{proposition}
+\begin{proof}
+For every probability vector $p$,
+\begin{equation}
+ e^{s\Lf}p=\pf+e^{-\gamma s}(p-\pf),\qquad
+ d_f(e^{s\Lf}p)=e^{-\gamma s}d_f(p).
+\end{equation}
+By Lemma~\ref{lem:outward}, the switching distance is at least
+$d_0>\eps$. Hence
+\begin{equation}
+ H_a(\tau)
+ =\tau+\gamma^{-1}\log\frac{d_f(e^{\tau\La}\pii)}{\eps}
+ \ge\tau+\gamma^{-1}\log\frac{d_0}{\eps}=\tau+D.
+\end{equation}
+\end{proof}
+
+\begin{corollary}\label{cor:twostates}
+No two-state system under the assumptions of
+Section~\ref{sec:setting} exhibits this two-stage acceleration, irrespective
+of its allowed bath set and transition rates.
+\end{corollary}
+\begin{proof}
+Every irreducible two-state generator has the form \eqref{eq:reset}, with
+$\gamma$ equal to the sum of its two transition rates and $\pf$ its
+stationary distribution. Apply Proposition~\ref{prop:reset}.
+\end{proof}
+
+Thus Gibbs distributions and temperature ordering alone do not determine
+whether acceleration occurs. Section~\ref{sec:example} gives an accelerating
+three-state system. Replacing only its target generator with
+\eqref{eq:reset}, while retaining the same Gibbs distribution, eliminates
+all allowed auxiliary speedups. The generator's mode structure matters.
+
+\subsection{A local sufficient condition}
+A short-hold diagnostic follows by differentiating the deadline deviation:
+\begin{equation}\label{eq:initialvector}
+ w_a=g_a'(0)=e^{D\Lf}(\La-\Lf)\pii.
+\end{equation}
+Let $x=g_a(0)$. The right derivative of the total-variation objective is
+\begin{equation}\label{eq:initialderivative}
+ F'_{a,+}(0)=\frac12\left[
+ \sum_{j:x_j\ne0}\sgn(x_j)w_{a,j}
+ +\sum_{j:x_j=0}|w_{a,j}|\right].
+\end{equation}
+If \eqref{eq:initialderivative} is negative, then every sufficiently short
+positive hold gives $F_a(\tau)<F_a(0)=\eps$ and hence a speedup.
+A nonnegative derivative is not, by itself, a certificate of no acceleration.
+
+The term $-\Lf$ in \eqref{eq:initialvector} accounts for the target-bath
+exposure lost during the auxiliary stage. An optimization based solely on
+the post-switch settling time or on one slow-mode coefficient omits part of
+the fixed-deadline objective. The finite test includes all target modes and
+the full elapsed time.
+
+\section{An exactly certified three-state example}\label{sec:example}
+
+\subsection{Gibbs preparations and rates}
+Take
+\begin{equation}\label{eq:exampletemperatures}
+ E=(0,\log2,2\log2),\qquad
+ T_i=\frac12,\quad T_f=\frac13,\quad T_a=1.
+\end{equation}
+This is preheating before cooling. The three Gibbs distributions are rational:
+\begin{equation}\label{eq:examplegibbs}
+ \pii=\frac1{21}(16,4,1)^{\mathsf T},\qquad
+ \pf=\frac1{73}(64,8,1)^{\mathsf T},\qquad
+ \pa=\frac17(4,2,1)^{\mathsf T}.
+\end{equation}
+In edge order $(12,13,23)$, choose symmetric positive conductances
+\begin{equation}\label{eq:conductances}
+ c_f=(1/8,4,1/32),\qquad c_a=(1/16,1/32,8).
+\end{equation}
+For each bath define $(L_T)_{jk}=c_{jk}/\pi_T(k)$ for $j\ne k$, and fix
+the diagonal by zero column sums. This gives
+\begin{equation}\label{eq:examplematrices}
+ \Lf=\begin{pmatrix}
+ -2409/512&73/64&292\\
+ 73/512&-365/256&73/32\\
+ 73/16&73/256&-9417/32
+ \end{pmatrix},\quad
+ \La=\begin{pmatrix}
+ -21/128&7/32&7/32\\
+ 7/64&-903/32&56\\
+ 7/128&28&-1799/32
+ \end{pmatrix}.
+\end{equation}
+All off-diagonal entries are positive, and detailed balance follows directly
+from the symmetric conductances. Rates are expressed in a chosen common unit
+of inverse time. A generator at $T_i$ may be any irreducible reversible
+generator with stationary distribution $\pii$; the initial preparation uses
+only that distribution. If a continuous bath family is desired, positive
+conductances can be interpolated between the temperatures and divided by
+the Gibbs weights. No common temperature-independent kinetic prefactor is
+assumed in this example.
+
+Choose tolerance, auxiliary duration, and comparison time
+\begin{equation}\label{eq:exampleschedule}
+ \eps=\frac1{200},\qquad \tau=\frac1{25},\qquad t_* =\frac85.
+\end{equation}
+The final stage lasts $t_*-\tau=39/25$. Exact rational arithmetic gives
+\begin{equation}\label{eq:examplebounds}
+ d_f(e^{(8/5)\Lf}\pii)>\frac6{1000}>\eps,
+ \qquad
+ d_f(e^{(39/25)\Lf}e^{(1/25)\La}\pii)
+ <\frac{45}{10000}<\eps.
+\end{equation}
+Since direct target distance decreases with time, these inequalities prove
+\begin{equation}\label{eq:exampleconclusion}
+ H_a(1/25)\le\frac85<D.
+\end{equation}
+The certificate's tighter outward-rounded enclosures appear in
+Table~\ref{tab:certificate}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+Distance at total time $8/5$ & Rigorous enclosing interval\\
+\midrule
+Direct cooling & $[0.006281165224293978,\ 0.006281165224293979]$\\[3pt]
+Preheat, then cool & $[0.004344201929650304,\ 0.004344201929650305]$\\
+\bottomrule
+\end{tabular}
+\caption{Exact-arithmetic certificate for the parameters
+\eqref{eq:exampletemperatures}--\eqref{eq:exampleschedule}.
+The tolerance is $0.005$. The intervals are rational enclosures rounded
+outward to 18 decimal places.}
+\label{tab:certificate}
+\end{table}
+
+\subsection{Rational uniformization certificate}
+For completeness, the certificate does not rely on a floating-point matrix
+exponential. For a rational generator $L$ and rational probability vector
+$p$, set $r=\max_j(-L_{jj})>0$, $P=I+L/r$, and $x=rt$. For an integer
+$K$ with $K+2>x$, define
+\begin{equation}\label{eq:normalizedtruncation}
+ S_K=\sum_{k=0}^{K}\frac{x^k}{k!}P^kp,\qquad
+ A_K=\sum_{k=0}^{K}\frac{x^k}{k!},\qquad
+ v_K=\frac{S_K}{A_K}.
+\end{equation}
+The vector $v_K$ is a rational probability distribution. The exact
+uniformization series is a mixture of $v_K$ and a probability distribution
+from the omitted Poisson tail. The unnormalized scalar tail is bounded by
+\begin{equation}\label{eq:tail}
+ \sum_{k=K+1}^{\infty}\frac{x^k}{k!}
+ \le R_K:=%
+ \frac{x^{K+1}}{(K+1)!}\frac1{1-x/(K+2)}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:rationalerror}
+ \TV(e^{tL}p,v_K)\le \frac{R_K}{A_K}.
+\end{equation}
+Every quantity on the right is rational. The proof uses that consecutive
+terms in the omitted scalar tail have ratio at most $x/(K+2)<1$, and that
+the normalized omitted mass is at most $R_K/A_K$.
+
+For the two-stage protocol, the target stochastic semigroup contracts TV,
+so the auxiliary and final truncation bounds add. The truncation orders are
+\begin{equation*}
+ \begin{aligned}
+ K_{\mathrm{direct}}    &= 1021,\\
+ K_{\mathrm{auxiliary}} &= 84,\\
+ K_{\mathrm{final}}     &= 998.
+ \end{aligned}
+\end{equation*}
+The direct and composed runs each have a total TV error below $10^{-30}$.
+The script first proves the rational inequalities
+\eqref{eq:examplebounds}, then emits the decimal enclosures. No floating-point
+calculation establishes those inequalities.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{pc1363_figures/thermal_acceleration.pdf}
+\caption{Numerical illustration of the exactly certified three-state system.
+\textbf{(a)} Distance to the target versus total elapsed time, including the
+auxiliary hold $\tau=0.04$. The dotted line is the tolerance $\eps=0.005$;
+the vertical guide is the certified comparison time $t_*=1.6$.
+\textbf{(b)} Deadline objective $F_a(\tau)$ for short auxiliary holds.
+The marked schedule is the one in the exact certificate. Curves and hitting
+times are numerical illustrations; the strict comparison at $t_*$ is
+certified independently by \eqref{eq:examplebounds}.}
+\label{fig:example}
+\end{figure}
+
+Numerical interpolation gives $D\approx1.74265$ and
+$H_a(0.04)\approx1.51208$, a reduction of about $13.2\%$ for this schedule.
+These hitting times are not interval-certified optimum values. In
+particular, the example establishes existence of acceleration without
+claiming an optimal auxiliary duration or an optimal temperature schedule.
+Figure~\ref{fig:example} also shows why the common-deadline test succeeds.
+
+\section{Formal verification and reproducibility}\label{sec:verification}
+
+\subsection{The registered theorem and conventions}
+The public artifact \cite{Li2026Artifact1363} contains a Lean proof of the
+complete registered theorem
+\begin{center}
+\texttt{speedup\_iff\_threshold\_midpoint}.
+\end{center}
+The proof retains the fixed problem's definitions, assumptions, and exact theorem type. Its conclusion supplies a
+positive direct first-entry time, proves the finiteness and bound of
+\eqref{eq:thresholdcuts}, and establishes the midpoint equivalence for every
+allowed auxiliary bath. The formal cut construction uses the original
+coordinate gaps and excludes zeros of identically zero functions, exactly
+as in Section~\ref{sec:setting}.
+
+The registered interface uses row probability vectors and row generators
+$Q_T= L_T^{\mathsf T}$. Thus
+\begin{equation}
+ p^{\mathsf T}e^{tQ_T}=(e^{tL_T}p)^{\mathsf T},
+\end{equation}
+and its two nested evolutions agree with \eqref{eq:deadline}.
+Its predicate \texttt{FinishesEarlier} asks for a positive hold and a
+nonnegative settling time whose sum is below $D$ and whose terminal
+state is within tolerance. Lemma~\ref{lem:direct}, including attainment of
+$h_f$, makes this equivalent to \eqref{eq:elapsed} with $H_a(\tau)<D$.
+
+The proof is assembled from seven modules. Their roles are summarized in
+Table~\ref{tab:modules}. The submitted file imports the same Mathlib umbrella
+as the challenge, preserving the elaborated definitions required by the
+comparator. The recorded successful run used Lean~4.35.0, compared the fixed
+theorem and definitions, checked the permitted axioms, and replayed the
+exported proof through the Lean kernel checker. The returned verdict was
+\begin{center}
+\texttt{valid: true, milestone: L4, score: 1},
+\end{center}
+with the single required target accepted. The only permitted axioms were
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The accepted submission has no \texttt{sorry}, added axiom, or unsafe proof
+construct.
+
+The result was filed on December 5, 2026. On December 6, the Physics Commons
+checker accepted the submitted theorem in a fresh run at milestone L4 with
+score 1. The expert decision is pending.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/237}{Physics Commons issue \#237}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Module & Role in the accepted proof\\
+\midrule
+\texttt{Foundation} & Definitions, Gibbs normalization, exponential zero bound,
+coordinate cuts and sign lemmas.\\[2pt]
+\texttt{Cuts} & Equivalence between a strict threshold witness and a final-gap midpoint.\\[2pt]
+\texttt{CutBounds} & Consecutive-gap counting and the registered cardinality bound.\\[2pt]
+\texttt{Spectral} & Reversible diagonalization and real-exponential representation.\\[2pt]
+\texttt{Markov} & Positivity, mass preservation, stationarity and semigroup identities.\\[2pt]
+\texttt{Contraction} & Strict contraction and existence of a positive direct first entry.\\[2pt]
+\texttt{Timing} & Inclusion of both stages in elapsed time and assembly of the final theorem.\\
+\bottomrule
+\end{tabularx}
+\caption{Organization of the Lean development. The original checker consumes
+one assembled \texttt{Solution.lean} file.}
+\label{tab:modules}
+\end{table}
+
+\subsection{Verification boundary}
+The general registered midpoint criterion, its direct first-entry statement,
+and its stated cut bound are covered by the formal proof. The sharper
+spectral count in \eqref{eq:grouped}, the alternative stationary-point test,
+the explicit time margin \eqref{eq:timesaving}, and the thermal obstructions
+in Section~\ref{sec:thermal} have analytic proofs in this paper and are not
+claimed as part of that registered Lean result. The three-state example has
+a separate exact rational certificate. The plotted curves and approximate
+hitting times are numerical illustrations.
+
+This distinction is also important for the accompanying finite-test
+implementation. It evaluates the exponential representation at 80 decimal
+digits, numerically groups exponents, and uses tolerance-dependent zero and
+root recognition. It reproduces both the stationary-point and threshold
+midpoint constructions. The recorded checks cover 26 physical cases,
+including a repeated-eigenvalue reset target, together with five scalar
+root-engine cases covering tangent roots and identically zero expressions.
+Independent double-precision matrix exponentials provide an additional
+cross-check. These tests are evidence about the implementation, not a
+universal certified root-isolation algorithm.
+
+\subsection{Fixed artifacts}
+\noindent\begin{minipage}{\linewidth}
+The public materials are pinned to repository commit
+\begin{center}
+\texttt{a00b5a6b1809e33aab38ef33e383637763c5b043}.
+\end{center}
+The accepted \texttt{Solution.lean} has SHA-256
+\begin{center}\small\ttfamily
+64dac86c6ca74eba331abb27e4d8065f\\
+e58acdf6a9fb2fc02bf744562e059e58.
+\end{center}
+\end{minipage}\par
+The line break is typographical and not part of the hash. The original
+verdict, source-module hashes, and completion audit are included in the
+artifact. The required environment pins Mathlib to commit
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}
+and Physlib to commit
+\texttt{4a0b4acf65e13854b5c99a167749d295f849c958}.
+The original checker requires an authorized task package and its prescribed
+environment, which are not redistributed with the manuscript.
+
+\section{Discussion}\label{sec:discussion}
+The result separates two obstacles to designing a faster two-stage protocol.
+First, all stages must be measured on the same clock. The common-deadline
+reduction enforces this exactly and retains every target relaxation mode.
+Second, the continuum of possible hold times must be reduced without
+missing tangencies, mode degeneracies, or strict-threshold edge cases.
+Reversibility provides a real exponential representation, whose finite zero
+structure makes a finite midpoint test possible.
+
+Nava and Egger compare total elapsed times by $t_{SI}+t_{IF}<t_{SF}$ and
+define completion using a small positive distance cutoff
+\cite{NavaEgger2025}. On diagonal probability states, their trace distance
+equals TV. The three times correspond to $\tau$, $h_f(e^{\tau\La}\pii)$,
+and $D$ in \eqref{eq:elapsed}. For every fixed $0<\eps<d_0$,
+Proposition~\ref{prop:deadline} makes this comparison equivalent to a
+strict TV inequality at the direct deadline. Real-exponential zero counts
+then give a midpoint test with at most $1+(1+n^3)(1+n^2)$ cuts per bath.
+
+Their strong Pontus--Mpemba class features a switching state farther from
+the target than the initial state. Their Eq.~(5) describes an auxiliary
+trajectory that initially moves away from the target
+\cite[Eq.~(5) and text following Eq.~(7)]{NavaEgger2025}.
+Lemma~\ref{lem:outward} proves both distance properties for the allowed
+Gibbs ordering. Thus an accelerating schedule in this setting realizes
+the strong class, as the certified three-state example demonstrates.
+The outward lemma controls the preparation, and the midpoint test decides
+whether the ensuing relaxation saves enough time to pay for it. The
+reset-generator obstruction shows that outward preparation can also occur
+when speedup is impossible.
+
+The finite criterion is a characterization of two constant-bath stages at a
+specified tolerance. It leaves open unrestricted time-dependent control,
+continuous-state systems, and a general finite selection principle for an
+infinite family of accessible temperatures. Effective root certification for
+specified input representations is a further computational question.
+The existence of thermal speedups is established in earlier literature;
+the present contribution is the exact finite criterion for this formulation,
+its explicit size bound, and its formal verification.
+
+\section*{Data and code availability}
+The accepted Lean proof, formal source modules, original checker verdict,
+written derivation, work log, and computational artifacts are available at
+the fixed revision in Ref.~\cite{Li2026Artifact1363}. The accompanying source
+bundle contains the LaTeX manuscript, bibliography, figure-generation
+program, accepted proof, verification records, and rational example
+certificate. The restricted Physics Commons task package is not included.
+All parameters defining the example and all arguments needed for the
+mathematical results are given in the paper.
+
+\section*{Disclosure of AI assistance}
+OpenAI Codex assisted in developing the argument, implementing the Lean
+proof and numerical checks, and preparing the manuscript. AI assistance
+is not treated as proof validation. The formal, exact-arithmetic, and
+numerical verification procedures are distinguished in
+Section~\ref{sec:verification}.
+
+\appendix
+\section{Boundary tolerance cases}\label{app:tolerances}
+The positive regime \eqref{eq:tolerance} is essential to the main statement.
+The remaining nonnegative tolerances admit a direct classification.
+If $\eps\ge d_0$, then $D=0$ and no protocol with positive elapsed time can
+strictly improve it. This also covers $d_0=0$.
+
+If $\eps=0<d_0$, the direct trajectory never reaches $\pf$ in finite time:
+$e^{t\Lf}$ is invertible and fixes $\pf$. By
+Lemma~\ref{lem:outward}, every finite auxiliary preparation still differs
+from $\pf$. Its subsequent target trajectory also cannot reach $\pf$ at a
+finite time, again by invertibility. Thus both direct and two-stage
+completion times are infinite under this exact-hit convention, and there
+is no strict improvement. Negative tolerances do not define a nonempty
+equilibration target.
+
+\section{A root-based decision procedure}\label{app:procedure}
+The following mathematical procedure spells out the midpoint construction
+for one allowed auxiliary bath. Exact roots and exact comparisons are
+understood; Section~\ref{sec:computability} explains the implementation
+limitations for arbitrary real inputs.
+\begin{enumerate}
+ \item Determine the unique direct time $D$ from
+ $d_f(e^{D\Lf}\pii)=\eps$.
+ \item Form the common real-exponential representation of $g_a$ from the
+ reversible spectral decompositions, grouping repeated exponents.
+ \item Insert $0,D$ and every zero of each nontrivial coordinate in $[0,D]$
+ into $\C_a^{(1)}$.
+ \item For every original coordinate gap, use its midpoint to fix coordinate
+ signs. Form $q_{\ell,r}$ and insert its interior zeros unless it is
+ identically zero.
+ \item Evaluate $F_a$ at one midpoint of each final gap. A strict value below
+ $\eps$ is equivalent to acceleration. Equation~\eqref{eq:timesaving}
+ converts a witness and a strict margin into an explicit shorter schedule.
+\end{enumerate}
+There are at most $(1+n^3)(1+n^2)$ final-gap midpoint evaluations, since the
+number of gaps is one less than the number of distinct cuts. This counts
+the resulting candidate set, not the computational cost of obtaining exact
+spectral data, roots, or signs.
+
+\section{Reproduction commands}\label{app:reproduction}
+\noindent\begin{minipage}{\linewidth}
+The exact rational example uses only the Python standard library. From the
+source-bundle root, run
+\begin{lstlisting}
+python3 pc1363_supplement/scripts/certify_example.py
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+The numerical finite-test checks and the figure require the dependencies
+listed in the supplement:
+\begin{lstlisting}
+python3 -m pip install -r pc1363_supplement/requirements.txt
+python3 pc1363_supplement/scripts/finite_test.py
+python3 pc1363_figures/make_figure.py
+\end{lstlisting}
+\end{minipage}\par
+\noindent\begin{minipage}{\linewidth}
+Formal rechecking requires the authorized official task package and its
+pinned environment. With that package at \texttt{package/}, invoke
+\begin{lstlisting}
+python3 -I package/tests/verifier/check.py /absolute/path/to/submission
+\end{lstlisting}
+\end{minipage}\par
+The last command is the original comparator, including type and definition
+checks, the axiom check, and kernel replay. The accepted proof and earlier
+successful verdict are preserved without modification. Preparing this
+manuscript reran the supporting certificates and numerical checks; it did
+not substitute a fresh claim of formal verification for the recorded
+original run.
+
+\clearpage
+\begingroup
+\raggedright
+\bibliographystyle{unsrtnat}
+\bibliography{PC-1363_references}
+\endgroup
+\end{document}

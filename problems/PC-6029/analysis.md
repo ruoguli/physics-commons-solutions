@@ -1,5 +1,7 @@
 # PC-6029: neutral projection, causal limits, and the equilibrium constraint
 
+Ruogu Li · DEEPCURVE · [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+
 Revision 2, 6 December 2026. **Submission category: negative result about the stationary collisionless coefficient in the specified protocol.** The derivation also gives the finite-switching-rate coefficient, the distinct-transfer limits and the fixed-number static RPA formula. Physics Commons lists expert review.
 
 The problem asks about a neutral finite-temperature homogeneous electron gas, at fixed particle number, with an external potential energy
