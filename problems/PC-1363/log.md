@@ -66,3 +66,9 @@
 - The solution was filed as Physics Commons issue #237 on December 5. The hosted checker accepted `speedup_iff_threshold_midpoint` at L4 with score 1 on December 6. [Issue and checker verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/237#issuecomment-7454450345)
 - Revised the written proof in response to the requested changes. Section 9 compares Nava and Egger's elapsed-time definition, cutoff, and strong Pontus–Mpemba class with the finite midpoint test. Section 6 now proves the strict switching-distance inequality and positive initial right derivative. Section 7 labels the three truncation orders individually. [Revision request](https://github.com/OpenRSI-Foundation/physics-commons/issues/237#issuecomment-7455728866) · [Nava and Egger](https://arxiv.org/abs/2505.14622v2)
 - Reran the rational certificate. The direct, auxiliary, and final orders were 1021, 84, and 998, and the TV intervals matched the original certificate. The certified Lean file matched the filed proof byte for byte.
+
+## 2026-12-07
+
+- Added a redacted partial export from the original Codex proof and review-revision sessions in `trace/`. The export contains 23 tool call-return pairs, four progress-message excerpts, and two model records, with their original UTC timestamps.
+- Recorded `gpt-6-astra` for the original proof development and `gpt-6.2-sol` for the review revisions. One progress-message excerpt was translated from Chinese into English and explicitly marked in the export and its README.
+- Checked the event counts, call-return pairing, JSONL digest, and public-materials manifest. The accepted Lean file has SHA-256 `64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58`.

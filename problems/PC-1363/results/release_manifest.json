@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6211,
-      "sha256": "9d762bef12618f75b3e6fbe9e3acf23ae0e3f454a12475a5284ca739aeeee521"
+      "bytes": 6536,
+      "sha256": "730b92a005cd0602d89f64331830db2a266e64741b80145b54b1a68b09f2dc01"
     },
     {
       "path": "analysis/solution.md",
@@ -65,8 +65,8 @@
     },
     {
       "path": "log.md",
-      "bytes": 12694,
-      "sha256": "6d0e5560338b8691ebeadf8f7f273fc01a8b6f1796dc02569238a4cac7f4da0a"
+      "bytes": 13377,
+      "sha256": "717192791ea305b0de5edab6f03e62ed6a4572deef5e99ba3c39c25a42da1890"
     },
     {
       "path": "problem.json",
@@ -212,6 +212,16 @@
       "path": "submission/Solution.lean",
       "bytes": 59533,
       "sha256": "64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58"
+    },
+    {
+      "path": "trace/README.md",
+      "bytes": 3129,
+      "sha256": "0591e60d22bdd84c9aac950632e32d8b216e7f61359ef0c96dcd944565c5777b"
+    },
+    {
+      "path": "trace/trajectory.jsonl",
+      "bytes": 18711,
+      "sha256": "0c25c785393951187acaf592cf9217253ff5e6b4754cb6ec34505ce9eb27545c"
     }
   ]
 }

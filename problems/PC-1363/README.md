@@ -17,7 +17,9 @@ decision is pending. [Issue #237](https://github.com/OpenRSI-Foundation/physics-
 [Hosted checker verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/237#issuecomment-7454450345)
 
 Contributor: **Ruogu Li | DEEPCURVE | ruoguli | solver**.
-AI assistance and software are documented in the work log.
+AI assistance used OpenAI Codex with `gpt-6-astra` for the original proof
+development and `gpt-6.2-sol` for the review revisions, as recorded in the
+original session metadata. Software and development are documented in the work log.
 
 ## Result
 
@@ -88,6 +90,8 @@ the official checker.
 - `scripts/finite_test.py` and `results/finite_test_checks.json`: numerical implementation checks.
 - `results/cooling_example.pdf`: standalone scientific figure.
 - `log.md`: attempts, failures, corrections and final verification.
+- The [redacted Codex trajectory](trace/README.md) provides selected original
+  session events, model records, and notes on redaction and translation.
 
 Accepted submission SHA-256:
 `64dac86c6ca74eba331abb27e4d8065fe58acdf6a9fb2fc02bf744562e059e58`.
