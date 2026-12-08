@@ -169,6 +169,42 @@
       },
       "exploration_file": "PC-1838/extensions.md",
       "exploration_status": "not_started"
+    },
+    {
+      "id": "PC-6300",
+      "title": "Finite-size correction for the finite-temperature 2D electron gas",
+      "path": "PC-6300",
+      "claim": "partial_result",
+      "scope": "Conditional Ewald mesh correction and an empirical two-cell residual fit for the spin-unpolarized 2D electron gas in square periodic cells. Four prospective larger-cell comparisons at three state points show a reduced observed size gap. The thermodynamic intercept depends on the model, and the finite imaginary-time bias at strong coupling remains unresolved.",
+      "ai_tools": [
+        {
+          "name": "OpenAI Codex",
+          "model": null
+        }
+      ],
+      "local_verification": {
+        "date": "2026-12-08",
+        "kind": "analytic_checks_and_measurement_replay",
+        "runs_replayed": 26,
+        "measurements_replayed": 4800000,
+        "larger_cell_cases_replayed": 4,
+        "evidence_file": "PC-6300/verification.md"
+      },
+      "public_review": {
+        "status": "not_submitted"
+      },
+      "paper_files": {
+        "markdown": "PC-6300/review_report.md",
+        "derivation_markdown": "PC-6300/derive.md",
+        "figure_pdf": "PC-6300/results/direct_energy_validation.pdf"
+      },
+      "data_files": {
+        "energy_series": "PC-6300/data/pc-6300-energy-series.tar.gz",
+        "checksum": "PC-6300/data/pc-6300-energy-series.tar.gz.sha256",
+        "manifest": "PC-6300/results/energy_series_manifest.json"
+      },
+      "exploration_file": "PC-6300/extensions.md",
+      "exploration_status": "not_started"
     }
   ],
   "maintainer": {

@@ -24,6 +24,7 @@ Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 | [PC-6029](problems/PC-6029/) | Population poles in the collisionless first-harmonic cubic RPA response | [PDF](problems/PC-6029/paper/PC-6029_cubic_response.pdf) · [TeX](problems/PC-6029/paper/PC-6029_cubic_response.tex) · [MD](problems/PC-6029/analysis.md) | Analytic derivation and 35 reproduced continuum interval checks | Accepted as AI-checked ([#273](https://github.com/OpenRSI-Foundation/physics-commons/issues/273)) | [Not started](problems/PC-6029/extensions.md) |
 | [PC-6117](problems/PC-6117/) | Four-cycle dimer flip connectivity above the sharp cutoff of 17 vertices | [PDF](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.pdf) · [TeX](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.tex) · [MD](problems/PC-6117/manuscript.md) | Original checker L4 with an extended local timeout | Awaiting checker rerun after a 900 s timeout ([#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)) | [Not started](problems/PC-6117/extensions.md) |
 | [PC-1838](problems/PC-1838/) | Counterexample to the archived Dirac endpoint and a bound with additional kinetic control | [Counterexample](problems/PC-1838/COUNTEREXAMPLE.md) · [Corrected bound](problems/PC-1838/BOUND.md) | Written proofs and five supporting scalar lemmas checked in Lean | Not submitted | [Not started](problems/PC-1838/extensions.md) |
+| [PC-6300](problems/PC-6300/) | Positive-temperature finite-size correction for the 2D electron gas, tested at three state points | [Report](problems/PC-6300/review_report.md) · [Derivation](problems/PC-6300/derive.md) · [Figure PDF](problems/PC-6300/results/direct_energy_validation.pdf) | 26 runs and four larger-cell comparisons replayed from 4.8 million measurements | Not submitted | [Not started](problems/PC-6300/extensions.md) |
 
 A checker pass applies to the registered formal statement under its recorded
 definitions and assumptions. Physical interpretation, novelty, and review
@@ -83,6 +84,13 @@ problems/
     verification/
     scripts/
     results/
+  PC-6300/
+    README.md
+    review_report.md
+    derive.md
+    data/
+    results/
+    reproduce.md
 ```
 
 One directory contains one problem's public research materials. Additional

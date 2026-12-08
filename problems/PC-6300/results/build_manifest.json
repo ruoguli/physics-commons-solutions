@@ -1,0 +1,32 @@
+[
+  {
+    "path": "build/ishtar/ISHTAR",
+    "size": 61574360,
+    "sha256": "a49e203efe6eed1a04d23c1f3b76e53f8dba96fc38d20ee97ebaf5606bbe0223"
+  },
+  {
+    "path": "build/ishtar_2d/ISHTAR",
+    "size": 16053272,
+    "sha256": "1b4fe8a247e41789d9fad4d682f18d10f5dd57bab8fca7dd8f9b9b3bf0fc12c6"
+  },
+  {
+    "path": "build/ishtar_table/ISHTAR",
+    "size": 16019392,
+    "sha256": "779650243b406d9b0ce7c1816263c9881d3fd1644bc371d1c54aea15d39ab12d"
+  },
+  {
+    "path": "build/ishtar_table_cached/ISHTAR",
+    "size": 15837904,
+    "sha256": "ba07761da36ff64647e297230b08d193fac6e4f10f5df048e5cadaba644364ed"
+  },
+  {
+    "path": "results/ishtar_2d.patch",
+    "size": 10583,
+    "sha256": "4806ba46931b6e226ab138d0322ce00d7d27cb5cf7c015b77d2501f7b2096987"
+  },
+  {
+    "path": "results/ishtar_table_cached.patch",
+    "size": 13502,
+    "sha256": "394b1bb61e3df992241f1389fa1a2bbb506f46e1f09223558088fc512881fcb5"
+  }
+]

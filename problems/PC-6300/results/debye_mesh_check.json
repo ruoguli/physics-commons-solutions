@@ -1,0 +1,57 @@
+[
+  {
+    "rs": 0.1,
+    "theta": 4,
+    "N": 34,
+    "kappa_L": 0.5167546570231684,
+    "defect_over_thermal_interval": [
+      0.22731305255457354,
+      0.22732343097399899
+    ],
+    "quadrature_order_sensitivity": 1.2883840244670708e-08
+  },
+  {
+    "rs": 1,
+    "theta": 4,
+    "N": 34,
+    "kappa_L": 5.167546570231684,
+    "defect_over_thermal_interval": [
+      0.7553683315865898,
+      0.7553683419650091
+    ],
+    "quadrature_order_sensitivity": 1.1102230246251565e-16
+  },
+  {
+    "rs": 1,
+    "theta": 4,
+    "N": 54,
+    "kappa_L": 6.512411291024408,
+    "defect_over_thermal_interval": [
+      0.7982268080938413,
+      0.798226813278963
+    ],
+    "quadrature_order_sensitivity": 2.220446049250313e-16
+  },
+  {
+    "rs": 4,
+    "theta": 4,
+    "N": 34,
+    "kappa_L": 20.670186280926735,
+    "defect_over_thermal_interval": [
+      0.9312310263176714,
+      0.9312310264798342
+    ],
+    "quadrature_order_sensitivity": 0.0
+  },
+  {
+    "rs": 10,
+    "theta": 4,
+    "N": 54,
+    "kappa_L": 65.12411291024408,
+    "defect_over_thermal_interval": [
+      0.9779492568553684,
+      0.9779492568605536
+    ],
+    "quadrature_order_sensitivity": 1.1102230246251565e-16
+  }
+]

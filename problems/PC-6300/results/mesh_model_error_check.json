@@ -1,0 +1,90 @@
+[
+  {
+    "L": 4,
+    "ell": 0.7,
+    "d": 1.1,
+    "gamma": 0.2,
+    "mesh_error": -0.01327075021954116,
+    "leading": -0.012355625776378188,
+    "remainder": -0.0009151244431629731,
+    "analytic_bound": 0.04592182568268235,
+    "cutoff_sensitivity": 1.1657341758564144e-14
+  },
+  {
+    "L": 8,
+    "ell": 0.7,
+    "d": 1.1,
+    "gamma": 0.2,
+    "mesh_error": -0.0015149342238395258,
+    "leading": -0.0015444532220472735,
+    "remainder": 2.951899820774766e-05,
+    "analytic_bound": 0.0028401306764159334,
+    "cutoff_sensitivity": 1.199040866595169e-14
+  },
+  {
+    "L": 16,
+    "ell": 0.7,
+    "d": 1.1,
+    "gamma": 0.2,
+    "mesh_error": -0.0001921229076615738,
+    "leading": -0.00019305665275590918,
+    "remainder": 9.33745094335378e-07,
+    "analytic_bound": 0.00017657118512750478,
+    "cutoff_sensitivity": 1.1324274851176597e-14
+  },
+  {
+    "L": 32,
+    "ell": 0.7,
+    "d": 1.1,
+    "gamma": 0.2,
+    "mesh_error": -2.4102826247984765e-05,
+    "leading": -2.4132081594488648e-05,
+    "remainder": 2.925534650388242e-08,
+    "analytic_bound": 1.1006418378328704e-05,
+    "cutoff_sensitivity": 1.2212453270876722e-14
+  },
+  {
+    "L": 4,
+    "ell": 0.7,
+    "d": 0.0,
+    "gamma": 0.2,
+    "mesh_error": -0.0018238176533774452,
+    "leading": -0.0,
+    "remainder": -0.0018238176533774452,
+    "analytic_bound": 0.044962355962627515,
+    "cutoff_sensitivity": 0.0
+  },
+  {
+    "L": 8,
+    "ell": 0.7,
+    "d": 0.0,
+    "gamma": 0.2,
+    "mesh_error": -5.373160047970893e-08,
+    "leading": -0.0,
+    "remainder": -5.373160047970893e-08,
+    "analytic_bound": 0.0028101472476642197,
+    "cutoff_sensitivity": 0.0
+  },
+  {
+    "L": 16,
+    "ell": 0.7,
+    "d": 0.0,
+    "gamma": 0.2,
+    "mesh_error": 1.734723475976807e-18,
+    "leading": -0.0,
+    "remainder": 1.734723475976807e-18,
+    "analytic_bound": 0.00017563420297901373,
+    "cutoff_sensitivity": 0.0
+  },
+  {
+    "L": 32,
+    "ell": 0.7,
+    "d": 0.0,
+    "gamma": 0.2,
+    "mesh_error": 1.734723475976807e-18,
+    "leading": -0.0,
+    "remainder": 1.734723475976807e-18,
+    "analytic_bound": 1.0977137686188358e-05,
+    "cutoff_sensitivity": 0.0
+  }
+]

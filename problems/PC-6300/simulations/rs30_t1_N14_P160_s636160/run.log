@@ -1,0 +1,2005 @@
+OS:   Linux
+Date: 2026-12-06
+Time: 16:24:00
+~~~~~~~~~simulation_type: 4 ( WA-PIMC )
+///// fill_Ewald_exp_store ///// 
+####################################################################
+Printing all the parameters to the screen: 
+####################################################################
+debug: 0	 status: 100000
+omp_threads: 1	 seed: 636160
+n_buffer: 1000	 tau_ac: 10	 total_measurements: 200000
+binning_level: 1	 write_all: 1	 n_equil: 100000
+####################################################################
+beta: 900	 lambda: 1
+dim: 2	 length: 198.9574513
+n_bead: 160	 N: 14
+chemical potential: -0.05	 system_type: 12
+--N_tot: 14	 N_up: 7	 N_down: 7
+c_bar: 1.25e-10	 move_scale: 0.7
+####################################################################
+c2p_control: 0	 c2p_buffer: 50000
+monopole_control: 0	 permutation_control: 1
+ITCF_control: 0	 sk_control: 0
+density_control: 0
+mgf_control: 0
+alpha_increment: 1
+n_bins: 40	 n_bins_cf: 100
+n_k_raw: 40	 n_k_total: 40
+####################################################################
+Chin approximation parameters: 
+a1: 0.33	t0: 0.1215
+u0: 0.005266612915	v1: 0.2908419117
+v2: 0.4183161766	t1: 0.3785
+####################################################################
+SIMULATION_TYPE: 4	 n_multi: 3
+n_species: 2
+####################################################################
+N_potential_control: 0	 N_target: 10	 sigma_target: 1
+####################################################################
+pp_control: 0	 pp_kappa: 3	 pp_delta: 1
+####################################################################
+repulsive: c: 1	 eta: 1
+repulsive_choice: 0
+repulsive_scale: 1
+####################################################################
+xi: -1
+eta1: 1	 eta2: 0	 eta_control:0	 c_eta: 1
+####################################################################
+A_control: 0	 A_max: 1	 N_A: 5
+fictitious_xi: 0	 N_fictitious_xi: 10	 max_fictitious_xi: 1
+volume: 39584.06744
+rs: 30	 theta: 1
+kappa_int: 1.772453851
+madelung: 0
+n_boxes: 1
+r_index: 20	 k_index: 6
+pq_x: 1	 pq_y: 0	 pq_z: 0	 vq: 0
+pq_x2: 0	 pq_y2: 1	 pq_z2: 0	 vq2: 0
+pq_x3: 0	 pq_y3: 0	 pq_z3: 1	 vq3: 0
++++PBC_detailed_balance: 1
+measure_density_3D: 0	measure_force_on_ions: 0
+N_up: 7	N_down: 7
+Seed: 636160
+rdm: 0.9324273103
+p.system_type::: 12
+2D-MADELUNG: -3.90026492	 empty: 2
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+m_max_open: 80	 m_max_deform: 80
+simulation_type: 4
+0	p_diag: 0
+1	p_diag: 0
+2	p_diag: 0
+3	p_diag: 0
+4	p_diag: 0
+5	p_diag: 0.3333333333
+6	p_diag: 0
+7	p_diag: 0.3333333333
+8	p_diag: 0.3333333333
+9	p_diag: 0
+10	p_diag: 0
+11	p_diag: 0
+12	p_diag: 0
+13	p_diag: 0
+14	p_diag: 0
+15	p_diag: 0
+0	p_offd: 0
+1	p_offd: 0
+2	p_offd: 0
+3	p_offd: 0
+4	p_offd: 0
+5	p_offd: 0
+6	p_offd: 0.125
+7	p_offd: 0.125
+8	p_offd: 0.125
+9	p_offd: 0.125
+10	p_offd: 0.375
+11	p_offd: 0.125
+12	p_offd: 0
+13	p_offd: 0
+14	p_offd: 0
+15	p_offd: 0
+16	p_offd: 0
+17	p_offd: 0
+18	p_offd: 0
+19	p_offd: 0
+total number of electrons: 14
+N: 14	 simulation_type: 4	 n_multi: 3
+N_species: 2
+Created initial config for species: 0
+Created initial config for species: 1
+initialize the standard-PIMC update DEFORM (ensemble)
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+initialization successful!
+initialize the standard-PIMC update INSERT (ensemble)
+initialization successful!
+initialize the standard-PIMC update REMOVE (ensemble)
+initialization successful!
+initialize the standard-PIMC update ADVANCE (ensemble)
+initialization successful!
+initialize the standard-PIMC update RECEDE (ensemble)
+initialization successful!
+initialize the standard-PIMC update REMOVE (ensemble)
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+initialization successful!
+initialize the standard-PIMC update CLOSE (ensemble)
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+initialization successful!
+initialize the standard-PIMC update SWAP (ensemble)
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+initialization successful!
+initialize the standard-PIMC update MOVE (ensemble)
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+initialization successful!
+initialize the standard-PIMC update Wriggle (ensemble)
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+initialization successful!
+initialize the standard-PIMC update MOVE (ensemble)
+''''''''' pair_action_toolbox has been initialized '''''''''''''
+initialization successful!
+initialize the standard-PIMC update SWITCH_ETA (ensemble)
+initialization successful!
+initialize the standard-PIMC update SWITCH_a (ensemble)
+initialization successful!
+The updates have been initialized.
+initial PIMC ensemble energy: 54.81397314
+initial diffusion_product: 0
+Sanity-check3: 0	0	0	0
+initial pair action: 0
+initial pair derivative: 0
+initial m_e_derivative: 0	initial m_p_derivative: 0
+Sanity-check2: 0	0	0	0
+*******vector_size: 2
+---Sanity-check442: 0	0	0	0
+initial ext_pot_action: 0---Sanity-check12: 0	0	0	0
+initial ext_pot_action_derivative: 0
+---Sanity-check42: 0	0	0	0
+initial PIMC total_exponent: -630
+Sanity-check: 0	0	0	0
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: 54.81397314	 ensemble_energy: 54.81397314
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+~~~~~~~~~~~~~~~~~~~~~system_type: 12
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: 54.81397314	 ensemble_energy: 54.81397314
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+END of update_init()
+Performing n_equil = 100000 equilibration steps
+####################################################################
+Printing all the parameters to the screen: 
+####################################################################
+debug: 0	 status: 100000
+omp_threads: 1	 seed: 636160
+n_buffer: 1000	 tau_ac: 10	 total_measurements: 200000
+binning_level: 1	 write_all: 1	 n_equil: 100000
+####################################################################
+beta: 900	 lambda: 1
+dim: 2	 length: 198.9574513
+n_bead: 160	 N: 14
+chemical potential: -0.05	 system_type: 12
+--N_tot: 14	 N_up: 7	 N_down: 7
+c_bar: 1.25e-10	 move_scale: 0.7
+####################################################################
+c2p_control: 0	 c2p_buffer: 50000
+monopole_control: 0	 permutation_control: 1
+ITCF_control: 0	 sk_control: 0
+density_control: 0
+mgf_control: 0
+alpha_increment: 1
+n_bins: 40	 n_bins_cf: 100
+n_k_raw: 40	 n_k_total: 40
+####################################################################
+Chin approximation parameters: 
+a1: 0.33	t0: 0.1215
+u0: 0.005266612915	v1: 0.2908419117
+v2: 0.4183161766	t1: 0.3785
+####################################################################
+SIMULATION_TYPE: 4	 n_multi: 3
+n_species: 2
+####################################################################
+N_potential_control: 0	 N_target: 10	 sigma_target: 1
+####################################################################
+pp_control: 0	 pp_kappa: 3	 pp_delta: 1
+####################################################################
+repulsive: c: 1	 eta: 1
+repulsive_choice: 0
+repulsive_scale: 1
+####################################################################
+xi: -1
+eta1: 1	 eta2: 0	 eta_control:0	 c_eta: 1
+####################################################################
+A_control: 0	 A_max: 1	 N_A: 5
+fictitious_xi: 0	 N_fictitious_xi: 10	 max_fictitious_xi: 1
+volume: 39584.06744
+rs: 30	 theta: 1
+kappa_int: 1.772453851
+madelung: -3.90026492
+n_boxes: 1
+r_index: 20	 k_index: 6
+pq_x: 1	 pq_y: 0	 pq_z: 0	 vq: 0
+pq_x2: 0	 pq_y2: 1	 pq_z2: 0	 vq2: 0
+pq_x3: 0	 pq_y3: 0	 pq_z3: 1	 vq3: 0
++++PBC_detailed_balance: 1
+measure_density_3D: 0	measure_force_on_ions: 0
+initialize N
+EstimatorArraySet Initialize::name: boson_N
+EstimatorArraySet Initialize::name: fermion_N
+EstimatorArraySet Initialize::name: boson_N2
+EstimatorArraySet Initialize::name: fermion_N2
+------------n_buffer: 1000
+Initialization of permutations, n_seg = 15
+EstimatorArraySet Initialize::name: boson_permutations
+EstimatorArraySet Initialize::name: fermion_permutations
+Initialization of permutations, n_seg = 196
+EstimatorArraySet Initialize::name: boson_permutations_correlation
+EstimatorArraySet Initialize::name: fermion_permutations_correlation
+initialize standard_pimc_energy
+EstimatorArraySet Initialize::name: boson_chin_standard
+EstimatorArraySet Initialize::name: fermion_chin_standard
+------------n_buffer: 1000
+EstimatorArraySet Initialize::name: boson_trap_superfluidity
+EstimatorArraySet Initialize::name: fermion_trap_superfluidity
+EstimatorArraySet Initialize::name: boson_lsf
+EstimatorArraySet Initialize::name: fermion_lsf
+All observables for standard PIMC have been succesfully initialized. 
+Monte Carlo init is finished.
+total_measurements: 200000
+<<<<< try to create DataSet (double) : boson_N_88888888_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : boson_N_88888888_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : boson_N_88888888_accumulate in Group observables
+Create estimator array, name: boson_N_88888888
+<<<<< try to create DataSet (double) : fermion_N_88888888_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : fermion_N_88888888_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : fermion_N_88888888_accumulate in Group observables
+Create estimator array, name: fermion_N_88888888
+<<<<< try to create DataSet (double) : boson_N2_88888888_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : boson_N2_88888888_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : boson_N2_88888888_accumulate in Group observables
+Create estimator array, name: boson_N2_88888888
+<<<<< try to create DataSet (double) : fermion_N2_88888888_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : fermion_N2_88888888_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : fermion_N2_88888888_accumulate in Group observables
+Create estimator array, name: fermion_N2_88888888
+<<<<< try to create DataSet (double) : boson_chin_standard_14_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_14_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_14_estimator_2 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_14_estimator_3 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_14_estimator_4 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_14_accumulate in Group observables
+Create estimator array, name: boson_chin_standard_14
+<<<<< try to create DataSet (double) : fermion_chin_standard_14_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_14_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_14_estimator_2 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_14_estimator_3 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_14_estimator_4 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_14_accumulate in Group observables
+Create estimator array, name: fermion_chin_standard_14
+<<<<< try to create DataSet (double) : boson_chin_standard_88888888_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_88888888_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_88888888_estimator_2 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_88888888_estimator_3 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_88888888_estimator_4 in Group observables
+<<<<< try to create DataSet (double) : boson_chin_standard_88888888_accumulate in Group observables
+Create estimator array, name: boson_chin_standard_88888888
+<<<<< try to create DataSet (double) : fermion_chin_standard_88888888_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_88888888_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_88888888_estimator_2 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_88888888_estimator_3 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_88888888_estimator_4 in Group observables
+<<<<< try to create DataSet (double) : fermion_chin_standard_88888888_accumulate in Group observables
+Create estimator array, name: fermion_chin_standard_88888888
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_2 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_3 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_4 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_5 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_6 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_7 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_8 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_9 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_10 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_11 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_12 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_13 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_estimator_14 in Group observables
+<<<<< try to create DataSet (double) : boson_permutations_14_accumulate in Group observables
+Create estimator array, name: boson_permutations_14
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_0 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_1 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_2 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_3 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_4 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_5 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_6 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_7 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_8 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_9 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_10 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_11 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_12 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_13 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_estimator_14 in Group observables
+<<<<< try to create DataSet (double) : fermion_permutations_14_accumulate in Group observables
+Create estimator array, name: fermion_permutations_14
+#########################################################
+n_measure 4704 of 200000 ( 2.352% )
+step: 100000
+*****UpdateTime: 59.35306802	measureTime: 40.63017066	total (sec): 39.11023152
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.66873958	 ensemble_energy: -77.66873958
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	13487 of 17283 ( 78.03622056 %)
+std-PIMC Open(Z):	145 of 17231 ( 0.841506587 %)
+std-PIMC Move(Z):	3868 of 17239 ( 22.43749637 %)
+std-PIMC Advance(G):	1460 of 6007 ( 24.30497753 %)
+std-PIMC Recede(G):	1472 of 6108 ( 24.09954158 %)
+std-PIMC Deform(G):	4767 of 6051 ( 78.78036688 %)
+std-PIMC Close(G):	146 of 6013 ( 2.42807251 %)
+std-PIMC Swap(G):	4123 of 18017 ( 22.88394294 %)
+std-PIMC Move(G):	1395 of 6051 ( 23.05404065 %)
+#########################################################
+Z_cnt: 95287	G_cnt: 104713	G/Z: 1.098922203
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 7470 of 200000 ( 3.735% )
+step: 200000
+*****UpdateTime: 63.31228026	measureTime: 36.66755521	total (sec): 67.33299163
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.69815615	 ensemble_energy: -77.69815615
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	21281 of 27326 ( 77.87821123 %)
+std-PIMC Open(Z):	255 of 27440 ( 0.9293002915 %)
+std-PIMC Move(Z):	6087 of 27412 ( 22.20560339 %)
+std-PIMC Advance(G):	3171 of 14502 ( 21.86594952 %)
+std-PIMC Recede(G):	3146 of 14768 ( 21.3028169 %)
+std-PIMC Deform(G):	11613 of 14812 ( 78.4026465 %)
+std-PIMC Close(G):	256 of 14744 ( 1.736299512 %)
+std-PIMC Swap(G):	9783 of 44248 ( 22.10947387 %)
+std-PIMC Move(G):	3453 of 14748 ( 23.41334418 %)
+#########################################################
+Z_cnt: 125712	G_cnt: 174288	G/Z: 1.386407026
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 12883 of 200000 ( 6.4415% )
+step: 300000
+*****UpdateTime: 60.90361397	measureTime: 39.07510886	total (sec): 106.0615588
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.05897948	 ensemble_energy: -77.05897948
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	36813 of 47182 ( 78.02339875 %)
+std-PIMC Open(Z):	460 of 47230 ( 0.9739572306 %)
+std-PIMC Move(Z):	10466 of 47300 ( 22.12684989 %)
+std-PIMC Advance(G):	4564 of 19628 ( 23.25249643 %)
+std-PIMC Recede(G):	4463 of 19726 ( 22.62496198 %)
+std-PIMC Deform(G):	15586 of 19909 ( 78.28620222 %)
+std-PIMC Close(G):	461 of 19766 ( 2.332287767 %)
+std-PIMC Swap(G):	13439 of 59372 ( 22.63524894 %)
+std-PIMC Move(G):	4600 of 19887 ( 23.13068839 %)
+#########################################################
+Z_cnt: 185246	G_cnt: 214754	G/Z: 1.159290889
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 17134 of 200000 ( 8.567% )
+step: 400000
+*****UpdateTime: 60.79392265	measureTime: 39.18463445	total (sec): 140.5573659
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -74.90377825	 ensemble_energy: -74.90377825
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	49037 of 62747 ( 78.15034982 %)
+std-PIMC Open(Z):	597 of 62820 ( 0.9503342884 %)
+std-PIMC Move(Z):	14022 of 62911 ( 22.28862997 %)
+std-PIMC Advance(G):	6052 of 26298 ( 23.01315689 %)
+std-PIMC Recede(G):	5885 of 26409 ( 22.28406982 %)
+std-PIMC Deform(G):	20808 of 26604 ( 78.21380244 %)
+std-PIMC Close(G):	598 of 26445 ( 2.261297032 %)
+std-PIMC Swap(G):	17675 of 79204 ( 22.31579213 %)
+std-PIMC Move(G):	6114 of 26562 ( 23.01784504 %)
+#########################################################
+Z_cnt: 232012	G_cnt: 267988	G/Z: 1.155060945
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 22517 of 200000 ( 11.2585% )
+step: 500000
+*****UpdateTime: 59.99358023	measureTime: 39.98403149	total (sec): 185.5273575
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -78.0967003	 ensemble_energy: -78.0967003
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	64473 of 82459 ( 78.18794795 %)
+std-PIMC Open(Z):	767 of 82511 ( 0.9295730266 %)
+std-PIMC Move(Z):	18424 of 82725 ( 22.27138108 %)
+std-PIMC Advance(G):	7344 of 31516 ( 23.30244955 %)
+std-PIMC Recede(G):	7118 of 31545 ( 22.56459027 %)
+std-PIMC Deform(G):	24783 of 31728 ( 78.11081694 %)
+std-PIMC Close(G):	768 of 31409 ( 2.445159031 %)
+std-PIMC Swap(G):	21515 of 94447 ( 22.77997184 %)
+std-PIMC Move(G):	7311 of 31660 ( 23.09222994 %)
+#########################################################
+Z_cnt: 291229	G_cnt: 308771	G/Z: 1.060234386
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 26773 of 200000 ( 13.3865% )
+step: 600000
+*****UpdateTime: 60.23945447	measureTime: 39.73656081	total (sec): 223.776223
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.45085024	 ensemble_energy: -77.45085024
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	76839 of 98241 ( 78.2147983 %)
+std-PIMC Open(Z):	925 of 98021 ( 0.9436753349 %)
+std-PIMC Move(Z):	21910 of 98247 ( 22.3009354 %)
+std-PIMC Advance(G):	9040 of 38130 ( 23.70836612 %)
+std-PIMC Recede(G):	8750 of 38227 ( 22.88958066 %)
+std-PIMC Deform(G):	29957 of 38424 ( 77.96429315 %)
+std-PIMC Close(G):	926 of 38067 ( 2.43255313 %)
+std-PIMC Swap(G):	25081 of 114347 ( 21.93411283 %)
+std-PIMC Move(G):	8884 of 38296 ( 23.19824525 %)
+#########################################################
+Z_cnt: 338043	G_cnt: 361957	G/Z: 1.07074248
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 31725 of 200000 ( 15.8625% )
+step: 700000
+*****UpdateTime: 59.96424598	measureTime: 40.01244289	total (sec): 262.0698334
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -75.91466521	 ensemble_energy: -75.91466521
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	91096 of 116506 ( 78.18996447 %)
+std-PIMC Open(Z):	1066 of 115918 ( 0.9196155903 %)
+std-PIMC Move(Z):	26074 of 116555 ( 22.37055467 %)
+std-PIMC Advance(G):	10275 of 43758 ( 23.48142054 %)
+std-PIMC Recede(G):	9952 of 43880 ( 22.68003646 %)
+std-PIMC Deform(G):	34561 of 44259 ( 78.08807248 %)
+std-PIMC Close(G):	1067 of 43624 ( 2.445901339 %)
+std-PIMC Swap(G):	28415 of 131468 ( 21.61362461 %)
+std-PIMC Move(G):	10218 of 44032 ( 23.20585029 %)
+#########################################################
+Z_cnt: 392513	G_cnt: 407487	G/Z: 1.038149055
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 35224 of 200000 ( 17.612% )
+step: 800000
+*****UpdateTime: 60.5267035	measureTime: 39.44977884	total (sec): 295.70473
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -76.97130595	 ensemble_energy: -76.97130595
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	101050 of 129233 ( 78.19210264 %)
+std-PIMC Open(Z):	1174 of 128695 ( 0.9122343525 %)
+std-PIMC Move(Z):	28934 of 129545 ( 22.33509591 %)
+std-PIMC Advance(G):	11962 of 51514 ( 23.220872 %)
+std-PIMC Recede(G):	11618 of 51563 ( 22.5316603 %)
+std-PIMC Deform(G):	40649 of 52009 ( 78.15762656 %)
+std-PIMC Close(G):	1175 of 51306 ( 2.290180486 %)
+std-PIMC Swap(G):	33639 of 154507 ( 21.77182911 %)
+std-PIMC Move(G):	12074 of 51628 ( 23.38653444 %)
+#########################################################
+Z_cnt: 431007	G_cnt: 468993	G/Z: 1.088133139
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 38895 of 200000 ( 19.4475% )
+step: 900000
+*****UpdateTime: 60.98708948	measureTime: 38.98922288	total (sec): 329.7607216
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -75.50427355	 ensemble_energy: -75.50427355
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	111611 of 142798 ( 78.16005826 %)
+std-PIMC Open(Z):	1301 of 141835 ( 0.9172630169 %)
+std-PIMC Move(Z):	32033 of 143212 ( 22.36753903 %)
+std-PIMC Advance(G):	13709 of 58935 ( 23.26121999 %)
+std-PIMC Recede(G):	13350 of 58999 ( 22.62750216 %)
+std-PIMC Deform(G):	46435 of 59403 ( 78.16945272 %)
+std-PIMC Close(G):	1302 of 58971 ( 2.207864883 %)
+std-PIMC Swap(G):	37731 of 176633 ( 21.36124054 %)
+std-PIMC Move(G):	13813 of 59214 ( 23.32725369 %)
+#########################################################
+Z_cnt: 471379	G_cnt: 528621	G/Z: 1.121435193
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 43218 of 200000 ( 21.609% )
+step: 1000000
+*****UpdateTime: 60.98202801	measureTime: 38.99366113	total (sec): 367.9157858
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -73.32147177	 ensemble_energy: -73.32147177
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -607.78125	 ensemble_exponent: -607.78125
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	123955 of 158635 ( 78.13849403 %)
+std-PIMC Open(Z):	1442 of 157717 ( 0.914295859 %)
+std-PIMC Move(Z):	35660 of 159047 ( 22.42104535 %)
+std-PIMC Advance(G):	15391 of 65550 ( 23.47978642 %)
+std-PIMC Recede(G):	15038 of 65525 ( 22.95001908 %)
+std-PIMC Deform(G):	51511 of 65871 ( 78.19981479 %)
+std-PIMC Close(G):	1442 of 65484 ( 2.202064626 %)
+std-PIMC Swap(G):	41870 of 196328 ( 21.32655556 %)
+std-PIMC Move(G):	15364 of 65843 ( 23.33429522 %)
+#########################################################
+Z_cnt: 518933	G_cnt: 581067	G/Z: 1.119734147
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 47070 of 200000 ( 23.535% )
+step: 1100000
+*****UpdateTime: 61.13864164	measureTime: 38.83721464	total (sec): 400.8542514
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -76.54835039	 ensemble_energy: -76.54835039
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	134952 of 172799 ( 78.09767418 %)
+std-PIMC Open(Z):	1584 of 171803 ( 0.9219862284 %)
+std-PIMC Move(Z):	38834 of 173169 ( 22.42549186 %)
+std-PIMC Advance(G):	16961 of 72756 ( 23.31216669 %)
+std-PIMC Recede(G):	16532 of 72619 ( 22.76539198 %)
+std-PIMC Deform(G):	57114 of 73017 ( 78.22014052 %)
+std-PIMC Close(G):	1585 of 72718 ( 2.179652906 %)
+std-PIMC Swap(G):	46533 of 218005 ( 21.34492328 %)
+std-PIMC Move(G):	17124 of 73114 ( 23.42095905 %)
+#########################################################
+Z_cnt: 561305	G_cnt: 638695	G/Z: 1.13787513
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 50783 of 200000 ( 25.3915% )
+step: 1200000
+*****UpdateTime: 61.33501115	measureTime: 38.64098674	total (sec): 433.3006989
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -69.44680642	 ensemble_energy: -69.44680642
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -586.96875	 ensemble_exponent: -586.96875
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	145430 of 186155 ( 78.12306949 %)
+std-PIMC Open(Z):	1719 of 185445 ( 0.9269594759 %)
+std-PIMC Move(Z):	42025 of 187018 ( 22.47109904 %)
+std-PIMC Advance(G):	18611 of 80190 ( 23.2086295 %)
+std-PIMC Recede(G):	18129 of 80175 ( 22.61178672 %)
+std-PIMC Deform(G):	62751 of 80236 ( 78.20803629 %)
+std-PIMC Close(G):	1719 of 80118 ( 2.145585262 %)
+std-PIMC Swap(G):	52448 of 240221 ( 21.83322857 %)
+std-PIMC Move(G):	18802 of 80442 ( 23.37336217 %)
+#########################################################
+Z_cnt: 602152	G_cnt: 697848	G/Z: 1.158923328
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 55904 of 200000 ( 27.952% )
+step: 1300000
+*****UpdateTime: 61.02943836	measureTime: 38.94695016	total (sec): 473.0625952
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -76.50428432	 ensemble_energy: -76.50428432
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	159973 of 204840 ( 78.09656317 %)
+std-PIMC Open(Z):	1879 of 204274 ( 0.919842956 %)
+std-PIMC Move(Z):	46144 of 205837 ( 22.41773831 %)
+std-PIMC Advance(G):	19958 of 85650 ( 23.30180969 %)
+std-PIMC Recede(G):	19400 of 85564 ( 22.67308681 %)
+std-PIMC Deform(G):	67022 of 85703 ( 78.20263001 %)
+std-PIMC Close(G):	1880 of 85651 ( 2.194953941 %)
+std-PIMC Swap(G):	56559 of 256684 ( 22.03448598 %)
+std-PIMC Move(G):	19995 of 85797 ( 23.30501066 %)
+#########################################################
+Z_cnt: 658485	G_cnt: 741515	G/Z: 1.12609247
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 61419 of 200000 ( 30.7095% )
+step: 1400000
+*****UpdateTime: 60.61487732	measureTime: 39.36187271	total (sec): 514.3243933
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.39210821	 ensemble_energy: -77.39210821
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	175820 of 225058 ( 78.12208408 %)
+std-PIMC Open(Z):	2061 of 224406 ( 0.9184246411 %)
+std-PIMC Move(Z):	50693 of 226151 ( 22.41555421 %)
+std-PIMC Advance(G):	21278 of 90605 ( 23.48435517 %)
+std-PIMC Recede(G):	20674 of 90465 ( 22.85303709 %)
+std-PIMC Deform(G):	70903 of 90627 ( 78.23606651 %)
+std-PIMC Close(G):	2062 of 90554 ( 2.27709433 %)
+std-PIMC Swap(G):	59463 of 271453 ( 21.90544956 %)
+std-PIMC Move(G):	21119 of 90681 ( 23.28933294 %)
+#########################################################
+Z_cnt: 719149	G_cnt: 780851	G/Z: 1.085798631
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 65852 of 200000 ( 32.926% )
+step: 1500000
+*****UpdateTime: 60.57519117	measureTime: 39.40188164	total (sec): 554.8490234
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -68.35258244	 ensemble_energy: -68.35258244
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -585.84375	 ensemble_exponent: -585.84375
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	188454 of 241265 ( 78.11079104 %)
+std-PIMC Open(Z):	2201 of 240632 ( 0.91467469 %)
+std-PIMC Move(Z):	54381 of 242480 ( 22.42700429 %)
+std-PIMC Advance(G):	22646 of 97003 ( 23.34566972 %)
+std-PIMC Recede(G):	22013 of 96840 ( 22.73130938 %)
+std-PIMC Deform(G):	75927 of 97022 ( 78.25750861 %)
+std-PIMC Close(G):	2201 of 96897 ( 2.271484153 %)
+std-PIMC Swap(G):	64838 of 290740 ( 22.30102497 %)
+std-PIMC Move(G):	22621 of 97121 ( 23.29156413 %)
+#########################################################
+Z_cnt: 767911	G_cnt: 832089	G/Z: 1.083574789
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 6	N[1] = 7	
+#########################################################
+n_measure 68399 of 200000 ( 34.1995% )
+step: 1600000
+*****UpdateTime: 61.09654486	measureTime: 38.88036355	total (sec): 584.5228852
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -73.56664573	 ensemble_energy: -73.56664573
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -606.09375	 ensemble_exponent: -606.09375
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	195713 of 250545 ( 78.1149095 %)
+std-PIMC Open(Z):	2308 of 250030 ( 0.9230892293 %)
+std-PIMC Move(Z):	56556 of 251823 ( 22.45863166 %)
+std-PIMC Advance(G):	24383 of 106198 ( 22.95994275 %)
+std-PIMC Recede(G):	23693 of 105899 ( 22.37320466 %)
+std-PIMC Deform(G):	82872 of 105912 ( 78.24609109 %)
+std-PIMC Close(G):	2308 of 105749 ( 2.182526549 %)
+std-PIMC Swap(G):	69463 of 317682 ( 21.86557627 %)
+std-PIMC Move(G):	24702 of 106162 ( 23.26821273 %)
+#########################################################
+Z_cnt: 795932	G_cnt: 904068	G/Z: 1.135860852
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 6	
+#########################################################
+n_measure 72105 of 200000 ( 36.0525% )
+step: 1700000
+*****UpdateTime: 61.2324872	measureTime: 38.74426642	total (sec): 618.1483111
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.39798112	 ensemble_energy: -77.39798112
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	206481 of 264286 ( 78.12786148 %)
+std-PIMC Open(Z):	2437 of 263463 ( 0.9249875694 %)
+std-PIMC Move(Z):	59616 of 265408 ( 22.46202074 %)
+std-PIMC Advance(G):	26150 of 113589 ( 23.0215954 %)
+std-PIMC Recede(G):	25375 of 113287 ( 22.39886306 %)
+std-PIMC Deform(G):	88766 of 113469 ( 78.22929611 %)
+std-PIMC Close(G):	2438 of 113162 ( 2.154433467 %)
+std-PIMC Swap(G):	75239 of 339771 ( 22.1440323 %)
+std-PIMC Move(G):	26447 of 113565 ( 23.28798485 %)
+#########################################################
+Z_cnt: 836691	G_cnt: 963309	G/Z: 1.151331854
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 75942 of 200000 ( 37.971% )
+step: 1800000
+*****UpdateTime: 61.38097171	measureTime: 38.59561424	total (sec): 652.6115161
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.4979227	 ensemble_energy: -77.4979227
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	217645 of 278529 ( 78.14087582 %)
+std-PIMC Open(Z):	2573 of 277538 ( 0.9270802557 %)
+std-PIMC Move(Z):	62685 of 279304 ( 22.4432876 %)
+std-PIMC Advance(G):	27608 of 120792 ( 22.85581827 %)
+std-PIMC Recede(G):	26813 of 120456 ( 22.25958026 %)
+std-PIMC Deform(G):	94501 of 120692 ( 78.29930733 %)
+std-PIMC Close(G):	2574 of 120339 ( 2.138957445 %)
+std-PIMC Swap(G):	80207 of 361649 ( 22.17813405 %)
+std-PIMC Move(G):	28078 of 120701 ( 23.2624419 %)
+#########################################################
+Z_cnt: 878905	G_cnt: 1021095	G/Z: 1.161780852
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 80653 of 200000 ( 40.3265% )
+step: 1900000
+*****UpdateTime: 61.24383504	measureTime: 38.7329008	total (sec): 690.785833
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.01224328	 ensemble_energy: -77.01224328
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	231196 of 295741 ( 78.17516002 %)
+std-PIMC Open(Z):	2719 of 294889 ( 0.922041853 %)
+std-PIMC Move(Z):	66536 of 296559 ( 22.43600767 %)
+std-PIMC Advance(G):	28979 of 126869 ( 22.84167133 %)
+std-PIMC Recede(G):	28143 of 126400 ( 22.26503165 %)
+std-PIMC Deform(G):	99179 of 126606 ( 78.3367297 %)
+std-PIMC Close(G):	2720 of 126257 ( 2.154335997 %)
+std-PIMC Swap(G):	83393 of 379785 ( 21.95794989 %)
+std-PIMC Move(G):	29547 of 126894 ( 23.28478888 %)
+#########################################################
+Z_cnt: 930723	G_cnt: 1069277	G/Z: 1.148867064
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 84620 of 200000 ( 42.31% )
+step: 2000000
+*****UpdateTime: 61.30614932	measureTime: 38.67029023	total (sec): 725.115946
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -70.02380881	 ensemble_energy: -70.02380881
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -586.96875	 ensemble_exponent: -586.96875
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	242466 of 310227 ( 78.15760717 %)
+std-PIMC Open(Z):	2840 of 309582 ( 0.9173659967 %)
+std-PIMC Move(Z):	69747 of 311016 ( 22.42553438 %)
+std-PIMC Advance(G):	30601 of 133973 ( 22.84116949 %)
+std-PIMC Recede(G):	29658 of 133428 ( 22.22771832 %)
+std-PIMC Deform(G):	104522 of 133490 ( 78.29949809 %)
+std-PIMC Close(G):	2840 of 133321 ( 2.130197043 %)
+std-PIMC Swap(G):	86903 of 400995 ( 21.67184129 %)
+std-PIMC Move(G):	31207 of 133968 ( 23.2943688 %)
+#########################################################
+Z_cnt: 974359	G_cnt: 1125641	G/Z: 1.155263101
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 6	
+#########################################################
+n_measure 88071 of 200000 ( 44.0355% )
+step: 2100000
+*****UpdateTime: 61.47387639	measureTime: 38.5024735	total (sec): 757.9487954
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.26851794	 ensemble_energy: -77.26851794
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	252406 of 322902 ( 78.16798905 %)
+std-PIMC Open(Z):	2969 of 322280 ( 0.9212486037 %)
+std-PIMC Move(Z):	72442 of 323598 ( 22.38641772 %)
+std-PIMC Advance(G):	32287 of 141586 ( 22.80380829 %)
+std-PIMC Recede(G):	31313 of 141187 ( 22.17838753 %)
+std-PIMC Deform(G):	110491 of 141081 ( 78.31742049 %)
+std-PIMC Close(G):	2970 of 141056 ( 2.105546733 %)
+std-PIMC Swap(G):	91931 of 424472 ( 21.65773007 %)
+std-PIMC Move(G):	33050 of 141838 ( 23.30123098 %)
+#########################################################
+Z_cnt: 1012314	G_cnt: 1187686	G/Z: 1.173238738
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 92660 of 200000 ( 46.33% )
+step: 2200000
+*****UpdateTime: 61.38619531	measureTime: 38.59006208	total (sec): 793.8978623
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -75.71998219	 ensemble_energy: -75.71998219
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	265694 of 339734 ( 78.20647919 %)
+std-PIMC Open(Z):	3135 of 339143 ( 0.9243888271 %)
+std-PIMC Move(Z):	76179 of 340391 ( 22.37985141 %)
+std-PIMC Advance(G):	33700 of 147820 ( 22.79799756 %)
+std-PIMC Recede(G):	32690 of 147382 ( 22.18045623 %)
+std-PIMC Deform(G):	115274 of 147174 ( 78.32497588 %)
+std-PIMC Close(G):	3136 of 147265 ( 2.129494449 %)
+std-PIMC Swap(G):	95660 of 442994 ( 21.59397193 %)
+std-PIMC Move(G):	34487 of 148097 ( 23.28676476 %)
+#########################################################
+Z_cnt: 1062802	G_cnt: 1237198	G/Z: 1.164090771
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 97324 of 200000 ( 48.662% )
+step: 2300000
+*****UpdateTime: 61.29586106	measureTime: 38.68034703	total (sec): 830.1272816
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -68.94137389	 ensemble_energy: -68.94137389
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -586.125	 ensemble_exponent: -586.125
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	279066 of 356988 ( 78.17237554 %)
+std-PIMC Open(Z):	3294 of 356131 ( 0.9249405415 %)
+std-PIMC Move(Z):	80024 of 357450 ( 22.38746678 %)
+std-PIMC Advance(G):	35033 of 153897 ( 22.76392652 %)
+std-PIMC Recede(G):	33937 of 153461 ( 22.11441343 %)
+std-PIMC Deform(G):	120028 of 153282 ( 78.3053457 %)
+std-PIMC Close(G):	3294 of 153377 ( 2.147649256 %)
+std-PIMC Swap(G):	100808 of 461245 ( 21.85562987 %)
+std-PIMC Move(G):	35947 of 154169 ( 23.31662007 %)
+#########################################################
+Z_cnt: 1114103	G_cnt: 1285897	G/Z: 1.154199387
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 6	N[1] = 7	
+#########################################################
+n_measure 102160 of 200000 ( 51.08% )
+step: 2400000
+*****UpdateTime: 61.16757165	measureTime: 38.80859675	total (sec): 868.6266398
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.58351356	 ensemble_energy: -77.58351356
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	292858 of 374720 ( 78.15382152 %)
+std-PIMC Open(Z):	3456 of 373810 ( 0.9245338541 %)
+std-PIMC Move(Z):	84025 of 375231 ( 22.39287266 %)
+std-PIMC Advance(G):	36453 of 159804 ( 22.81106856 %)
+std-PIMC Recede(G):	35304 of 159320 ( 22.1591765 %)
+std-PIMC Deform(G):	124687 of 159214 ( 78.31409298 %)
+std-PIMC Close(G):	3457 of 159252 ( 2.170773365 %)
+std-PIMC Swap(G):	105029 of 478741 ( 21.93858475 %)
+std-PIMC Move(G):	37279 of 159908 ( 23.31277985 %)
+#########################################################
+Z_cnt: 1167295	G_cnt: 1332705	G/Z: 1.141703682
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 105814 of 200000 ( 52.907% )
+step: 2500000
+*****UpdateTime: 61.29506757	measureTime: 38.68116566	total (sec): 902.2154214
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.59341783	 ensemble_energy: -77.59341783
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	303534 of 388260 ( 78.17802503 %)
+std-PIMC Open(Z):	3566 of 387333 ( 0.9206548371 %)
+std-PIMC Move(Z):	86939 of 388364 ( 22.3859575 %)
+std-PIMC Advance(G):	38102 of 167220 ( 22.78555197 %)
+std-PIMC Recede(G):	36916 of 166746 ( 22.13906181 %)
+std-PIMC Deform(G):	130382 of 166520 ( 78.29810233 %)
+std-PIMC Close(G):	3567 of 166814 ( 2.138309734 %)
+std-PIMC Swap(G):	110191 of 501448 ( 21.97456167 %)
+std-PIMC Move(G):	38925 of 167295 ( 23.26728235 %)
+#########################################################
+Z_cnt: 1207491	G_cnt: 1392509	G/Z: 1.153225159
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 108985 of 200000 ( 54.4925% )
+step: 2600000
+*****UpdateTime: 61.49373763	measureTime: 38.48229998	total (sec): 933.8953022
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -67.76078118	 ensemble_energy: -67.76078118
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -586.6875	 ensemble_exponent: -586.6875
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	312671 of 399962 ( 78.17517664 %)
+std-PIMC Open(Z):	3706 of 398950 ( 0.9289384635 %)
+std-PIMC Move(Z):	89568 of 399932 ( 22.39580729 %)
+std-PIMC Advance(G):	39987 of 175300 ( 22.81061038 %)
+std-PIMC Recede(G):	38809 of 174900 ( 22.189251 %)
+std-PIMC Deform(G):	136753 of 174641 ( 78.30520897 %)
+std-PIMC Close(G):	3706 of 175033 ( 2.117315021 %)
+std-PIMC Swap(G):	115820 of 525739 ( 22.02994261 %)
+std-PIMC Move(G):	40841 of 175543 ( 23.26552469 %)
+#########################################################
+Z_cnt: 1242378	G_cnt: 1457622	G/Z: 1.173251619
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 1	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 6	
+#########################################################
+n_measure 112962 of 200000 ( 56.481% )
+step: 2700000
+*****UpdateTime: 61.53562488	measureTime: 38.44052138	total (sec): 968.5419932
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -76.93793948	 ensemble_energy: -76.93793948
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	323950 of 414481 ( 78.15798553 %)
+std-PIMC Open(Z):	3837 of 413577 ( 0.9277595224 %)
+std-PIMC Move(Z):	92837 of 414525 ( 22.39599542 %)
+std-PIMC Advance(G):	41618 of 182430 ( 22.8131338 %)
+std-PIMC Recede(G):	40329 of 181816 ( 22.18121617 %)
+std-PIMC Deform(G):	142251 of 181728 ( 78.27687533 %)
+std-PIMC Close(G):	3838 of 181936 ( 2.109533023 %)
+std-PIMC Swap(G):	120857 of 546825 ( 22.10158643 %)
+std-PIMC Move(G):	42544 of 182682 ( 23.28855607 %)
+#########################################################
+Z_cnt: 1286117	G_cnt: 1513883	G/Z: 1.177095863
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 118838 of 200000 ( 59.419% )
+step: 2800000
+*****UpdateTime: 61.23520301	measureTime: 38.74125345	total (sec): 1013.475461
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -71.49450781	 ensemble_energy: -71.49450781
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -596.53125	 ensemble_exponent: -596.53125
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	340833 of 436009 ( 78.1710928 %)
+std-PIMC Open(Z):	4018 of 435010 ( 0.9236569274 %)
+std-PIMC Move(Z):	97606 of 436206 ( 22.37612504 %)
+std-PIMC Advance(G):	42948 of 186910 ( 22.9779038 %)
+std-PIMC Recede(G):	41605 of 186311 ( 22.33094128 %)
+std-PIMC Deform(G):	145766 of 186207 ( 78.28169725 %)
+std-PIMC Close(G):	4018 of 186330 ( 2.156389202 %)
+std-PIMC Swap(G):	124149 of 559908 ( 22.17310701 %)
+std-PIMC Move(G):	43512 of 187109 ( 23.25489421 %)
+#########################################################
+Z_cnt: 1350759	G_cnt: 1549241	G/Z: 1.14694109
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 6	
+#########################################################
+n_measure 123730 of 200000 ( 61.865% )
+step: 2900000
+*****UpdateTime: 61.12806575	measureTime: 38.84801253	total (sec): 1060.179272
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -74.00475574	 ensemble_energy: -74.00475574
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -611.15625	 ensemble_exponent: -611.15625
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	355026 of 454108 ( 78.18096136 %)
+std-PIMC Open(Z):	4182 of 452827 ( 0.9235315032 %)
+std-PIMC Move(Z):	101642 of 454095 ( 22.38342197 %)
+std-PIMC Advance(G):	44384 of 192700 ( 23.03269331 %)
+std-PIMC Recede(G):	42974 of 192034 ( 22.37832884 %)
+std-PIMC Deform(G):	150266 of 191977 ( 78.27291811 %)
+std-PIMC Close(G):	4182 of 192086 ( 2.177149818 %)
+std-PIMC Swap(G):	127461 of 577323 ( 22.07793558 %)
+std-PIMC Move(G):	44874 of 192850 ( 23.26886181 %)
+#########################################################
+Z_cnt: 1404564	G_cnt: 1595436	G/Z: 1.135894128
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 6	
+#########################################################
+n_measure 127616 of 200000 ( 63.808% )
+step: 3000000
+*****UpdateTime: 61.23389005	measureTime: 38.7424064	total (sec): 1101.989776
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -69.45620635	 ensemble_energy: -69.45620635
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -585.5625	 ensemble_exponent: -585.5625
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	366055 of 468286 ( 78.16911033 %)
+std-PIMC Open(Z):	4320 of 466949 ( 0.9251545672 %)
+std-PIMC Move(Z):	104845 of 468545 ( 22.37671942 %)
+std-PIMC Advance(G):	45906 of 199802 ( 22.97574599 %)
+std-PIMC Recede(G):	44451 of 199070 ( 22.32933139 %)
+std-PIMC Deform(G):	155795 of 199067 ( 78.26259501 %)
+std-PIMC Close(G):	4320 of 199272 ( 2.167891124 %)
+std-PIMC Swap(G):	132703 of 599098 ( 22.1504662 %)
+std-PIMC Move(G):	46498 of 199911 ( 23.25935041 %)
+#########################################################
+Z_cnt: 1447314	G_cnt: 1652686	G/Z: 1.141898717
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 6	
+#########################################################
+n_measure 132200 of 200000 ( 66.1% )
+step: 3100000
+*****UpdateTime: 61.16039514	measureTime: 38.81607912	total (sec): 1142.090518
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -76.48907387	 ensemble_energy: -76.48907387
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	379250 of 485228 ( 78.15913344 %)
+std-PIMC Open(Z):	4502 of 483651 ( 0.9308364916 %)
+std-PIMC Move(Z):	108600 of 485320 ( 22.37698838 %)
+std-PIMC Advance(G):	47439 of 205900 ( 23.03982516 %)
+std-PIMC Recede(G):	45888 of 205211 ( 22.36137439 %)
+std-PIMC Deform(G):	160741 of 205300 ( 78.29566488 %)
+std-PIMC Close(G):	4503 of 205434 ( 2.191944858 %)
+std-PIMC Swap(G):	137595 of 617780 ( 22.27249183 %)
+std-PIMC Move(G):	47942 of 206176 ( 23.25294894 %)
+#########################################################
+Z_cnt: 1497733	G_cnt: 1702267	G/Z: 1.136562391
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 136508 of 200000 ( 68.254% )
+step: 3200000
+*****UpdateTime: 61.15989608	measureTime: 38.81653683	total (sec): 1178.199964
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -67.8788352	 ensemble_energy: -67.8788352
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -589.5	 ensemble_exponent: -589.5
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	391617 of 500960 ( 78.17330725 %)
+std-PIMC Open(Z):	4652 of 499470 ( 0.9313872705 %)
+std-PIMC Move(Z):	112178 of 501163 ( 22.3835359 %)
+std-PIMC Advance(G):	49024 of 212424 ( 23.07837156 %)
+std-PIMC Recede(G):	47419 of 211817 ( 22.38677727 %)
+std-PIMC Deform(G):	165866 of 211864 ( 78.28890231 %)
+std-PIMC Close(G):	4652 of 211982 ( 2.19452595 %)
+std-PIMC Swap(G):	142722 of 637552 ( 22.38593872 %)
+std-PIMC Move(G):	49485 of 212768 ( 23.25772673 %)
+#########################################################
+Z_cnt: 1545127	G_cnt: 1754873	G/Z: 1.13574677
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 6	N[1] = 7	
+#########################################################
+n_measure 139323 of 200000 ( 69.6615% )
+step: 3300000
+*****UpdateTime: 61.33943373	measureTime: 38.63698251	total (sec): 1206.794254
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -68.62162639	 ensemble_energy: -68.62162639
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -586.6875	 ensemble_exponent: -586.6875
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	399718 of 511343 ( 78.17023016 %)
+std-PIMC Open(Z):	4762 of 509781 ( 0.9341266152 %)
+std-PIMC Move(Z):	114482 of 511430 ( 22.38468608 %)
+std-PIMC Advance(G):	50975 of 221112 ( 23.05392742 %)
+std-PIMC Recede(G):	49363 of 220386 ( 22.39842821 %)
+std-PIMC Deform(G):	172650 of 220499 ( 78.29967483 %)
+std-PIMC Close(G):	4762 of 220742 ( 2.157269573 %)
+std-PIMC Swap(G):	147635 of 663323 ( 22.25687938 %)
+std-PIMC Move(G):	51474 of 221384 ( 23.25100278 %)
+#########################################################
+Z_cnt: 1576088	G_cnt: 1823912	G/Z: 1.157239951
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 6	N[1] = 7	
+#########################################################
+n_measure 142806 of 200000 ( 71.403% )
+step: 3400000
+*****UpdateTime: 61.44811786	measureTime: 38.52837352	total (sec): 1243.692252
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -74.66986657	 ensemble_energy: -74.66986657
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	409644 of 524047 ( 78.16932451 %)
+std-PIMC Open(Z):	4882 of 522639 ( 0.9341055681 %)
+std-PIMC Move(Z):	117418 of 524187 ( 22.40002137 %)
+std-PIMC Advance(G):	52611 of 228862 ( 22.98808889 %)
+std-PIMC Recede(G):	50977 of 228188 ( 22.3399127 %)
+std-PIMC Deform(G):	178682 of 228220 ( 78.29375164 %)
+std-PIMC Close(G):	4883 of 228304 ( 2.138814913 %)
+std-PIMC Swap(G):	152207 of 686440 ( 22.17338733 %)
+std-PIMC Move(G):	53283 of 229113 ( 23.25620982 %)
+#########################################################
+Z_cnt: 1614407	G_cnt: 1885593	G/Z: 1.167978707
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 146621 of 200000 ( 73.3105% )
+step: 3500000
+*****UpdateTime: 61.48591712	measureTime: 38.4905413	total (sec): 1276.754757
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.18895419	 ensemble_energy: -77.18895419
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	420497 of 538011 ( 78.15769566 %)
+std-PIMC Open(Z):	5023 of 536660 ( 0.9359743599 %)
+std-PIMC Move(Z):	120500 of 538168 ( 22.3907776 %)
+std-PIMC Advance(G):	54201 of 236181 ( 22.94892477 %)
+std-PIMC Recede(G):	52522 of 235365 ( 22.31512757 %)
+std-PIMC Deform(G):	184235 of 235334 ( 78.28660542 %)
+std-PIMC Close(G):	5024 of 235609 ( 2.132346387 %)
+std-PIMC Swap(G):	157373 of 708446 ( 22.2138314 %)
+std-PIMC Move(G):	54880 of 236226 ( 23.2319897 %)
+#########################################################
+Z_cnt: 1656373	G_cnt: 1943627	G/Z: 1.173423498
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 152328 of 200000 ( 76.164% )
+step: 3600000
+*****UpdateTime: 61.28746311	measureTime: 38.68916916	total (sec): 1317.800074
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.00722364	 ensemble_energy: -77.00722364
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	436841 of 558877 ( 78.1640683 %)
+std-PIMC Open(Z):	5210 of 557638 ( 0.9342978778 %)
+std-PIMC Move(Z):	125288 of 559095 ( 22.4090718 %)
+std-PIMC Advance(G):	55372 of 240850 ( 22.99024289 %)
+std-PIMC Recede(G):	53646 of 240001 ( 22.35240686 %)
+std-PIMC Deform(G):	187824 of 239904 ( 78.29131653 %)
+std-PIMC Close(G):	5211 of 240251 ( 2.168981607 %)
+std-PIMC Swap(G):	160179 of 722526 ( 22.16930602 %)
+std-PIMC Move(G):	55975 of 240858 ( 23.23983426 %)
+#########################################################
+Z_cnt: 1719144	G_cnt: 1980856	G/Z: 1.152233902
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 156121 of 200000 ( 78.0605% )
+step: 3700000
+*****UpdateTime: 61.32864413	measureTime: 38.64799116	total (sec): 1350.711005
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -76.91421668	 ensemble_energy: -76.91421668
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	447764 of 572772 ( 78.17491078 %)
+std-PIMC Open(Z):	5375 of 571627 ( 0.9402984814 %)
+std-PIMC Move(Z):	128318 of 572936 ( 22.39656785 %)
+std-PIMC Advance(G):	57071 of 248140 ( 22.9995164 %)
+std-PIMC Recede(G):	55274 of 247279 ( 22.35288884 %)
+std-PIMC Deform(G):	193446 of 247086 ( 78.29095942 %)
+std-PIMC Close(G):	5376 of 247677 ( 2.170568926 %)
+std-PIMC Swap(G):	165419 of 744427 ( 22.22098339 %)
+std-PIMC Move(G):	57617 of 248056 ( 23.22741639 %)
+#########################################################
+Z_cnt: 1760869	G_cnt: 2039131	G/Z: 1.158025384
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 161619 of 200000 ( 80.8095% )
+step: 3800000
+*****UpdateTime: 61.18467217	measureTime: 38.79211658	total (sec): 1394.804158
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -75.63944455	 ensemble_energy: -75.63944455
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	463312 of 592719 ( 78.16722595 %)
+std-PIMC Open(Z):	5559 of 591927 ( 0.9391360759 %)
+std-PIMC Move(Z):	132899 of 593166 ( 22.40502659 %)
+std-PIMC Advance(G):	58227 of 253012 ( 23.01353295 %)
+std-PIMC Recede(G):	56334 of 252157 ( 22.3408432 %)
+std-PIMC Deform(G):	197306 of 252010 ( 78.29292488 %)
+std-PIMC Close(G):	5560 of 252608 ( 2.201038764 %)
+std-PIMC Swap(G):	169559 of 759245 ( 22.33258039 %)
+std-PIMC Move(G):	58766 of 253156 ( 23.21335461 %)
+#########################################################
+Z_cnt: 1821346	G_cnt: 2078654	G/Z: 1.141273542
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 165694 of 200000 ( 82.847% )
+step: 3900000
+*****UpdateTime: 61.20211596	measureTime: 38.77465862	total (sec): 1429.247419
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -67.51373153	 ensemble_energy: -67.51373153
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -585.28125	 ensemble_exponent: -585.28125
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	474926 of 607614 ( 78.16245182 %)
+std-PIMC Open(Z):	5725 of 606755 ( 0.9435439345 %)
+std-PIMC Move(Z):	136381 of 608275 ( 22.42094447 %)
+std-PIMC Advance(G):	59925 of 259896 ( 23.05729984 %)
+std-PIMC Recede(G):	57944 of 258946 ( 22.37686622 %)
+std-PIMC Deform(G):	202731 of 258900 ( 78.30475087 %)
+std-PIMC Close(G):	5725 of 259511 ( 2.20607219 %)
+std-PIMC Swap(G):	174417 of 780087 ( 22.35866 %)
+std-PIMC Move(G):	60350 of 260016 ( 23.21011015 %)
+#########################################################
+Z_cnt: 1866178	G_cnt: 2133822	G/Z: 1.143418259
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 6	N[1] = 7	
+#########################################################
+n_measure 170786 of 200000 ( 85.393% )
+step: 4000000
+*****UpdateTime: 61.10116868	measureTime: 38.87572563	total (sec): 1467.62363
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.19445045	 ensemble_energy: -77.19445045
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	489788 of 626637 ( 78.16135977 %)
+std-PIMC Open(Z):	5867 of 625205 ( 0.9384122008 %)
+std-PIMC Move(Z):	140482 of 626805 ( 22.41239301 %)
+std-PIMC Advance(G):	61171 of 265453 ( 23.04400402 %)
+std-PIMC Recede(G):	59170 of 264383 ( 22.38041024 %)
+std-PIMC Deform(G):	207114 of 264407 ( 78.33151165 %)
+std-PIMC Close(G):	5868 of 265037 ( 2.214030494 %)
+std-PIMC Swap(G):	178017 of 796515 ( 22.34948494 %)
+std-PIMC Move(G):	61573 of 265558 ( 23.18627193 %)
+#########################################################
+Z_cnt: 1922181	G_cnt: 2177819	G/Z: 1.132993719
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 1	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 174924 of 200000 ( 87.462% )
+step: 4100000
+*****UpdateTime: 61.12342123	measureTime: 38.85345989	total (sec): 1503.4144
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -75.66984748	 ensemble_energy: -75.66984748
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	501630 of 641884 ( 78.14963451 %)
+std-PIMC Open(Z):	5993 of 640310 ( 0.9359528978 %)
+std-PIMC Move(Z):	143894 of 641973 ( 22.4143383 %)
+std-PIMC Advance(G):	62935 of 272214 ( 23.1196779 %)
+std-PIMC Recede(G):	60949 of 271166 ( 22.47663793 %)
+std-PIMC Deform(G):	212409 of 271211 ( 78.31872601 %)
+std-PIMC Close(G):	5994 of 271821 ( 2.205127639 %)
+std-PIMC Swap(G):	183309 of 816887 ( 22.43994579 %)
+std-PIMC Move(G):	63165 of 272534 ( 23.17692471 %)
+#########################################################
+Z_cnt: 1967701	G_cnt: 2232299	G/Z: 1.134470633
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 179055 of 200000 ( 89.5275% )
+step: 4200000
+*****UpdateTime: 61.13475615	measureTime: 38.84203957	total (sec): 1540.061597
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -75.60969523	 ensemble_energy: -75.60969523
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	513585 of 657007 ( 78.17040001 %)
+std-PIMC Open(Z):	6128 of 655546 ( 0.9347932868 %)
+std-PIMC Move(Z):	147208 of 657057 ( 22.40414454 %)
+std-PIMC Advance(G):	64544 of 279076 ( 23.12775015 %)
+std-PIMC Recede(G):	62510 of 278010 ( 22.4848027 %)
+std-PIMC Deform(G):	217671 of 278005 ( 78.29751263 %)
+std-PIMC Close(G):	6129 of 278649 ( 2.199541358 %)
+std-PIMC Swap(G):	188091 of 837341 ( 22.46289146 %)
+std-PIMC Move(G):	64648 of 279309 ( 23.14569169 %)
+#########################################################
+Z_cnt: 2013144	G_cnt: 2286856	G/Z: 1.135962455
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 183912 of 200000 ( 91.956% )
+step: 4300000
+*****UpdateTime: 61.08555158	measureTime: 38.89127207	total (sec): 1576.185238
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -69.34522773	 ensemble_energy: -69.34522773
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -590.34375	 ensemble_exponent: -590.34375
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	527642 of 674994 ( 78.16988003 %)
+std-PIMC Open(Z):	6298 of 673243 ( 0.9354720361 %)
+std-PIMC Move(Z):	151218 of 674795 ( 22.40947251 %)
+std-PIMC Advance(G):	65964 of 284795 ( 23.16192349 %)
+std-PIMC Recede(G):	63891 of 283835 ( 22.50990893 %)
+std-PIMC Deform(G):	222191 of 283755 ( 78.30381843 %)
+std-PIMC Close(G):	6298 of 284456 ( 2.214050679 %)
+std-PIMC Swap(G):	191788 of 854905 ( 22.43383768 %)
+std-PIMC Move(G):	65991 of 285222 ( 23.13671456 %)
+#########################################################
+Z_cnt: 2066566	G_cnt: 2333434	G/Z: 1.129135968
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 6	N[1] = 7	
+#########################################################
+n_measure 187499 of 200000 ( 93.7495% )
+step: 4400000
+*****UpdateTime: 61.14979708	measureTime: 38.82697393	total (sec): 1609.187104
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -77.13255716	 ensemble_energy: -77.13255716
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	537971 of 688149 ( 78.17652863 %)
+std-PIMC Open(Z):	6407 of 686430 ( 0.9333799513 %)
+std-PIMC Move(Z):	154102 of 687915 ( 22.40131412 %)
+std-PIMC Advance(G):	67606 of 292408 ( 23.12043446 %)
+std-PIMC Recede(G):	65436 of 291248 ( 22.46745042 %)
+std-PIMC Deform(G):	228099 of 291354 ( 78.28929756 %)
+std-PIMC Close(G):	6408 of 292152 ( 2.193378789 %)
+std-PIMC Swap(G):	196985 of 877616 ( 22.4454659 %)
+std-PIMC Move(G):	67731 of 292728 ( 23.13786177 %)
+#########################################################
+Z_cnt: 2106028	G_cnt: 2393972	G/Z: 1.136723728
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+#########################################################
+n_measure 191634 of 200000 ( 95.817% )
+step: 4500000
+*****UpdateTime: 61.15680302	measureTime: 38.81999596	total (sec): 1643.48887
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -68.20612484	 ensemble_energy: -68.20612484
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -592.03125	 ensemble_exponent: -592.03125
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	549835 of 703394 ( 78.16884989 %)
+std-PIMC Open(Z):	6524 of 701624 ( 0.9298427648 %)
+std-PIMC Move(Z):	157466 of 702958 ( 22.40048481 %)
+std-PIMC Advance(G):	69099 of 299328 ( 23.08470975 %)
+std-PIMC Recede(G):	66912 of 298265 ( 22.43374181 %)
+std-PIMC Deform(G):	233316 of 298086 ( 78.27137135 %)
+std-PIMC Close(G):	6524 of 298983 ( 2.182063863 %)
+std-PIMC Swap(G):	203400 of 897864 ( 22.65376494 %)
+std-PIMC Move(G):	69340 of 299498 ( 23.15207447 %)
+#########################################################
+Z_cnt: 2151510	G_cnt: 2448490	G/Z: 1.138033288
+m_max_deform: 80	 m_max_open: 80
+diag: 0	 G-species: 0	 total_sign: -1	 eta: 1	 a: 0
+N[0] = 6	N[1] = 7	
+#########################################################
+n_measure 196402 of 200000 ( 98.201% )
+step: 4600000
+*****UpdateTime: 61.10643357	measureTime: 38.87040506	total (sec): 1679.33198
+Make check for (ensemble) standard PIMC, L= 198.9574513
+----total_eta: 1	 eta1: 1
+~~~~~~~~~~~ Let us see about this!
+debug_total_pair_action: 0	 ensemble_pair_action: 0
+debug_total_pair_derivative: 0	 ensemble_pair_action_derivative: 0
+debug_total_m_e_pair_derivative: 0	ensemble: 0
+debug_total_m_p_pair_derivative: 0	ensemble: 0
+tol: 0.0001
+m_e_derivative_diff: nan	 m_p_derivative_diff: nan
+debug_ext_pot_action: 0	 ensemble_ext_pot_action: 0
+debug_ext_pot_action_derivative: 0	 ensemble: 0
+debug_total_energy: -76.24429218	 ensemble_energy: -76.24429218
+debug total_diffusion_product: 0	 total_diffusion_product: 0
+debug_total_exponent: -630	 ensemble_exponent: -630
+make_check_standard_PIMC(ensemble) was successful!
+#########################################################
+________________________________________________________
+------------------------------------------------------------------
+std-PIMC Deform(Z):	563575 of 720912 ( 78.17528353 %)
+std-PIMC Open(Z):	6715 of 719174 ( 0.9337100618 %)
+std-PIMC Move(Z):	161299 of 720339 ( 22.39209594 %)
+std-PIMC Advance(G):	70451 of 305183 ( 23.08483762 %)
+std-PIMC Recede(G):	68208 of 304131 ( 22.42717776 %)
+std-PIMC Deform(G):	237993 of 304067 ( 78.26992077 %)
+std-PIMC Close(G):	6716 of 304815 ( 2.203303643 %)
+std-PIMC Swap(G):	207959 of 915925 ( 22.70480662 %)
+std-PIMC Move(G):	70720 of 305454 ( 23.1524223 %)
+#########################################################
+Z_cnt: 2203959	G_cnt: 2496041	G/Z: 1.132526059
+m_max_deform: 80	 m_max_open: 80
+diag: 1	 G-species: 0	 total_sign: 1	 eta: 1	 a: 0
+N[0] = 7	N[1] = 7	
+The Monte Carlo simulation has been successfully executed.

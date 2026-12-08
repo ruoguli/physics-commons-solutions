@@ -1,0 +1,25 @@
+{
+  "job": {
+    "name": "rs10_t4_N14_P40_s631014",
+    "config": {
+      "N_up": 7,
+      "N_down": 7,
+      "n_bead": 40,
+      "seed": 631014,
+      "rs": 10,
+      "theta": 4,
+      "n_equil": 50000,
+      "total_measurements": 100000,
+      "status": 10000,
+      "n_buffer": 1000,
+      "c_bar": 1e-07,
+      "canonical_PIMC": true,
+      "write_all": true
+    }
+  },
+  "started": 1796541248.466309,
+  "status": "complete",
+  "binary": "build/ishtar_2d/ISHTAR",
+  "exit_code": 1,
+  "finished": 1796542530.1871543
+}

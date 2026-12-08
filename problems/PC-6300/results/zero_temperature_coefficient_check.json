@@ -1,0 +1,31 @@
+{
+  "C_square": "3.98501048162782081812926868284557218016860035",
+  "square_zeta_5_over_4": "15.2383229446630870119621074932281139543550973",
+  "gaussian_check": [
+    {
+      "N": 64,
+      "delta": 0.0030004421649176827,
+      "scaled_after_q2_subtraction": 0.3997436767724435,
+      "expected": 0.39656800310116824
+    },
+    {
+      "N": 256,
+      "delta": 0.0004869905916772277,
+      "scaled_after_q2_subtraction": 0.39728323335025595,
+      "expected": 0.39656800310116824
+    },
+    {
+      "N": 1024,
+      "delta": 8.086698218529031e-05,
+      "scaled_after_q2_subtraction": 0.39673441159281814,
+      "expected": 0.39656800310116824
+    },
+    {
+      "N": 4096,
+      "delta": 1.3650667177955711e-05,
+      "scaled_after_q2_subtraction": 0.39660749582364013,
+      "expected": 0.39656800310116824
+    }
+  ],
+  "interpretation": "Zero-temperature quadrature check only; not validation of finite-temperature PIMC extrapolation."
+}

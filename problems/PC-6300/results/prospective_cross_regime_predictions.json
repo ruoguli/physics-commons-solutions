@@ -1,0 +1,180 @@
+{
+  "recorded_unix": 1796570065.723466,
+  "direct_validation_snapshot_sha256": "d0dc6addf9ba38b8489ee737f148813e76f5a7621f39fbedab3046d52c9807c2",
+  "campaign_sha256": "3d4e8189ca284fdf427b8f57c9da255afb8595f43305e65591f7439fe5345c82",
+  "primary_model": "HNC + residual 1/N",
+  "cases": [
+    {
+      "rs": 30,
+      "theta": 4,
+      "N": 54,
+      "P": 80,
+      "holdout_runs": [
+        "rs30_t4_N54_P80_table_s640454"
+      ],
+      "training": [
+        {
+          "rs": 30.0,
+          "theta": 4.0,
+          "N": 14,
+          "P": 80,
+          "energy": -1.0034798085417325,
+          "se": 0.00021086869478206696,
+          "df": 99,
+          "replica_runs": [
+            "rs30_t4_N14_P80_table_s640414"
+          ],
+          "replica_chi2": 0.0,
+          "replica_dof": 0,
+          "replica_p": null,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.004761904761904762,
+            "HNC": 0.005457852598315549
+          }
+        },
+        {
+          "rs": 30.0,
+          "theta": 4.0,
+          "N": 34,
+          "P": 80,
+          "energy": -1.0007895689310438,
+          "se": 0.00022779942609322984,
+          "df": 49,
+          "replica_runs": [
+            "rs30_t4_N34_P80_table_s640434"
+          ],
+          "replica_chi2": 0.0,
+          "replica_dof": 0,
+          "replica_p": null,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.00196078431372549,
+            "HNC": 0.0021456604002553226
+          }
+        }
+      ],
+      "training_history_sha256": {
+        "rs30_t4_N14_P80_table_s640414": "54ff76ee1ba39e7551f8eb60d68793d3e72b9d26bd46780c182f63caee93d44c",
+        "rs30_t4_N34_P80_table_s640434": "1f8369bad6275c4a2d435531ebb539f604a3901c3dde9abd151f2c991f98244b"
+      },
+      "predictions": {
+        "HNC + residual 1/N": {
+          "reference": "HNC",
+          "residual_exponent": 1.0,
+          "intercept": -0.9990792753419484,
+          "intercept_se": 0.0004144366044430021,
+          "residual_amplitude": 0.014802471579431114,
+          "residual_amplitude_se": 0.007387904323486413,
+          "prediction_weights": [
+            -0.2592592592592592,
+            1.2592592592592593
+          ],
+          "predicted_raw": -1.0001326560946657,
+          "predicted_raw_se": 0.00029202156067484705,
+          "training_corrections": [
+            0.0044005331997847555,
+            0.0017102935890955838
+          ],
+          "target_correction": 0.0010533807527173449
+        },
+        "HNC + residual N^-3/2": {
+          "reference": "HNC",
+          "residual_exponent": 1.5,
+          "intercept": -0.9988672584744852,
+          "intercept_se": 0.0003187308740027076,
+          "residual_amplitude": 0.04427965443201713,
+          "residual_amplitude_se": 0.02209994788135191,
+          "prediction_weights": [
+            -0.179696894514107,
+            1.179696894514107
+          ],
+          "predicted_raw": -1.000083172076055,
+          "predicted_raw_se": 0.0002713926096705987,
+          "training_corrections": [
+            0.004612550067247414,
+            0.001922310456558553
+          ],
+          "target_correction": 0.0012159136015697629
+        },
+        "HNC alone": {
+          "reference": "HNC",
+          "residual_exponent": null,
+          "intercept": -0.9983089632068183,
+          "intercept_se": 0.00015474635567386627,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.5385383560919997,
+            0.4614616439080003
+          ],
+          "predicted_raw": -0.9996364638035992,
+          "predicted_raw_se": 0.00015474635567386627,
+          "training_corrections": [
+            0.005457852598315549,
+            0.0021456604002553226
+          ],
+          "target_correction": 0.001327500596780884
+        },
+        "thermal alone": {
+          "reference": "thermal",
+          "residual_exponent": null,
+          "intercept": -0.998769071033374,
+          "intercept_se": 0.00015474635567386627,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.5385383560919997,
+            0.4614616439080003
+          ],
+          "predicted_raw": -1.0000036389346085,
+          "predicted_raw_se": 0.00015474635567386627,
+          "training_corrections": [
+            0.004761904761904762,
+            0.00196078431372549
+          ],
+          "target_correction": 0.0012345679012345679
+        },
+        "uncorrected": {
+          "reference": "raw",
+          "residual_exponent": null,
+          "intercept": -1.0022383661484777,
+          "intercept_se": 0.00015474635567386627,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.5385383560919997,
+            0.4614616439080003
+          ],
+          "predicted_raw": -1.0022383661484777,
+          "predicted_raw_se": 0.00015474635567386627,
+          "training_corrections": [
+            0.0,
+            0.0
+          ],
+          "target_correction": 0.0
+        },
+        "raw linear in 1/N": {
+          "reference": "raw",
+          "residual_exponent": 1.0,
+          "intercept": -0.9989064012035616,
+          "intercept_se": 0.0004144366044430021,
+          "residual_amplitude": -0.06402770273440127,
+          "residual_amplitude_se": 0.007387904323486413,
+          "prediction_weights": [
+            -0.2592592592592592,
+            1.2592592592592593
+          ],
+          "predicted_raw": -1.0000920994023468,
+          "predicted_raw_se": 0.00029202156067484705,
+          "training_corrections": [
+            0.004573407338171519,
+            0.0018831677274823901
+          ],
+          "target_correction": 0.0011856981987852086
+        }
+      }
+    }
+  ],
+  "chronology": "The third-state protocol fixed the state, sizes, P and seeds before starting training. The named holdout directory was absent when this prediction was written."
+}

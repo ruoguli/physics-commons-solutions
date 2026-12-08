@@ -1,0 +1,192 @@
+[
+  {
+    "path": "reference_data/rodare_4982/2D_Fig1.txt",
+    "bytes": 966,
+    "sha256": "3c08bc132f461fe3cc20bc81d5a9bf3e013cb3d08eef7d6f0e53a8c0c86b9571"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig10a.txt",
+    "bytes": 58050,
+    "sha256": "cd5526f296fbe2eb3a94560813241d8e86b846ea8a7d755a56dade0c90fafc66"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig10b.txt",
+    "bytes": 51949,
+    "sha256": "ce28f95c644944b5db66977ab9589322f6c0c11502e6291f888871be9b7cb1e6"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig2a.txt",
+    "bytes": 17111,
+    "sha256": "78e2d5196d2ff21543c9d06a1ba755a657040669388a9bc1e7309e9737c11288"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig2b.txt",
+    "bytes": 16772,
+    "sha256": "4780882824997d901f20ae6951b9a873a9911e518c453203a9b8b47afce438b6"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig2c.txt",
+    "bytes": 18870,
+    "sha256": "3bbddeb7a3e5d12d269f6922e368ab316495da90e48224f9f241c8f882753631"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig2d.txt",
+    "bytes": 15360,
+    "sha256": "ef2b75242f531a623c307f497e0eba40294a517eb54dce7093ba7130e55a96f9"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig2e.txt",
+    "bytes": 18960,
+    "sha256": "d7befa4c42654d19414d6ccd0d85665bb00f1e5d672a8c671ef01bbc989eca5a"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig2f.txt",
+    "bytes": 19087,
+    "sha256": "519baba2f5d0c33c20779cd43c7ffdf81f1fcec7a474dc92245fcd0aae7896f2"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig3a.txt",
+    "bytes": 52110,
+    "sha256": "a479a22f8596c4fb691f231b9c5f1b33b45d3e6a22873c253e0b39410a123071"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig3b.txt",
+    "bytes": 43991,
+    "sha256": "0fc8483a95cbcb1f8bad82b14f3421d5abbaad7347c2ca18c3e34e352db82751"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig5.txt",
+    "bytes": 38310,
+    "sha256": "9d302718480ac74a504c95590053e74e518ab260271ae47cc9adba8b876d0930"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig6a.txt",
+    "bytes": 74352,
+    "sha256": "ae8d4aa89340a2cfc23aad92ff6489df1e8e70fa9df46f50e109e71dc8e563ba"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig6b.txt",
+    "bytes": 74331,
+    "sha256": "60e6a3b8aad9e286a812a35910c91db0b2a49bd3739438ab1441cf69db9661b1"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig6c.txt",
+    "bytes": 74308,
+    "sha256": "cc74c93ff3aa4f3defa097c1899a559a03e789b525bb6a98354606facc97b083"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig7.txt",
+    "bytes": 78420,
+    "sha256": "5b7517694ec486970949300713cff7007a4eaf47e5ad9a22adbd77011ab77e0c"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig9a.txt",
+    "bytes": 17423,
+    "sha256": "2ca8b4181faf8d1feb3c1321f10a6ffb08274fde1d60c3b6c6d82fda4dfd2094"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig9b.txt",
+    "bytes": 17445,
+    "sha256": "1ac9e0652e1dd5a09ee42f9fc24daca5c952a06992e9fd488cbd728fc87d6b6d"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig9c.txt",
+    "bytes": 19936,
+    "sha256": "abe8716bbb794ebdfacb7c8ff6f3ffac3e76bb2c99670eaa16c1a425a9128193"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig9d.txt",
+    "bytes": 16222,
+    "sha256": "f369b580727b3909c8544325eb6beb72dda673753a45efa52247dcb4655757ab"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig9e.txt",
+    "bytes": 20494,
+    "sha256": "3724d115d99f59f8bf60b283b2c8e82f8629aafe1b961e2fe61f65efab35a169"
+  },
+  {
+    "path": "reference_data/rodare_4982/2D_Fig9f.txt",
+    "bytes": 20505,
+    "sha256": "fb50e4bff0d5c96db92081816b3207ab7c6be760dcb0fdef439e48a9beb831de"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig14a.txt",
+    "bytes": 13522,
+    "sha256": "829e6f36b033200c17409095bf88edd72d8c3b18fd35458fcf55c769b94fbe73"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig14b.txt",
+    "bytes": 15710,
+    "sha256": "d97e6b4c414718dc15b66bc21ebfdedab3e4e85d1ab6b8da09db6e24269040cf"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig16a.txt",
+    "bytes": 58047,
+    "sha256": "c29c1d662df1d378019010c4862e5232efa8fc4c3ccfd3fc40cb3ca32c89657f"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig16b.txt",
+    "bytes": 58091,
+    "sha256": "dbed0c2e5991a62f078416ec1060a1651f208782f1013a024dd44a58f42e242d"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig16c.txt",
+    "bytes": 59150,
+    "sha256": "ae00e3f0ef3afda79c660b78ba092fcab229e084906c73505ed4a9e9bbd9305c"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig2a.txt",
+    "bytes": 16175,
+    "sha256": "91a1ebc35a5d3093a1ec191b1462df24fb6e9df1cacfc0df7469ec678bdf61ad"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig2b.txt",
+    "bytes": 19908,
+    "sha256": "ccb72f029a3e5a69600275ba8eb7edd7f52b976889aa3e7e786736b35e6fc2b2"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig3.txt",
+    "bytes": 6052,
+    "sha256": "7b2d8c51b675b8e54ccf56d641694a88e15a8a6642308cf124af43b89e915f79"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig4.txt",
+    "bytes": 25768,
+    "sha256": "d28783c3ebe34ac095e3f99909ce22e1e09b9609b14982e17cf2e1bc63ae95db"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig5a.txt",
+    "bytes": 12365,
+    "sha256": "38ef6e6fe017da741f50c0de5665aea077c08b940f5ef7a24be40a4fc2deca5e"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig5b.txt",
+    "bytes": 13190,
+    "sha256": "b7f66fd830988a695d85e8374e3735ffaf10c341319c432d17f41a11a48f28ae"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig5c.txt",
+    "bytes": 13979,
+    "sha256": "ad293b6c87531d59d3bb5ed012c0e4367226e24133bb091fbf0e651aa8d8b31a"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig6a.txt",
+    "bytes": 570,
+    "sha256": "1fead2b22f914854ea373805d76596614ad4f34036d9d5a1a8a8376121d6cf2d"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig6b.txt",
+    "bytes": 689,
+    "sha256": "8fcc063cc6591a21557b0bc9b81e06ec4d4a715f76d060ac5ec85bc2ca5c1e5c"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig7.txt",
+    "bytes": 46472,
+    "sha256": "6d3b3f0e1dfe3348a6208de766681f2800054698a1c7b9a2dc930197fbc225dd"
+  },
+  {
+    "path": "reference_data/rodare_5025/Annalen_Fig8.txt",
+    "bytes": 49030,
+    "sha256": "20f71a5d6a953e950a8016edccd4a0ef606634742b165a01af6007ea481f3bb8"
+  }
+]

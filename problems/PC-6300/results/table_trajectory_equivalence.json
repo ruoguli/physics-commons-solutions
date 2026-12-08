@@ -1,0 +1,10 @@
+{
+  "fermion_chin_standard_14_estimator_0": {
+    "entries": 1100,
+    "max_abs_difference": 0.0
+  },
+  "fermion_chin_standard_14_estimator_2": {
+    "entries": 1100,
+    "max_abs_difference": 2.0778951892452824e-09
+  }
+}

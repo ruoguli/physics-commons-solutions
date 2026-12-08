@@ -1,0 +1,283 @@
+{
+  "created_unix": 1796544014.1606991,
+  "training_runs": [
+    "rs10_t4_N14_P40_s631014",
+    "rs10_t4_N34_P40_table_s633034"
+  ],
+  "training": [
+    {
+      "path": "simulations/rs10_t4_N14_P40_s631014",
+      "N": 14,
+      "rs": 10,
+      "theta": 4,
+      "P": 40,
+      "count": 100000,
+      "saved": 100000,
+      "buffer_encoding": "cumulative_per_slot_decoded_by_difference",
+      "mean_sign": 0.96764,
+      "accumulate_energy": -0.914482941871243,
+      "blocked": [
+        {
+          "size": 1,
+          "blocks": 100000,
+          "mean": -0.9144829418712372,
+          "se": 0.00018002239167060681,
+          "sign_se": 0.0007979565598118189
+        },
+        {
+          "size": 10,
+          "blocks": 10000,
+          "mean": -0.9144829418712371,
+          "se": 0.0004478355985149664,
+          "sign_se": 0.0020791621705709136
+        },
+        {
+          "size": 50,
+          "blocks": 2000,
+          "mean": -0.9144829418712372,
+          "se": 0.0005996098995058261,
+          "sign_se": 0.002942914469159169
+        },
+        {
+          "size": 100,
+          "blocks": 1000,
+          "mean": -0.9144829418712371,
+          "se": 0.000628171797077243,
+          "sign_se": 0.0033198572035332864
+        },
+        {
+          "size": 250,
+          "blocks": 400,
+          "mean": -0.9144829418712371,
+          "se": 0.0006441216654939593,
+          "sign_se": 0.0032249149121296498
+        },
+        {
+          "size": 500,
+          "blocks": 200,
+          "mean": -0.9144829418712372,
+          "se": 0.000635482506336223,
+          "sign_se": 0.003580313565336234
+        },
+        {
+          "size": 1000,
+          "blocks": 100,
+          "mean": -0.9144829418712369,
+          "se": 0.0006527241401249631,
+          "sign_se": 0.003750973476339444
+        },
+        {
+          "size": 2000,
+          "blocks": 50,
+          "mean": -0.9144829418712374,
+          "se": 0.0005997008077479502,
+          "sign_se": 0.00391457350349763
+        },
+        {
+          "size": 5000,
+          "blocks": 20,
+          "mean": -0.9144829418712372,
+          "se": 0.0004814841906771916,
+          "sign_se": 0.0037541163372602354
+        }
+      ],
+      "other_sectors": {},
+      "se": 0.0006527241401249631
+    },
+    {
+      "path": "simulations/rs10_t4_N34_P40_table_s633034",
+      "N": 34,
+      "rs": 10,
+      "theta": 4,
+      "P": 40,
+      "count": 100000,
+      "saved": 100000,
+      "buffer_encoding": "cumulative_per_slot_decoded_by_difference",
+      "mean_sign": 0.9043,
+      "accumulate_energy": -0.9057502529921195,
+      "blocked": [
+        {
+          "size": 1,
+          "blocks": 100000,
+          "mean": -0.9057502529921239,
+          "se": 0.00012849858365825834,
+          "sign_se": 0.0013499753050827425
+        },
+        {
+          "size": 10,
+          "blocks": 10000,
+          "mean": -0.9057502529921237,
+          "se": 0.0003622559912437363,
+          "sign_se": 0.003955011404727065
+        },
+        {
+          "size": 50,
+          "blocks": 2000,
+          "mean": -0.9057502529921237,
+          "se": 0.0005915367988804434,
+          "sign_se": 0.0070161077446075455
+        },
+        {
+          "size": 100,
+          "blocks": 1000,
+          "mean": -0.9057502529921237,
+          "se": 0.0006680147277975955,
+          "sign_se": 0.008017118196969795
+        },
+        {
+          "size": 250,
+          "blocks": 400,
+          "mean": -0.9057502529921236,
+          "se": 0.0007162035198541385,
+          "sign_se": 0.00893580418827696
+        },
+        {
+          "size": 500,
+          "blocks": 200,
+          "mean": -0.9057502529921239,
+          "se": 0.0007648901246920235,
+          "sign_se": 0.009174749596079109
+        },
+        {
+          "size": 1000,
+          "blocks": 100,
+          "mean": -0.9057502529921235,
+          "se": 0.0007709771624543532,
+          "sign_se": 0.009089871152868866
+        },
+        {
+          "size": 2000,
+          "blocks": 50,
+          "mean": -0.9057502529921235,
+          "se": 0.0007856702867086027,
+          "sign_se": 0.010032854193364225
+        },
+        {
+          "size": 5000,
+          "blocks": 20,
+          "mean": -0.9057502529921239,
+          "se": 0.0008209010637262027,
+          "sign_se": 0.009754626432729509
+        }
+      ],
+      "other_sectors": {},
+      "se": 0.0008209010637262027
+    }
+  ],
+  "predictions": [
+    {
+      "theory": "HNC",
+      "fit": "constant corrected energy",
+      "thermodynamic_estimate": -0.8994671537600886,
+      "train_standard_error": 0.0005109030446687954,
+      "predictions": [
+        {
+          "N": 54,
+          "P": 40,
+          "raw_energy": -0.9032826789046483,
+          "correction": 0.0038155251445597393
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -0.9032826789046483,
+          "correction": 0.0038155251445597393
+        },
+        {
+          "N": 70,
+          "P": 40,
+          "raw_energy": -0.9023993117087713,
+          "correction": 0.0029321579486827343
+        }
+      ]
+    },
+    {
+      "theory": "STLS",
+      "fit": "constant corrected energy",
+      "thermodynamic_estimate": -0.8993418046362318,
+      "train_standard_error": 0.0005109030446687954,
+      "predictions": [
+        {
+          "N": 54,
+          "P": 40,
+          "raw_energy": -0.9031787908235422,
+          "correction": 0.0038369861873104316
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -0.9031787908235422,
+          "correction": 0.0038369861873104316
+        },
+        {
+          "N": 70,
+          "P": 40,
+          "raw_energy": -0.9022891497610415,
+          "correction": 0.0029473451248096527
+        }
+      ]
+    },
+    {
+      "theory": "RPA",
+      "fit": "constant corrected energy",
+      "thermodynamic_estimate": -0.9003357915972968,
+      "train_standard_error": 0.0005109030446687954,
+      "predictions": [
+        {
+          "N": 54,
+          "P": 40,
+          "raw_energy": -0.9039898445470859,
+          "correction": 0.003654052949789044
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -0.9039898445470859,
+          "correction": 0.003654052949789044
+        },
+        {
+          "N": 70,
+          "P": 40,
+          "raw_energy": -0.9031592423527216,
+          "correction": 0.0028234507554247834
+        }
+      ]
+    },
+    {
+      "theory": "thermal",
+      "fit": "constant corrected energy",
+      "thermodynamic_estimate": -0.9000696649781227,
+      "train_standard_error": 0.0005109030446687954,
+      "predictions": [
+        {
+          "N": 54,
+          "P": 40,
+          "raw_energy": -0.9037733686818263,
+          "correction": 0.003703703703703704
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -0.9037733686818263,
+          "correction": 0.003703703703703704
+        },
+        {
+          "N": 70,
+          "P": 40,
+          "raw_energy": -0.9029268078352656,
+          "correction": 0.002857142857142857
+        }
+      ]
+    }
+  ],
+  "prospective_holdouts": [
+    "rs10_t4_N54_P40_table_s634054",
+    "rs10_t4_N54_P80_table_s634080"
+  ],
+  "caveats": [
+    "An earlier unfinished different N54 chain was viewed provisionally before this record.",
+    "These named independent held-out histories have not been read.",
+    "Training errors are statistical; model spread and finite-P uncertainties remain separate.",
+    "The target P=80 is conditional on negligible time-discretization difference, checked separately."
+  ]
+}

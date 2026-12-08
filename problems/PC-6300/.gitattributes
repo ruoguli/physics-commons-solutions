@@ -1,0 +1,9 @@
+# Preserve checksums across checkouts on different platforms.
+* -text
+
+# Preserve formatting in archived and upstream files.
+reference_data/**/*.txt whitespace=-blank-at-eof
+results/*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+results/*.patch -whitespace
+simulations/**/run.log -whitespace
+vendor/ishtar/src/interactions/perturbed_2D_ewald_HEG.hpp whitespace=-blank-at-eof

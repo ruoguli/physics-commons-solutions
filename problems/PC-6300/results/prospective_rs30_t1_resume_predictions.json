@@ -1,0 +1,223 @@
+{
+  "created_unix": 1796545481.0745063,
+  "training_runs": [
+    "rs30_t1_N14_P80_s632014"
+  ],
+  "training": [
+    {
+      "path": "simulations/rs30_t1_N14_P80_s632014",
+      "N": 14,
+      "rs": 30,
+      "theta": 1,
+      "P": 80,
+      "count": 200000,
+      "saved": 200000,
+      "buffer_encoding": "cumulative_per_slot_decoded_by_difference",
+      "mean_sign": 0.94014,
+      "accumulate_energy": -1.0305242383935915,
+      "blocked": [
+        {
+          "size": 1,
+          "blocks": 200000,
+          "mean": -1.0305242383935918,
+          "se": 2.1434335566951825e-05,
+          "sign_se": 0.000762028087037497
+        },
+        {
+          "size": 10,
+          "blocks": 20000,
+          "mean": -1.0305242383935918,
+          "se": 5.951257889599067e-05,
+          "sign_se": 0.002289214067109551
+        },
+        {
+          "size": 50,
+          "blocks": 4000,
+          "mean": -1.0305242383935918,
+          "se": 9.61148758352991e-05,
+          "sign_se": 0.0044451248445595915
+        },
+        {
+          "size": 100,
+          "blocks": 2000,
+          "mean": -1.0305242383935918,
+          "se": 0.00010667982656258746,
+          "sign_se": 0.005560472068521917
+        },
+        {
+          "size": 250,
+          "blocks": 800,
+          "mean": -1.0305242383935918,
+          "se": 0.0001145899838691466,
+          "sign_se": 0.006585878281666474
+        },
+        {
+          "size": 500,
+          "blocks": 400,
+          "mean": -1.0305242383935918,
+          "se": 0.00012162224225392533,
+          "sign_se": 0.006963460019171251
+        },
+        {
+          "size": 1000,
+          "blocks": 200,
+          "mean": -1.0305242383935918,
+          "se": 0.00011732491478222271,
+          "sign_se": 0.00692378480167455
+        },
+        {
+          "size": 2000,
+          "blocks": 100,
+          "mean": -1.0305242383935918,
+          "se": 0.0001207096091719365,
+          "sign_se": 0.006303037907920819
+        },
+        {
+          "size": 5000,
+          "blocks": 40,
+          "mean": -1.030524238393592,
+          "se": 0.00011836308747133159,
+          "sign_se": 0.00785110869191783
+        }
+      ],
+      "other_sectors": {}
+    }
+  ],
+  "reference": {
+    "path": "sources/rodare_5025/Annalen_Fig7.txt",
+    "sha256": "6d3b3f0e1dfe3348a6208de766681f2800054698a1c7b9a2dc930197fbc225dd",
+    "curve_title": "HNC, {/Symbol Q}=1",
+    "curve_index": 7
+  },
+  "predictions": [
+    {
+      "theory": "HNC",
+      "fit": "constant corrected energy anchored to N=14",
+      "thermodynamic_estimate": -1.027885248451423,
+      "train_standard_error": 0.00012162224225392533,
+      "predictions": [
+        {
+          "N": 14,
+          "P": 160,
+          "raw_energy": -1.0305242383935915,
+          "correction": 0.0026389899421686014
+        },
+        {
+          "N": 34,
+          "P": 80,
+          "raw_energy": -1.0287268533366596,
+          "correction": 0.0008416048852366576
+        },
+        {
+          "N": 34,
+          "P": 160,
+          "raw_energy": -1.0287268533366596,
+          "correction": 0.0008416048852366576
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -1.0283717087213489,
+          "correction": 0.00048646026992593683
+        },
+        {
+          "N": 70,
+          "P": 80,
+          "raw_energy": -1.0282453415800958,
+          "correction": 0.00036009312867291143
+        }
+      ]
+    },
+    {
+      "theory": "thermal",
+      "fit": "constant corrected energy anchored to N=14",
+      "thermodynamic_estimate": -1.0293337622031153,
+      "train_standard_error": 0.00012162224225392533,
+      "predictions": [
+        {
+          "N": 14,
+          "P": 160,
+          "raw_energy": -1.0305242383935915,
+          "correction": 0.0011904761904761906
+        },
+        {
+          "N": 34,
+          "P": 80,
+          "raw_energy": -1.0298239582815467,
+          "correction": 0.0004901960784313725
+        },
+        {
+          "N": 34,
+          "P": 160,
+          "raw_energy": -1.0298239582815467,
+          "correction": 0.0004901960784313725
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -1.029642404178424,
+          "correction": 0.00030864197530864197
+        },
+        {
+          "N": 70,
+          "P": 80,
+          "raw_energy": -1.0295718574412105,
+          "correction": 0.0002380952380952381
+        }
+      ]
+    },
+    {
+      "theory": "raw",
+      "fit": "constant corrected energy anchored to N=14",
+      "thermodynamic_estimate": -1.0305242383935915,
+      "train_standard_error": 0.00012162224225392533,
+      "predictions": [
+        {
+          "N": 14,
+          "P": 160,
+          "raw_energy": -1.0305242383935915,
+          "correction": 0
+        },
+        {
+          "N": 34,
+          "P": 80,
+          "raw_energy": -1.0305242383935915,
+          "correction": 0
+        },
+        {
+          "N": 34,
+          "P": 160,
+          "raw_energy": -1.0305242383935915,
+          "correction": 0
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -1.0305242383935915,
+          "correction": 0
+        },
+        {
+          "N": 70,
+          "P": 80,
+          "raw_energy": -1.0305242383935915,
+          "correction": 0
+        }
+      ]
+    }
+  ],
+  "prospective_holdouts": [
+    "rs30_t1_N34_P80_s636034",
+    "rs30_t1_N70_P80_table_s636070",
+    "rs30_t1_N14_P160_s636160",
+    "rs30_t1_N54_P80_s636054",
+    "rs30_t1_N34_P160_table_s637160",
+    "rs30_t1_N14_P80_s637014"
+  ],
+  "caveats": [
+    "Only one small-cell energy anchors this initial test; intrinsic finite-size error may be material.",
+    "Larger-cell histories, including interrupted phase-2 histories, have not been read by this continuation.",
+    "Previously recorded log progress and phase-2 N14 pilot were inspected.",
+    "Statistical errors exclude finite-P, interpolation, and trial-model errors.",
+    "P=160 predictions are conditional on negligible discretization bias and test that assumption."
+  ]
+}

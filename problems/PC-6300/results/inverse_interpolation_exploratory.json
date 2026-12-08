@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "ratio",
+    "interpolation": "cubic",
+    "gap": 0.0038068077399464814,
+    "max_abs_structure_error": 0.05183727845642139,
+    "peak_rms": 0.022552671633594878
+  },
+  {
+    "kind": "ratio",
+    "interpolation": "pchip",
+    "gap": 0.004000727193302384,
+    "max_abs_structure_error": 0.047109816438574814,
+    "peak_rms": 0.018288466219206354
+  },
+  {
+    "kind": "ratio",
+    "interpolation": "akima",
+    "gap": 0.00326748681658249,
+    "max_abs_structure_error": 0.044022481785693124,
+    "peak_rms": 0.01933752258169964
+  },
+  {
+    "kind": "inverse",
+    "interpolation": "cubic",
+    "gap": 0.003509161626097241,
+    "max_abs_structure_error": 0.05076428823027923,
+    "peak_rms": 0.02229671122189699
+  },
+  {
+    "kind": "inverse",
+    "interpolation": "pchip",
+    "gap": 0.004687167663083048,
+    "max_abs_structure_error": 0.04707507922019882,
+    "peak_rms": 0.01810899809915777
+  },
+  {
+    "kind": "inverse",
+    "interpolation": "akima",
+    "gap": 0.00408635186681245,
+    "max_abs_structure_error": 0.04595090576675731,
+    "peak_rms": 0.020773243041596036
+  },
+  {
+    "kind": "log",
+    "interpolation": "cubic",
+    "gap": 0.0036476482649535572,
+    "max_abs_structure_error": 0.05129767140480612,
+    "peak_rms": 0.022396917214415977
+  },
+  {
+    "kind": "log",
+    "interpolation": "pchip",
+    "gap": 0.004345578113712418,
+    "max_abs_structure_error": 0.047092856271507166,
+    "peak_rms": 0.018192488144240383
+  },
+  {
+    "kind": "log",
+    "interpolation": "akima",
+    "gap": 0.0036398780925038622,
+    "max_abs_structure_error": 0.044776005135553465,
+    "peak_rms": 0.019927735853305827
+  },
+  {
+    "kind": "inv_subtract_pole",
+    "interpolation": "cubic",
+    "gap": 0.0035504798940878893,
+    "max_abs_structure_error": 0.05035758667256163,
+    "peak_rms": 0.022283454643487837
+  },
+  {
+    "kind": "inv_subtract_pole",
+    "interpolation": "pchip",
+    "gap": 0.004273641548718237,
+    "max_abs_structure_error": 0.047450482441127706,
+    "peak_rms": 0.019335164022391837
+  },
+  {
+    "kind": "inv_subtract_pole",
+    "interpolation": "akima",
+    "gap": 0.00392173347715269,
+    "max_abs_structure_error": 0.04459215217625134,
+    "peak_rms": 0.019708857184509702
+  }
+]

@@ -1,0 +1,158 @@
+{
+  "created_unix": 1796550573.1931562,
+  "training_runs": [
+    "rs30_t1_N34_P80_s636034"
+  ],
+  "training": [
+    {
+      "run": "rs30_t1_N34_P80_s636034",
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 34,
+      "P": 80,
+      "samples": 200000,
+      "energy": -1.0290901960889776,
+      "se": 0.00015365907163832475,
+      "df": 39,
+      "mean_sign": 0.83202,
+      "energy_tau": 39.80077204890782,
+      "sign_se": 0.030467690911417693,
+      "sign_tau": 300.9900770920738,
+      "half_difference": {
+        "value": -3.42637486754338e-05,
+        "se": 0.0002993263274710356,
+        "z": -0.11446954554556964
+      },
+      "selected_error": "maximum observed block or block-jackknife SE",
+      "config_sha256": "b690269263ed2cb448e657ed7d873ace567f4246f4b2367c701f7f260030a6fe",
+      "seed": 636034,
+      "history_sha256": "4439172b40c2667dc7bb29cb077be46a19863c8fe88103b0f49b461c0b807d67",
+      "corrections": {
+        "raw": 0.0,
+        "thermal": 0.0004901960784313725,
+        "HNC": 0.0008416048852366576
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "theory": "HNC",
+      "fit": "constant corrected energy anchored to N=34",
+      "thermodynamic_estimate": -1.028248591203741,
+      "train_standard_error": 0.00015365907163832475,
+      "train_df": 39,
+      "predictions": [
+        {
+          "N": 34,
+          "P": 160,
+          "raw_energy": -1.0290901960889776,
+          "correction": 0.0008416048852366576
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -1.0287350514736668,
+          "correction": 0.00048646026992593683
+        },
+        {
+          "N": 70,
+          "P": 80,
+          "raw_energy": -1.0286086843324138,
+          "correction": 0.00036009312867291143
+        }
+      ]
+    },
+    {
+      "theory": "thermal",
+      "fit": "constant corrected energy anchored to N=34",
+      "thermodynamic_estimate": -1.0286000000105462,
+      "train_standard_error": 0.00015365907163832475,
+      "train_df": 39,
+      "predictions": [
+        {
+          "N": 34,
+          "P": 160,
+          "raw_energy": -1.0290901960889776,
+          "correction": 0.0004901960784313725
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -1.0289086419858549,
+          "correction": 0.00030864197530864197
+        },
+        {
+          "N": 70,
+          "P": 80,
+          "raw_energy": -1.0288380952486413,
+          "correction": 0.0002380952380952381
+        }
+      ]
+    },
+    {
+      "theory": "raw",
+      "fit": "constant corrected energy anchored to N=34",
+      "thermodynamic_estimate": -1.0290901960889776,
+      "train_standard_error": 0.00015365907163832475,
+      "train_df": 39,
+      "predictions": [
+        {
+          "N": 34,
+          "P": 160,
+          "raw_energy": -1.0290901960889776,
+          "correction": 0.0
+        },
+        {
+          "N": 54,
+          "P": 80,
+          "raw_energy": -1.0290901960889776,
+          "correction": 0.0
+        },
+        {
+          "N": 70,
+          "P": 80,
+          "raw_energy": -1.0290901960889776,
+          "correction": 0.0
+        }
+      ]
+    }
+  ],
+  "prospective_holdouts": [
+    "rs30_t1_N54_P80_s638054",
+    "rs30_t1_N70_P80_table_s638070",
+    "rs30_t1_N34_P160_table_s638160"
+  ],
+  "holdout_process_observations": [
+    {
+      "run": "rs30_t1_N54_P80_s638054",
+      "state_sha256": "2314808b2dabd3c38b100625359969ccc5e32a9a5da3233a36d5ae429c2dad2e",
+      "pid": 828462,
+      "process_start_ticks": "218738495"
+    },
+    {
+      "run": "rs30_t1_N70_P80_table_s638070",
+      "state_sha256": "7afc0b70677239756556c548dbd1907cab3c2e0cf8cdb9a56596ef6e65ce2b1f",
+      "pid": 828460,
+      "process_start_ticks": "218738494"
+    },
+    {
+      "run": "rs30_t1_N34_P160_table_s638160",
+      "state_sha256": "4c2da35b6533d8dba514a5788dd5bfa7c22f62bdfea8227a55340bd44f2bd8a8",
+      "pid": 828461,
+      "process_start_ticks": "218738494"
+    }
+  ],
+  "supersedes": null,
+  "reference": {
+    "path": "sources/rodare_5025/Annalen_Fig7.txt",
+    "sha256": "6d3b3f0e1dfe3348a6208de766681f2800054698a1c7b9a2dc930197fbc225dd",
+    "curve_title": "HNC, {/Symbol Q}=1"
+  },
+  "caveats": [
+    "Motivated by the previously observed N14-to-N34 HNC residual -0.00036334; not prespecified at the start of the project.",
+    "Neither current nor interrupted N54/N70 strong-coupling energy histories have been inspected.",
+    "The original N14-anchored frozen predictions remain unchanged and must also be reported.",
+    "No absolute thermodynamic bias bound; N34 may still have intrinsic finite-cell bias.",
+    "Statistical error excludes trial-model and finite-P errors."
+  ]
+}

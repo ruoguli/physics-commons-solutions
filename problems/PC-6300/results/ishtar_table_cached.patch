@@ -1,0 +1,318 @@
+diff --git a/src/interactions/perturbed_2D_ewald_HEG.hpp b/src/interactions/perturbed_2D_ewald_HEG.hpp
+index 6fcfde5..4595091 100644
+--- a/src/interactions/perturbed_2D_ewald_HEG.hpp
++++ b/src/interactions/perturbed_2D_ewald_HEG.hpp
+@@ -1,4 +1,6 @@
+ #pragma once
++#include <array>
++#include <memory>
+ 
+ 
+ // ###############################################################################################
+@@ -20,6 +22,10 @@ public:
+ 
+     // Returns value of Coulomb interaction between beads a and b
+     double pair_interaction(Bead* a, Bead* b);
++    double pair_interaction_reference(Bead* a, Bead* b);
++    double pair_interaction_regrouped(Bead* a, Bead* b);
++    double regular_part(double dx,double dy);
++    void initialize_table();
+ 
+     // Returns distance between beads a and b
+     double distance(Bead* a, Bead* b);
+@@ -89,6 +95,11 @@ private:
+ 
+ 
+     int N_tot; // total number of particles in the system;
++    std::vector<double> reciprocal_weights;
++    static constexpr int table_M=512;
++    static constexpr int table_side=table_M+4;
++    static constexpr double table_h=0.5/table_M;
++    std::shared_ptr<const std::vector<double>> regular_table;
+ 
+ 
+     double yakub_rm;
+@@ -127,6 +138,14 @@ void perturbed_2D_ewald_HEG::init( Parameters* new_p )
+     p = new_p;
+ 
+     N_tot = p->N_tot;
++    const int K=p->k_index;
++    reciprocal_weights.assign((K+1)*(K+1),0.0);
++    for(int i=0;i<=K;i++) for(int j=0;j<=K;j++) {
++        if(i==0 && j==0) continue;
++        const double r=std::sqrt(double(i*i+j*j));
++        reciprocal_weights[i*(K+1)+j]=(i?2:1)*(j?2:1)*std::erfc(pi*r/p->kappa_int)/r;
++    }
++    initialize_table();
+ }
+ 
+ 
+@@ -376,8 +395,82 @@ void perturbed_2D_ewald_HEG::pair_force_on_a(Bead* a, Bead* b, std::vector<doubl
+ 
+ 
+ 
++// PC-6300: interpolate only the smooth Ewald remainder; keep 1/r exact.
++// A separate derivative bound is given in ewald_interpolation_bound.md.
++double perturbed_2D_ewald_HEG::regular_part(double dx,double dy)
++{
++    const int K=p->k_index;
++    double rk=0,rr=0;
++    std::array<double,65>cx,cy;
++    for(int k=0;k<=K;k++) { cx[k]=std::cos(2*pi*k*dx);cy[k]=std::cos(2*pi*k*dy); }
++    for(int i=0;i<=K;i++) for(int j=0;j<=K;j++)
++        rk+=reciprocal_weights[i*(K+1)+j]*cx[i]*cy[j];
++    const double r0=std::sqrt(dx*dx+dy*dy);
++    rr = r0>0 ? -std::erf(p->kappa_int*r0)/r0 : -2*p->kappa_int/std::sqrt(pi);
++    const int maxr=1+int(p->r_index/4);
++    const double cutoff=0.25*p->r_index;
++    for(int i=-maxr;i<=maxr;i++)for(int j=-maxr;j<=maxr;j++) {
++        if(i==0 && j==0) continue;
++        const double x=dx+i,y=dy+j,r=std::sqrt(x*x+y*y);
++        if(r<=cutoff)rr+=std::erfc(r*p->kappa_int)/r;
++    }
++    return rk+rr-2*std::sqrt(pi)/p->kappa_int;
++}
++void perturbed_2D_ewald_HEG::initialize_table()
++{
++    regular_table.reset();
++    // Table error bound applies to these tightly converged Ewald parameters.
++    // Other parameter choices retain the original algebraic implementation.
++    if(std::abs(p->kappa_int-std::sqrt(pi))>1e-12 || p->k_index!=6 || p->r_index!=20)return;
++    static const auto cached = [this](){
++        auto table=std::make_shared<std::vector<double>>(table_side*table_side);
++        for(int i=0;i<table_side;i++)for(int j=0;j<table_side;j++)
++            (*table)[i*table_side+j]=regular_part((i-1)*table_h,(j-1)*table_h);
++        return table;
++    }();
++    regular_table=cached;
++}
+ double perturbed_2D_ewald_HEG::pair_interaction(Bead* a, Bead* b)
+ {
++    if(!regular_table)return pair_interaction_regrouped(a,b);
++    double dx=(a->get_coord(0)-b->get_coord(0))/p->length;
++    double dy=(a->get_coord(1)-b->get_coord(1))/p->length;
++    dx=std::abs(dx-std::round(dx));dy=std::abs(dy-std::round(dy));
++    const double ux=dx/table_h,uy=dy/table_h;
++    const int ix=std::min(int(ux),table_M-1),iy=std::min(int(uy),table_M-1);
++    const double tx=ux-ix,ty=uy-iy;
++    std::array<double,4>wx={-tx*(tx-1)*(tx-2)/6,(tx+1)*(tx-1)*(tx-2)/2,-(tx+1)*tx*(tx-2)/2,(tx+1)*tx*(tx-1)/6};
++    std::array<double,4>wy={-ty*(ty-1)*(ty-2)/6,(ty+1)*(ty-1)*(ty-2)/2,-(ty+1)*ty*(ty-2)/2,(ty+1)*ty*(ty-1)/6};
++    double reg=0;
++    for(int i=0;i<4;i++)for(int j=0;j<4;j++)reg+=wx[i]*wy[j]*(*regular_table)[(ix+i)*table_side+iy+j];
++    return (1/std::sqrt(dx*dx+dy*dy)+reg)/p->length;
++}
++
++// PC-6300 exact algebraic regrouping of the reciprocal Ewald sum.
++// Both signed wavevectors are paired; real-space summation is unchanged.
++double perturbed_2D_ewald_HEG::pair_interaction_regrouped(Bead* a, Bead* b)
++{
++    const int K=p->k_index;
++    if(K>64) return pair_interaction_reference(a,b);
++    const double dx=(a->get_coord(0)-b->get_coord(0))/p->length;
++    const double dy=(a->get_coord(1)-b->get_coord(1))/p->length;
++    std::array<double,65> cx,cy;
++    for(int k=0;k<=K;k++) { cx[k]=std::cos(2*pi*k*dx); cy[k]=std::cos(2*pi*k*dy); }
++    double rk=0,rr=0;
++    for(int i=0;i<=K;i++) for(int j=0;j<=K;j++)
++        rk+=reciprocal_weights[i*(K+1)+j]*cx[i]*cy[j];
++    const int maxr=1+int(p->r_index/4);
++    const double cutoff=0.25*p->r_index;
++    for(int i=-maxr;i<=maxr;i++) for(int j=-maxr;j<=maxr;j++) {
++        const double x=dx+i,y=dy+j;
++        const double r=std::sqrt(x*x+y*y);
++        if(r<=cutoff) rr+=std::erfc(r*p->kappa_int)/r;
++    }
++    return (rk+rr-2*std::sqrt(pi)/p->kappa_int)/p->length;
++}
++
++double perturbed_2D_ewald_HEG::pair_interaction_reference(Bead* a, Bead* b)
++{
+ 
+ 
+ 
+diff --git a/src/main.cpp b/src/main.cpp
+index ad88285..0329249 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -204,176 +204,15 @@ const int n_multi = 3; // The number of simulation_types that are not related to
+ 
+ 
+ // Execution of the Monte Carlo run
++// PC-6300 build: instantiate only the unchanged 2D simulation route.
+ void pelican( plot_tools plot, update_probs user_probs, Parameters p )
+ {
+-
+-	// Monte_Carlo< coulomb_HO > my_mc;                                                 // '0'
+-// 	Monte_Carlo< dipole_HO > my_mc_dipole;                                           // '1', on-demand
+-// 	Monte_Carlo< coulomb_HO_repulsive > my_mc_coulomb_repulsive;                     // '4', on-demand
+-//	EMPTY!
+-	// Monte_Carlo< ETA_coulomb_HO > my_mc_ETA_Coulomb_HO;                              // '2', on-demand
+-	Monte_Carlo< yakub_HEG > my_mc_yakub;                                            // '5', active, PS 
+-// 	Monte_Carlo< yakub_dipole_HEG > my_mc_yakub_dipole;                              // '6', on-demand
+-// 	Monte_Carlo< coulomb_nn_HEG > my_mc_coulomb_nn;                                  // '7', on-demand
+-// 	Monte_Carlo< yakub_MPC_HEG > my_mc_yakub_MPC;                                    // '8', on-demand
+- 	Monte_Carlo< perturbed_ewald_HEG > my_mc_PERTURBED;                              // '9'
+- 	Monte_Carlo< perturbed_ideal_Fermi > my_mc_ideal_PERTURBED;                      // '10'
+-// 	Monte_Carlo< ewald_HEG_repulsive > my_mc_ewald_repulsive;                        // '11', on-demand
+- 	Monte_Carlo< perturbed_2D_ewald_HEG > my_mc_perturbed_2D_ewald_HEG;              // '12'
+- 	Monte_Carlo< ion_snapshot > my_mc_ion_snapshot;                                  // '13' -----------------------------
+-// 	Monte_Carlo< ewald_HEG_pair_approx> my_mc_ewald_pair_approx;                     // '14', on-demand
+-//  EMPTY!
+-	Monte_Carlo< Kelbg_ion_snapshot > my_mc_Kelbg_ion_snapshot;                      // '16' -----------------------------
+-// 	Monte_Carlo< Kelbg_two_component > my_mc_Kelbg_two_component;                    // '17', on-demand
+-//  EMPTY!
+-// 	Monte_Carlo< Kelbg_UEG > my_mc_Kelbg_UEG;                                        // '19', on-demand
+-// 	Monte_Carlo< Kelbg_UEG_action > my_mc_Kelbg_UEG_action;                          // '20', on-demand
+- 	Monte_Carlo< Kelbg_two_component_action > my_mc_Kelbg_two_component_action;      // '21' ------------------------------
+- 	Monte_Carlo< Hydrogen_PA > my_mc_Hydrogen_PA;                                    // '22' ------------------------------
+-
+-
+-	switch(p.system_type)
+-	{
+-		case 0:
+-			std::cout << "System type is coulomb_HO [implemented on-demand, off]\n";
+-			// my_mc.init(  plot, user_probs, p  );
+-			// my_mc.monte_carlo();
+-			exit(1);
+-			break;
+-		case 1:
+-			std::cout << "System type is dipole_HO [implemented on-demand, off]\n";
+-// 			my_mc_dipole.init(  plot, user_probs, p   );
+-// 			my_mc_dipole.monte_carlo();
+-			exit(1);
+-			break;
+-		case 4:
+-			std::cout << "System type is coulomb HO with Bogoliubov!!! [implemented on-demand, off]\n";
+-//  		my_mc_coulomb_repulsive.init(  plot, user_probs, p   );
+-// 			my_mc_coulomb_repulsive.monte_carlo();
+-			exit(1);
+-			break;
+-		case 3:
+-			std::cout << "Empty system_type 3.\n";
+-			exit(1);
+-			break;
+-		case 2:
+-			std::cout << "System type is ETA_Coulomb_HO [implemented on-demand, off].\n";
+-			// my_mc_ETA_Coulomb_HO.init( plot, user_probs, p );
+-			// my_mc_ETA_Coulomb_HO.monte_carlo();
+- 			exit(1);
+-			break;
+-		case 5:
+-			// std::cout << "System type is Yakub HEG [implemented on-demand, off]\n";
+- 			my_mc_yakub.init(  plot, user_probs, p  );
+- 			my_mc_yakub.monte_carlo();
+- 			// exit(1);
+-			break;
+-		case 6:
+-			std::cout << "System type is Yakub HEG with dipole [implemented on-demand, off]\n";
+-// 			my_mc_yakub_dipole.init(  plot, user_probs, p  );
+-// 			my_mc_yakub_dipole.monte_carlo();
+-			exit(1);
+-			break;
+-		case 7:
+-			std::cout << "System type is HEG with Coulomb_nn [implemented on-demand, off]\n";
+-// 			my_mc_coulomb_nn.init(  plot, user_probs, p  );
+-// 			my_mc_coulomb_nn.monte_carlo();
+-			exit(1);
+-			break;
+-		case 8:
+-			std::cout << "System type is HEG with Yakub_MPC [implemented on-demand, off]\n";
+-// 			my_mc_yakub_MPC.init(  plot, user_probs, p  );
+-// 			my_mc_yakub_MPC.monte_carlo();
+-			exit(1);
+-			break;
+-		case 9:
+-			std::cout << "System type is HEG with EWALD, PERTURBED!!!!!!\n";
+- 			my_mc_PERTURBED.init(  plot, user_probs, p  );
+- 			my_mc_PERTURBED.monte_carlo();
+-			break;
+-		case 10:
+-			std::cout << "System type is ideal Fermi, PERTURBED!!!!!!\n";
+- 			my_mc_ideal_PERTURBED.init(  plot, user_probs, p  );
+- 			my_mc_ideal_PERTURBED.monte_carlo();
+-			break;
+-		case 11:
+-			std::cout << "System type is HEG with EWALD, but additional repulsion [implemented on-demand, off]\n";
+-// 			my_mc_ewald_repulsive.init(  plot, user_probs, p  );
+-// 			my_mc_ewald_repulsive.monte_carlo();
+-			exit(1);
+-			break;
+-	    case 12:
+-	        std::cout << "System type is the 2D Ewald HEG (perturbed)" << std::endl;
+- 			my_mc_perturbed_2D_ewald_HEG.init( plot, user_probs, p );
+- 			my_mc_perturbed_2D_ewald_HEG.monte_carlo();
+-			break;
+-	    case 13:
+-	        std::cout << "System type is the electron ion snapshot system" << std::endl;
+- 	        my_mc_ion_snapshot.init( plot, user_probs, p );
+-            my_mc_ion_snapshot.monte_carlo();
+-            break;
+-        case 14:
+-            std::cout << "System type is the HEG using the pair approximation [implemented on-demand, off]" << std::endl;
+-//          my_mc_ewald_pair_approx.init(  plot, user_probs, p );
+-//          my_mc_ewald_pair_approx.monte_carlo();
+-			exit(1);
+-            break;
+-	    case 15:
+-	        std::cout << "Empty system_type 15." << std::endl;
+-            exit(1);
+-			break;
+-	    case 16:
+-			exit(1);
+-	        std::cout << "System type is the electron ion snapshot system with Kelbg-e-p potential" << std::endl;
+-// 	        my_mc_Kelbg_ion_snapshot.init( plot, user_probs, p );
+-//             my_mc_Kelbg_ion_snapshot.monte_carlo();
+-            break;
+-	    case 17:
+-	        std::cout << "System type is the full electron-ion two-component system with Kelbg-e-p potential [implemented on-demand, off]" << std::endl;
+-// 	        my_mc_Kelbg_two_component.init( plot, user_probs, p );
+-//          my_mc_Kelbg_two_component.monte_carlo();
+-			exit(1);
+-            break;
+-	    case 18:
+-	        std::cout << "Empty system_type 18." << std::endl;
+-	        exit(1);
+-            break;
+-		case 19:
+-	        std::cout << "System type is the usual UEG, but with Kelbg e-e interaction [implemented on-demand, off]" << std::endl;
+-// 	        my_mc_Kelbg_UEG.init( plot, user_probs, p );
+-//          my_mc_Kelbg_UEG.monte_carlo();
+-			exit(1);
+-            break;
+-		case 20:
+-	        std::cout << "System type is the usual UEG, but with Kelbg e-e interaction, and action infrastructure [implemented on-demand, off]" << std::endl;
+-// 	        my_mc_Kelbg_UEG_action.init( plot, user_probs, p );
+-//          my_mc_Kelbg_UEG_action.monte_carlo();
+-			exit(1);
+-            break;
+-		case 21:
+-// 			exit(1);
+-	        std::cout << "System type is two-component, Kelbg interaction between all species, and action infrastructure" << std::endl;
+- 	        my_mc_Kelbg_two_component_action.init( plot, user_probs, p );
+-            my_mc_Kelbg_two_component_action.monte_carlo();
+-            break;
+-		case 22:
+-	        std::cout << "System type is two-component Hydrogen with PA" << std::endl;
+- 	        my_mc_Hydrogen_PA.init( plot, user_probs, p );
+-            my_mc_Hydrogen_PA.monte_carlo();
+-            break;
+-        default:
+-			std::cout << "Error: system_type = " << p.system_type << " is not defined!\n";
+-			exit(0);
+-	}
+-
+-
+-
++    if(p.system_type != 12) { std::cerr << "This research build supports system_type=12 only.\n"; exit(2); }
++    Monte_Carlo<perturbed_2D_ewald_HEG> simulation;
++    simulation.init(plot,user_probs,p);
++    simulation.monte_carlo();
+ }
+ 
+-
+-
+-
+-
+ string file_name_int; 
+ 
+ int main(int ac, char* av[])

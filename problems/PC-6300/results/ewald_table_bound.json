@@ -1,0 +1,16 @@
+{
+  "M": 512,
+  "h": 0.0009765625,
+  "domain_half_width": 0.501953125,
+  "lattice_sum_upper": 155.27164879882912,
+  "derivative_bound": 3726.519571171899,
+  "interpolation_bound_L_times_V": 1.7872997024007246e-10,
+  "energy_bound_reduced_per_particle": {
+    "14": 1.751748625940456e-10,
+    "34": 2.8534280909528183e-10,
+    "54": 3.636398255351045e-10,
+    "70": 4.1580769459928466e-10,
+    "100": 4.991460580123843e-10
+  },
+  "caveat": "Analytic conservative bound evaluated with ordinary doubles, not an interval-certified proof. Ewald truncation and floating point added separately."
+}

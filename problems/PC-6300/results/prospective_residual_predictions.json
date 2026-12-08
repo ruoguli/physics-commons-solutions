@@ -1,0 +1,529 @@
+{
+  "recorded_unix": 1796554346.329846,
+  "direct_validation_snapshot_sha256": "16eb3c1c3007906a0bd7daed12aad9aa514994e12385f2b0138793673f112d7c",
+  "campaign_sha256": "4f083e76a0eab6addef0d26413c9f8670a434eaf338783d3a1d17604f97e7526",
+  "primary_model": "HNC + residual 1/N",
+  "cases": [
+    {
+      "rs": 10,
+      "theta": 4,
+      "N": 74,
+      "P": 80,
+      "holdout_runs": [
+        "rs10_t4_N74_P80_table_s639074"
+      ],
+      "training": [
+        {
+          "rs": 10.0,
+          "theta": 4.0,
+          "N": 14,
+          "P": 80,
+          "energy": -0.9145682922527874,
+          "se": 0.0007267377178575658,
+          "df": 49,
+          "replica_runs": [
+            "rs10_t4_N14_P80_s631080"
+          ],
+          "replica_chi2": 2.3338076446612133e-26,
+          "replica_dof": 0,
+          "replica_p": null,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.014285714285714285,
+            "HNC": 0.01512922782849857,
+            "STLS": 0.015303888795706655,
+            "RPA": 0.01391386308419551
+          }
+        },
+        {
+          "rs": 10.0,
+          "theta": 4.0,
+          "N": 54,
+          "P": 80,
+          "energy": -0.9043285890046878,
+          "se": 0.0005325873774908184,
+          "df": 399,
+          "replica_runs": [
+            "rs10_t4_N54_P80_table_s638080"
+          ],
+          "replica_chi2": 0.0,
+          "replica_dof": 0,
+          "replica_p": null,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.003703703703703704,
+            "HNC": 0.0038155251445597393,
+            "STLS": 0.0038369861873104316,
+            "RPA": 0.003654052949789044
+          }
+        }
+      ],
+      "training_history_sha256": {
+        "rs10_t4_N14_P80_s631080": "4a5b85680779e87ad50b59a291c0e6ec711c25a0553aa79e4186e5583905f0b7",
+        "rs10_t4_N54_P80_table_s638080": "be396d34a97de37c126cc2bda100a8298498e0b3c8f6ebf71244cc145b514cba"
+      },
+      "predictions": {
+        "HNC + residual 1/N": {
+          "reference": "HNC",
+          "residual_exponent": 1.0,
+          "intercept": -0.9008889636626721,
+          "intercept_se": 0.0007626591443860777,
+          "residual_amplitude": 0.02029858933736766,
+          "residual_amplitude_se": 0.017028858311073338,
+          "prediction_weights": [
+            -0.09459459459459468,
+            1.094594594594595
+          ],
+          "predicted_raw": -0.9033868206098041,
+          "predicted_raw_se": 0.0005870066181743985,
+          "training_corrections": [
+            0.013679328590115166,
+            0.003439625342015894
+          ],
+          "target_correction": 0.0024978569471320023
+        },
+        "HNC + residual N^-3/2": {
+          "reference": "HNC",
+          "residual_exponent": 1.5,
+          "intercept": -0.9006764028710211,
+          "intercept_se": 0.0006234609220508446,
+          "residual_amplitude": 0.06481575154821646,
+          "residual_amplitude_se": 0.054375120905965045,
+          "prediction_weights": [
+            -0.05728032521184652,
+            1.0572803252118463
+          ],
+          "predicted_raw": -0.9033467451055379,
+          "predicted_raw_se": 0.0005646307639758991,
+          "training_corrections": [
+            0.013891889381765466,
+            0.003652186133666592
+          ],
+          "target_correction": 0.002670342234516887
+        },
+        "HNC alone": {
+          "reference": "HNC",
+          "residual_exponent": null,
+          "intercept": -0.9001377986220699,
+          "intercept_se": 0.0004295807800565472,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.34940915752419444,
+            0.6505908424758055
+          ],
+          "predicted_raw": -0.9029099608305177,
+          "predicted_raw_se": 0.0004295807800565472,
+          "training_corrections": [
+            0.01512922782849857,
+            0.0038155251445597393
+          ],
+          "target_correction": 0.0027721622084477815
+        },
+        "thermal alone": {
+          "reference": "thermal",
+          "residual_exponent": null,
+          "intercept": -0.9005052799838279,
+          "intercept_se": 0.0004295807800565472,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.34940915752419444,
+            0.6505908424758055
+          ],
+          "predicted_raw": -0.9032079826865306,
+          "predicted_raw_se": 0.0004295807800565472,
+          "training_corrections": [
+            0.014285714285714285,
+            0.003703703703703704
+          ],
+          "target_correction": 0.002702702702702703
+        },
+        "uncorrected": {
+          "reference": "raw",
+          "residual_exponent": null,
+          "intercept": -0.9079064350899039,
+          "intercept_se": 0.0004295807800565472,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.34940915752419444,
+            0.6505908424758055
+          ],
+          "predicted_raw": -0.9079064350899039,
+          "predicted_raw_se": 0.0004295807800565472,
+          "training_corrections": [
+            0.0,
+            0.0
+          ],
+          "target_correction": 0.0
+        },
+        "raw linear in 1/N": {
+          "reference": "raw",
+          "residual_exponent": 1.0,
+          "intercept": -0.9007446928678533,
+          "intercept_se": 0.0007626591443860777,
+          "residual_amplitude": -0.19353039138907496,
+          "residual_amplitude_se": 0.017028858311073338,
+          "prediction_weights": [
+            -0.09459459459459468,
+            1.094594594594595
+          ],
+          "predicted_raw": -0.9033599684271651,
+          "predicted_raw_se": 0.0005870066181743985,
+          "training_corrections": [
+            0.013823599384933926,
+            0.0035838961368347215
+          ],
+          "target_correction": 0.002615275559311824
+        }
+      }
+    },
+    {
+      "rs": 30,
+      "theta": 1,
+      "N": 70,
+      "P": 160,
+      "holdout_runs": [
+        "rs30_t1_N70_P160_table_s639170"
+      ],
+      "training": [
+        {
+          "rs": 30.0,
+          "theta": 1.0,
+          "N": 14,
+          "P": 160,
+          "energy": -1.0304895653004444,
+          "se": 0.00013596751708191507,
+          "df": 49,
+          "replica_runs": [
+            "rs30_t1_N14_P160_s636160"
+          ],
+          "replica_chi2": 0.0,
+          "replica_dof": 0,
+          "replica_p": null,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.0011904761904761906,
+            "HNC": 0.0026389899421686014
+          }
+        },
+        {
+          "rs": 30.0,
+          "theta": 1.0,
+          "N": 34,
+          "P": 160,
+          "energy": -1.0291012667109773,
+          "se": 0.00014688017578059863,
+          "df": 39,
+          "replica_runs": [
+            "rs30_t1_N34_P160_table_s638160"
+          ],
+          "replica_chi2": 0.0,
+          "replica_dof": 0,
+          "replica_p": null,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.0004901960784313725,
+            "HNC": 0.0008416048852366576
+          }
+        }
+      ],
+      "training_history_sha256": {
+        "rs30_t1_N14_P160_s636160": "55d863cf72c513ce8c6dffcd63fd610717a493304bde685bc139b439de92302a",
+        "rs30_t1_N34_P160_table_s638160": "784f55d8478e6971d08b50f93b6ec437a600458a93600c588b50ce00ee09b520"
+      },
+      "predictions": {
+        "HNC + residual 1/N": {
+          "reference": "HNC",
+          "residual_exponent": 1.0,
+          "intercept": -1.028546022352966,
+          "intercept_se": 0.0002672207941789102,
+          "residual_amplitude": 0.009736257925662082,
+          "residual_amplitude_se": 0.004763625247949658,
+          "prediction_weights": [
+            -0.3599999999999997,
+            1.3599999999999999
+          ],
+          "predicted_raw": -1.028767026082701,
+          "predicted_raw_se": 0.00020566674823502065,
+          "training_corrections": [
+            0.0019435429474784528,
+            0.0005552443580113022
+          ],
+          "target_correction": 0.0002210037297348817
+        },
+        "HNC + residual N^-3/2": {
+          "reference": "HNC",
+          "residual_exponent": 1.5,
+          "intercept": -1.0284065692288622,
+          "intercept_se": 0.0002055111536389045,
+          "residual_amplitude": 0.02912474002033088,
+          "residual_amplitude_se": 0.014249760838307536,
+          "prediction_weights": [
+            -0.2375483113276498,
+            1.23754831132765
+          ],
+          "predicted_raw": -1.028716932753947,
+          "predicted_raw_se": 0.00018461859708063624,
+          "training_corrections": [
+            0.0020829960715821644,
+            0.0006946974821151826
+          ],
+          "target_correction": 0.0003103635250847317
+        },
+        "HNC alone": {
+          "reference": "HNC",
+          "residual_exponent": null,
+          "intercept": -1.0280393589238674,
+          "intercept_se": 9.977867194094019e-05,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.5385240515009067,
+            0.46147594849909335
+          ],
+          "predicted_raw": -1.0283994520525404,
+          "predicted_raw_se": 9.977867194094019e-05,
+          "training_corrections": [
+            0.0026389899421686014,
+            0.0008416048852366576
+          ],
+          "target_correction": 0.00036009312867291143
+        },
+        "thermal alone": {
+          "reference": "thermal",
+          "residual_exponent": null,
+          "intercept": -1.0289815851305149,
+          "intercept_se": 9.977867194094019e-05,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.5385240515009067,
+            0.46147594849909335
+          ],
+          "predicted_raw": -1.02921968036861,
+          "predicted_raw_se": 9.977867194094019e-05,
+          "training_corrections": [
+            0.0011904761904761906,
+            0.0004901960784313725
+          ],
+          "target_correction": 0.0002380952380952381
+        },
+        "uncorrected": {
+          "reference": "raw",
+          "residual_exponent": null,
+          "intercept": -1.0298488988920702,
+          "intercept_se": 9.977867194094019e-05,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.5385240515009067,
+            0.46147594849909335
+          ],
+          "predicted_raw": -1.0298488988920702,
+          "predicted_raw_se": 9.977867194094019e-05,
+          "training_corrections": [
+            0.0,
+            0.0
+          ],
+          "target_correction": 0.0
+        },
+        "raw linear in 1/N": {
+          "reference": "raw",
+          "residual_exponent": 1.0,
+          "intercept": -1.0281294576983504,
+          "intercept_se": 0.0002672207941789102,
+          "residual_amplitude": -0.033041506429317524,
+          "residual_amplitude_se": 0.004763625247949658,
+          "prediction_weights": [
+            -0.3599999999999997,
+            1.3599999999999999
+          ],
+          "predicted_raw": -1.0286014792187694,
+          "predicted_raw_se": 0.00020566674823502065,
+          "training_corrections": [
+            0.0023601076020941087,
+            0.000971809012626986
+          ],
+          "target_correction": 0.00047202152041882174
+        }
+      }
+    },
+    {
+      "rs": 30,
+      "theta": 1,
+      "N": 98,
+      "P": 80,
+      "holdout_runs": [
+        "rs30_t1_N98_P80_table_s639098",
+        "rs30_t1_N98_P80_table_s639198"
+      ],
+      "training": [
+        {
+          "rs": 30.0,
+          "theta": 1.0,
+          "N": 14,
+          "P": 80,
+          "energy": -1.030375357801753,
+          "se": 9.099759301276808e-05,
+          "df": 19,
+          "replica_runs": [
+            "rs30_t1_N14_P80_s632014",
+            "rs30_t1_N14_P80_s637014"
+          ],
+          "replica_chi2": 2.2136928805396883,
+          "replica_dof": 1,
+          "replica_p": 0.13679087655530384,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.0011904761904761906,
+            "HNC": 0.0026389899421686014
+          }
+        },
+        {
+          "rs": 30.0,
+          "theta": 1.0,
+          "N": 34,
+          "P": 80,
+          "energy": -1.0290901960889776,
+          "se": 0.00015365907163832475,
+          "df": 39,
+          "replica_runs": [
+            "rs30_t1_N34_P80_s636034"
+          ],
+          "replica_chi2": 0.0,
+          "replica_dof": 0,
+          "replica_p": null,
+          "corrections": {
+            "raw": 0.0,
+            "thermal": 0.0004901960784313725,
+            "HNC": 0.0008416048852366576
+          }
+        }
+      ],
+      "training_history_sha256": {
+        "rs30_t1_N14_P80_s632014": "d9d96615f523c6aafc3c87a3e6808a0da9ef93f53826642ad8c6e80c81edd6c1",
+        "rs30_t1_N14_P80_s637014": "cecb93584a058ce024865f525e854d3c68e5fc1e58d27a0be8854b077703d2dc",
+        "rs30_t1_N34_P80_s636034": "4439172b40c2667dc7bb29cb077be46a19863c8fe88103b0f49b461c0b807d67"
+      },
+      "predictions": {
+        "HNC + residual 1/N": {
+          "reference": "HNC",
+          "residual_exponent": 1.0,
+          "intercept": -1.0286071475446508,
+          "intercept_se": 0.00026887466244577657,
+          "residual_amplitude": 0.012190915590928495,
+          "residual_amplitude_se": 0.00425026102944908,
+          "prediction_weights": [
+            -0.45714285714285696,
+            1.4571428571428573
+          ],
+          "predicted_raw": -1.028726219133006,
+          "predicted_raw_se": 0.00022773475752571083,
+          "training_corrections": [
+            0.0017682102571022803,
+            0.00048304854432699594
+          ],
+          "target_correction": 0.00011907158835520876
+        },
+        "HNC + residual N^-3/2": {
+          "reference": "HNC",
+          "residual_exponent": 1.5,
+          "intercept": -1.0284325361818631,
+          "intercept_se": 0.00021138092097624066,
+          "residual_amplitude": 0.03646752683691757,
+          "residual_amplitude_se": 0.012714099035413491,
+          "prediction_weights": [
+            -0.2857257945029299,
+            1.2857257945029292
+          ],
+          "predicted_raw": -1.0286384153119341,
+          "predicted_raw_se": 0.00019926697756281864,
+          "training_corrections": [
+            0.001942821619889369,
+            0.00065765990711378
+          ],
+          "target_correction": 0.0002058791300709706
+        },
+        "HNC alone": {
+          "reference": "HNC",
+          "residual_exponent": null,
+          "intercept": -1.0278693648719293,
+          "intercept_se": 7.829778276896567e-05,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.7403534730266575,
+            0.2596465269733425
+          ],
+          "predicted_raw": -1.028112833558151,
+          "predicted_raw_se": 7.829778276896567e-05,
+          "training_corrections": [
+            0.0026389899421686014,
+            0.0008416048852366576
+          ],
+          "target_correction": 0.00024346868622182605
+        },
+        "thermal alone": {
+          "reference": "thermal",
+          "residual_exponent": null,
+          "intercept": -1.0290330191349566,
+          "intercept_se": 7.829778276896567e-05,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.7403534730266575,
+            0.2596465269733425
+          ],
+          "predicted_raw": -1.0292030871621676,
+          "predicted_raw_se": 7.829778276896567e-05,
+          "training_corrections": [
+            0.0011904761904761906,
+            0.0004901960784313725
+          ],
+          "target_correction": 0.00017006802721088434
+        },
+        "uncorrected": {
+          "reference": "raw",
+          "residual_exponent": null,
+          "intercept": -1.0300416700264317,
+          "intercept_se": 7.829778276896567e-05,
+          "residual_amplitude": 0.0,
+          "residual_amplitude_se": null,
+          "prediction_weights": [
+            0.7403534730266575,
+            0.2596465269733425
+          ],
+          "predicted_raw": -1.0300416700264317,
+          "predicted_raw_se": 7.829778276896567e-05,
+          "training_corrections": [
+            0.0,
+            0.0
+          ],
+          "target_correction": 0.0
+        },
+        "raw linear in 1/N": {
+          "reference": "raw",
+          "residual_exponent": 1.0,
+          "intercept": -1.028190582890035,
+          "intercept_se": 0.00026887466244577657,
+          "residual_amplitude": -0.030586848764051097,
+          "residual_amplitude_se": 0.00425026102944908,
+          "prediction_weights": [
+            -0.45714285714285696,
+            1.4571428571428573
+          ],
+          "predicted_raw": -1.0285026935917092,
+          "predicted_raw_se": 0.00022773475752571083,
+          "training_corrections": [
+            0.0021847749117179355,
+            0.0008996131989426793
+          ],
+          "target_correction": 0.00031211070167399077
+        }
+      }
+    }
+  ],
+  "chronology": "The residual model was selected after inspecting the first campaign, including N=70 at P=80 for (30,1). The named holdout directories were absent when this record was written. Fits use the two listed smaller cells at the target P and no intervening sizes. The historical holdout results remain in the direct validation report."
+}

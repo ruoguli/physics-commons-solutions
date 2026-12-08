@@ -1,0 +1,42 @@
+[
+  {
+    "run": "rs10_t4_N14_P40_s631014",
+    "equal": true,
+    "history_sha256": "d08f70097e6fce0a41e8e7c460ffff90127d21e779312ed16148cc94f719d965"
+  },
+  {
+    "run": "rs10_t4_N14_P40_table_s633014",
+    "equal": true,
+    "history_sha256": "e73fdd9bd40c21c8666e6bf0b1f632c0527c4c028c9790c910161b66fcf44334"
+  },
+  {
+    "run": "rs10_t4_N14_P80_s631080",
+    "equal": true,
+    "history_sha256": "4a5b85680779e87ad50b59a291c0e6ec711c25a0553aa79e4186e5583905f0b7"
+  },
+  {
+    "run": "rs10_t4_N34_P40_table_s633034",
+    "equal": true,
+    "history_sha256": "2bf4c057b8d16f43f5a0d5cefb2b6c9d480406202cd978aa91b532f51695cd90"
+  },
+  {
+    "run": "rs10_t4_N54_P40_table_s634054",
+    "equal": true,
+    "history_sha256": "6268231dd8736acc7aa9d435c44a03bea51f1758245d18d229b290fa04006710"
+  },
+  {
+    "run": "rs30_t1_N14_P160_s636160",
+    "equal": true,
+    "history_sha256": "55d863cf72c513ce8c6dffcd63fd610717a493304bde685bc139b439de92302a"
+  },
+  {
+    "run": "rs30_t1_N14_P80_s632014",
+    "equal": true,
+    "history_sha256": "d9d96615f523c6aafc3c87a3e6808a0da9ef93f53826642ad8c6e80c81edd6c1"
+  },
+  {
+    "run": "rs30_t1_N34_P80_s636034",
+    "equal": true,
+    "history_sha256": "4439172b40c2667dc7bb29cb077be46a19863c8fe88103b0f49b461c0b807d67"
+  }
+]

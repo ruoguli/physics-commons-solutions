@@ -1,0 +1,12 @@
+{
+  "recorded_unix": 1796545679.5073328,
+  "prediction_record": "prospective_rs10_t4_predictions.json",
+  "prediction_sha256": "f7806c9b82b990df22ee2be8107d130f71024d41ebe3117a429327b75a4789e6",
+  "replacements": [
+    {
+      "original": "rs10_t4_N54_P80_table_s634080",
+      "replacement": "rs10_t4_N54_P80_table_s636080"
+    }
+  ],
+  "reason": "Original process was interrupted. Replacement uses identical physical parameters, new random seed, and unchanged frozen prediction. No replacement HDF5 history has been opened."
+}

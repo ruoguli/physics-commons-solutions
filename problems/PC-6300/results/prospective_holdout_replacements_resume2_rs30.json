@@ -1,0 +1,20 @@
+{
+  "recorded_unix": 1796549912.9470055,
+  "prediction_record": "prospective_rs30_t1_resume_predictions.json",
+  "prediction_sha256": "f480266883f0d30065a555719cf3e6ec9a0fae39f3bd948d887fd91107e1e874",
+  "replacements": [
+    {
+      "original": "rs30_t1_N70_P80_table_s636070",
+      "replacement": "rs30_t1_N70_P80_table_s638070"
+    },
+    {
+      "original": "rs30_t1_N54_P80_s636054",
+      "replacement": "rs30_t1_N54_P80_s638054"
+    },
+    {
+      "original": "rs30_t1_N34_P160_table_s637160",
+      "replacement": "rs30_t1_N34_P160_table_s638160"
+    }
+  ],
+  "reason": "Original process and supervising exec handle definitively absent; incomplete histories are excluded. New seeds and fresh output folders retain the physical parameters and frozen predictions. No replacement history exists at recording."
+}

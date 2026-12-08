@@ -1,0 +1,34 @@
+{
+  "job": {
+    "name": "rs30_t1_N70_P160_table_s639170",
+    "binary": "build/ishtar_table_cached/ISHTAR",
+    "config": {
+      "N_up": 35,
+      "N_down": 35,
+      "n_bead": 160,
+      "seed": 639170,
+      "rs": 30,
+      "theta": 1,
+      "n_equil": 100000,
+      "total_measurements": 200000,
+      "status": 100000,
+      "n_buffer": 1000,
+      "c_bar": 2.5e-11,
+      "canonical_PIMC": true,
+      "write_all": true,
+      "mu": -0.05,
+      "m_max_open_factor": 0.5,
+      "m_max_deform_factor": 0.5,
+      "move_scale": 0.7,
+      "r_index": 20,
+      "k_index": 6,
+      "sk_control": false
+    }
+  },
+  "started": 1796554346.4926946,
+  "status": "complete",
+  "binary": "build/ishtar_table_cached/ISHTAR",
+  "binary_sha256": "ba07761da36ff64647e297230b08d193fac6e4f10f5df048e5cadaba644364ed",
+  "exit_code": 1,
+  "finished": 1796561186.76814
+}

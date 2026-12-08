@@ -1,0 +1,1969 @@
+{
+  "schema_version": 1,
+  "run_count": 26,
+  "measurement_count": 4800000,
+  "analysis_sources": [
+    {
+      "path": "analyze_runs.py",
+      "bytes": 4873,
+      "sha256": "a3a930fb2f385f4f7d74935a699efe3ed5896c321341a75e1ea85fb3b4fe6a4f"
+    },
+    {
+      "path": "chain_diagnostics.py",
+      "bytes": 4064,
+      "sha256": "c0fd8b89fdca1df96522e97f3e52c2f7e0f4b00913ab99f40ad1949b6b0535f6"
+    },
+    {
+      "path": "validate_direct.py",
+      "bytes": 17638,
+      "sha256": "7e33ea6a93dee1786d0bcf616da4f63305ffe211d3cff7d32290037c7c02af14"
+    },
+    {
+      "path": "history_io.py",
+      "bytes": 2322,
+      "sha256": "660303ddf480d4e446fea65f1c02e2cb7ed52e7de3bb21c09cbeebe44d19bf83"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3299,
+      "sha256": "fd5b1ec1381306fe20ca13d4bd4c9d676d98c2df5e281e2a8bf4381f5221cbb0"
+    },
+    {
+      "path": "configs/rs10_t4_N14_P160_table_s640114.cfg",
+      "bytes": 1016,
+      "sha256": "753cb9459429f0ea118dfb466a47a0ae2af3b69c596c54d9412d939bce5e29c4"
+    },
+    {
+      "path": "configs/rs10_t4_N14_P40_s631014.cfg",
+      "bytes": 1009,
+      "sha256": "41fc7e4d7418b242e9ce529a030ac40e90c764d0a3c7be7c4059e9c1e8262cb4"
+    },
+    {
+      "path": "configs/rs10_t4_N14_P40_table_s633014.cfg",
+      "bytes": 1010,
+      "sha256": "84cfc5596b79de2519f971155fa33790511cea3203d02e357e1e3b4231d2d87f"
+    },
+    {
+      "path": "configs/rs10_t4_N14_P80_s631080.cfg",
+      "bytes": 1011,
+      "sha256": "7f78b7586937cfeef0fd48721724d97b55635cf077e9138520c485b66d51b4a6"
+    },
+    {
+      "path": "configs/rs10_t4_N34_P40_table_s633034.cfg",
+      "bytes": 1029,
+      "sha256": "114a8630d76da09a5bdfa68adcd95bcf365d3220c44e14e7b542de15e7fc69cc"
+    },
+    {
+      "path": "configs/rs10_t4_N54_P160_table_s640154.cfg",
+      "bytes": 1032,
+      "sha256": "5acd8be62aa741c3dd2d138a293a15ef88c643c3444692af9d77be51095ec8d1"
+    },
+    {
+      "path": "configs/rs10_t4_N54_P40_table_s634054.cfg",
+      "bytes": 1031,
+      "sha256": "2f177c97521a6b2ff43ff64b6e1f19522c1f0c54d5a6b8ceee498dbcead39edc"
+    },
+    {
+      "path": "configs/rs10_t4_N54_P80_table_s638080.cfg",
+      "bytes": 1031,
+      "sha256": "5c959919958eb5ab092b244805163e238e2e063ee1b48a1b547535035eb55e92"
+    },
+    {
+      "path": "configs/rs10_t4_N74_P80_table_s639074.cfg",
+      "bytes": 1029,
+      "sha256": "f8a54a7fd1d3bb73dbb0812c957bb3f0d677c9ee3d488fe1f30e664c347b73c3"
+    },
+    {
+      "path": "configs/rs30_t1_N14_P160_s636160.cfg",
+      "bytes": 1017,
+      "sha256": "e452a8ecee7c755d4a7a6d2c23a7ffa2001053fc7009b3f916a414bc6cc69d80"
+    },
+    {
+      "path": "configs/rs30_t1_N14_P320_table_s640314.cfg",
+      "bytes": 1018,
+      "sha256": "e192d9d80cd98cc46d2318c7c70d5c0e6b01ea0299ba66c012e5344817f8d05c"
+    },
+    {
+      "path": "configs/rs30_t1_N14_P80_s632014.cfg",
+      "bytes": 1012,
+      "sha256": "4580dfca5ad23e8737bfeb2e9306e0d573cdb2a929d6faa402bbed76e8d0b98b"
+    },
+    {
+      "path": "configs/rs30_t1_N14_P80_s637014.cfg",
+      "bytes": 1013,
+      "sha256": "942856eb0cf12f01bfc02a72f0e87d759f8ee555cd9a39c257252aaacf64359a"
+    },
+    {
+      "path": "configs/rs30_t1_N34_P160_table_s638160.cfg",
+      "bytes": 1033,
+      "sha256": "7eaf03ca75aaa8b021c3a91c55536ff76217712a96625d041500a311325011d2"
+    },
+    {
+      "path": "configs/rs30_t1_N34_P320_table_s640334.cfg",
+      "bytes": 1033,
+      "sha256": "3990f9f140934a808caac68b2de94f3d7918be252db78977477056f6868d669e"
+    },
+    {
+      "path": "configs/rs30_t1_N34_P80_s636034.cfg",
+      "bytes": 1031,
+      "sha256": "b690269263ed2cb448e657ed7d873ace567f4246f4b2367c701f7f260030a6fe"
+    },
+    {
+      "path": "configs/rs30_t1_N54_P80_s638054.cfg",
+      "bytes": 1032,
+      "sha256": "53995a5e9522d09d104ed98605ad5f2ce86e0e16587a033292a82e344eb84c6b"
+    },
+    {
+      "path": "configs/rs30_t1_N70_P160_table_s639170.cfg",
+      "bytes": 1018,
+      "sha256": "c844294834ee7a626ac261398bb6c1a879423916780a87a1428af345005c0af3"
+    },
+    {
+      "path": "configs/rs30_t1_N70_P80_table_s638070.cfg",
+      "bytes": 1015,
+      "sha256": "413d2a775c613c831efcd005e66b2e21ea1395f710eecb3f487d5f25d2aed540"
+    },
+    {
+      "path": "configs/rs30_t1_N98_P80_table_s639098.cfg",
+      "bytes": 1031,
+      "sha256": "14d74b4b64ba86644e1cf4f2c10029f9d3600eaeab3e9215072b17fc4de1a02f"
+    },
+    {
+      "path": "configs/rs30_t1_N98_P80_table_s639198.cfg",
+      "bytes": 1031,
+      "sha256": "59db2639270ae69624bdd8881ce31df7bd291d1f19e868e61930a9ebd85642a7"
+    },
+    {
+      "path": "configs/rs30_t4_N14_P80_table_s640414.cfg",
+      "bytes": 1015,
+      "sha256": "2f12a9c878b5af6c3b105cb74193717f8d31e9e8320798992c21134bc4eec5ba"
+    },
+    {
+      "path": "configs/rs30_t4_N34_P200_table_s640634.cfg",
+      "bytes": 1033,
+      "sha256": "c2a71c650390ac415c07e89d0b12ba39433b7613c94d4b06b80429970b5537bc"
+    },
+    {
+      "path": "configs/rs30_t4_N34_P80_table_s640434.cfg",
+      "bytes": 1032,
+      "sha256": "c9e482c7659d3a609a657f550d1bc4a47df561b831280cc90acf731d41d87329"
+    },
+    {
+      "path": "configs/rs30_t4_N34_P80_table_s640534.cfg",
+      "bytes": 1032,
+      "sha256": "7a68f524ddc6cf88119db702a17c41ae409baa5eb9767b3a1665ad55aa334540"
+    },
+    {
+      "path": "configs/rs30_t4_N54_P80_table_s640454.cfg",
+      "bytes": 1031,
+      "sha256": "c219bb96e56e0fc9b2838cb3c695a5e607b1816996bc4487d45b29ba73d8565c"
+    },
+    {
+      "path": "replay_energy.py",
+      "bytes": 14168,
+      "sha256": "45c2d0aa04136111e0c7a963626d8d41a4002a791ce15be391ed99bdd9fdbf66"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 27,
+      "sha256": "7f25d6435e8b664fe179e4cc57ec7c36b61c9f32ad9c7285a1723e3612b4cd2d"
+    },
+    {
+      "path": "results/blocking_reference.json",
+      "bytes": 50061,
+      "sha256": "c72878cc3262dda745fb80a37de4a8c0460f9f3fa105e2268f09594de7ce3279"
+    },
+    {
+      "path": "results/chain_diagnostics.json",
+      "bytes": 101356,
+      "sha256": "966f89f21155dabd1a616579afc271ca6fe807a36d05c96df414815251d85fbf"
+    },
+    {
+      "path": "results/direct_validation.json",
+      "bytes": 147904,
+      "sha256": "a15ec4a4aa3f121d687bd6f350f7922489f40433925ad10dd9e47385966f8bc3"
+    },
+    {
+      "path": "results/replay_verification.json",
+      "bytes": 200984,
+      "sha256": "1ae735fdc46a15c0f2d7e2cbc91682a2f944cf658eb560d19fa8dc890829f64b"
+    },
+    {
+      "path": "review_manifest.json",
+      "bytes": 61369,
+      "sha256": "1c4b251995846308e8267b6b50f0f94b82c1c90451f942712b0e63a4162d9c72"
+    },
+    {
+      "path": "series/rs10_t4_N14_P160_table_s640114.npz",
+      "bytes": 1512351,
+      "sha256": "cfd9aaf6786e7faab20871d78586ad03106380ffb225044152823b89425344c7"
+    },
+    {
+      "path": "series/rs10_t4_N14_P40_s631014.npz",
+      "bytes": 753703,
+      "sha256": "68a6ffe50914af857f8a6e92b417cd5671cb5825f7b55838c11911d615ca4689"
+    },
+    {
+      "path": "series/rs10_t4_N14_P40_table_s633014.npz",
+      "bytes": 750978,
+      "sha256": "22fdd35c23e80df7ba83ad04cc125c3a7ffae68799ebedb7e2ec54cf37746f94"
+    },
+    {
+      "path": "series/rs10_t4_N14_P80_s631080.npz",
+      "bytes": 751794,
+      "sha256": "73c8fa3bdeb77687830503061cae5b6542cf1115eb7c855585d196eeed81225e"
+    },
+    {
+      "path": "series/rs10_t4_N34_P40_table_s633034.npz",
+      "bytes": 753129,
+      "sha256": "5519445b8168d47c94f65cc62ec1ef6a0c447dc5febd7e7ae3f99c563b1adceb"
+    },
+    {
+      "path": "series/rs10_t4_N54_P160_table_s640154.npz",
+      "bytes": 1518813,
+      "sha256": "909c358eda9a3ade7e5134c86b38be33092fea457463b467544ce813074e44ff"
+    },
+    {
+      "path": "series/rs10_t4_N54_P40_table_s634054.npz",
+      "bytes": 1537024,
+      "sha256": "e524e513e3ba08b0237f2e621573cc6d23f338f9f6c7c630cdf4b5439f7002c3"
+    },
+    {
+      "path": "series/rs10_t4_N54_P80_table_s638080.npz",
+      "bytes": 1526140,
+      "sha256": "e5b0ff853c04e008528fe4fb821e88651e48d36d79dcb2c9dd5caf1faa48b354"
+    },
+    {
+      "path": "series/rs10_t4_N74_P80_table_s639074.npz",
+      "bytes": 1534023,
+      "sha256": "40c90364284afaf5f22d3043d82b8f30b8af81e0f4dbfc31eac2af48cf2240df"
+    },
+    {
+      "path": "series/rs30_t1_N14_P160_s636160.npz",
+      "bytes": 1430980,
+      "sha256": "d4d6b5d3915869319bc36ba2bb3b67b4421a5f749b711cf6dd82c090773c8a47"
+    },
+    {
+      "path": "series/rs30_t1_N14_P320_table_s640314.npz",
+      "bytes": 1435330,
+      "sha256": "69b55f02cbd875fbaed71b1e8ee3ed6158c19d1e3221196ad9a877837172a948"
+    },
+    {
+      "path": "series/rs30_t1_N14_P80_s632014.npz",
+      "bytes": 1431555,
+      "sha256": "f74b7db70e9aec655f788cd254b25dfd32cfb8a82c9082d4b017e182b935be27"
+    },
+    {
+      "path": "series/rs30_t1_N14_P80_s637014.npz",
+      "bytes": 1445374,
+      "sha256": "90a69b21ddb43ce63e6316fb43e2f6930e70c27c3cbc019bcf1521607f8bc105"
+    },
+    {
+      "path": "series/rs30_t1_N34_P160_table_s638160.npz",
+      "bytes": 1378992,
+      "sha256": "4961b48130c4c179efbfee04d357c28fbed4cd939b902fa793c500a475e678b5"
+    },
+    {
+      "path": "series/rs30_t1_N34_P320_table_s640334.npz",
+      "bytes": 1377526,
+      "sha256": "9b137632535883ce34a619166174417bc8b78dfa5ca01a96addf6614a5ea4a27"
+    },
+    {
+      "path": "series/rs30_t1_N34_P80_s636034.npz",
+      "bytes": 1384262,
+      "sha256": "0cc6d7ee0ee6ca8dc611a17ecb06b9ae481756b878681e66085b66839b981e55"
+    },
+    {
+      "path": "series/rs30_t1_N54_P80_s638054.npz",
+      "bytes": 1348081,
+      "sha256": "4d6244693ffdee9c9a666beddb260c20a1cfa5603c98a13199286634541cb42b"
+    },
+    {
+      "path": "series/rs30_t1_N70_P160_table_s639170.npz",
+      "bytes": 1333607,
+      "sha256": "82b95b57abb45c861cc43d3a0ca0f8fe0e9975f6fe2fed4cdafb0e4d4cc8d310"
+    },
+    {
+      "path": "series/rs30_t1_N70_P80_table_s638070.npz",
+      "bytes": 1338261,
+      "sha256": "40a2e17ffdeb82d536832fffe510796a4460a8d65f072c1e0e17dfd47adc3c26"
+    },
+    {
+      "path": "series/rs30_t1_N98_P80_table_s639098.npz",
+      "bytes": 1333661,
+      "sha256": "66649bccc01651825ef7536ef3beecf5b02eaf8683a9d46e0608234056abca0e"
+    },
+    {
+      "path": "series/rs30_t1_N98_P80_table_s639198.npz",
+      "bytes": 1315754,
+      "sha256": "70130854ded3d0fbc1b825a8ade671b5d4c4b0129735f1323d149628258caca1"
+    },
+    {
+      "path": "series/rs30_t4_N14_P80_table_s640414.npz",
+      "bytes": 1396576,
+      "sha256": "58c6980493dc67106f906bbee20d0440ac49006d512a96677c312176b3e23fb2"
+    },
+    {
+      "path": "series/rs30_t4_N34_P200_table_s640634.npz",
+      "bytes": 1384180,
+      "sha256": "964a9a193f40ed888141b0b7f67ab5e21f137bf9b13914659d212243ed53f33d"
+    },
+    {
+      "path": "series/rs30_t4_N34_P80_table_s640434.npz",
+      "bytes": 1368527,
+      "sha256": "23465b6443a2a076312b787cb6c62cc871b9a4950270e70b7faff474cc1304e4"
+    },
+    {
+      "path": "series/rs30_t4_N34_P80_table_s640534.npz",
+      "bytes": 1371185,
+      "sha256": "d50c9073afb63e220b00c3921f6f0d37462e52e1fa1d5c359a174178116d8e72"
+    },
+    {
+      "path": "series/rs30_t4_N54_P80_table_s640454.npz",
+      "bytes": 1357758,
+      "sha256": "7ecb9bdd33716e54d89cd9212ecc95d736cfab83de1353e28d02df98712e5d44"
+    }
+  ],
+  "runs": [
+    {
+      "run": "rs10_t4_N14_P160_table_s640114",
+      "original_hdf5_path": "simulations/rs10_t4_N14_P160_table_s640114/seed640114.h5",
+      "original_hdf5_sha256": "aef0590aed2bbabe775f81b3f53dd8d8e5cbd49607c76ae4c146864b2c89ebd5",
+      "original_hdf5_bytes": 319552680,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N14_P160_table_s640114/seed640114.h5.gz",
+        "bytes": 61538769,
+        "sha256": "b87df89b1a63e486786280b3da6a0db6da30b56bf9096299cfed0381929f27b1"
+      },
+      "config_path": "configs/rs10_t4_N14_P160_table_s640114.cfg",
+      "config_sha256": "753cb9459429f0ea118dfb466a47a0ae2af3b69c596c54d9412d939bce5e29c4",
+      "seed": 640114,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 14,
+      "P": 160,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs10_t4_N14_P160_table_s640114.npz",
+      "npz_bytes": 1512351,
+      "npz_sha256": "cfd9aaf6786e7faab20871d78586ad03106380ffb225044152823b89425344c7",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "bc7d1a421a4cc67905c28eb2f75b7cffbb8ea651fef1672754546be2c5178471"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "83d217b0270e9ead4741c4de911ecd3e869ab62580b36abd0e6770317da1f061"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "6d7c79f4bfb253ac876c7217113e73b0e00c8244259f0dc81f233309f27634e3"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N14_P160_table_s640114/job_state.json",
+          "bytes": 826,
+          "sha256": "ea1e09e733a202d797940bc701bebd1f9daf50f44b1b4ea89826de1b5e417f89"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N14_P160_table_s640114/run.log",
+          "bytes": 70647,
+          "sha256": "9212b015916a832777eccdc0c6ffdd7d30af64782411048b8195b6002d22aceb"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N14_P40_s631014",
+      "original_hdf5_path": "simulations/rs10_t4_N14_P40_s631014/seed631014.h5",
+      "original_hdf5_sha256": "d08f70097e6fce0a41e8e7c460ffff90127d21e779312ed16148cc94f719d965",
+      "original_hdf5_bytes": 410387068,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N14_P40_s631014/seed631014.h5.gz",
+        "bytes": 144990540,
+        "sha256": "d188233b1a8e9c8d49ae38633118c2bba455807a52391fb67151d5c69c5d0eef"
+      },
+      "config_path": "configs/rs10_t4_N14_P40_s631014.cfg",
+      "config_sha256": "41fc7e4d7418b242e9ce529a030ac40e90c764d0a3c7be7c4059e9c1e8262cb4",
+      "seed": 631014,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 14,
+      "P": 40,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 100000,
+      "npz_path": "series/rs10_t4_N14_P40_s631014.npz",
+      "npz_bytes": 753703,
+      "npz_sha256": "68a6ffe50914af857f8a6e92b417cd5671cb5825f7b55838c11911d615ca4689",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "a396609b042af362a95d9112f9160219f469d7ba9aa64d8b755c79c37cc9901e"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "54fc0c7ddf83c7384b829be2b208436dc0d1a90a6b2731ef0f4301c71cd94024"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "0fc83544fbbb7eb053905e04c55302646f93fe6112124d1f7f986d72c44f1f4f"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N14_P40_s631014/job_state.json",
+          "bytes": 560,
+          "sha256": "041b84af2a318bdf8560aece1c814bd2fc299beaa6a961bc0453bee309198bbc"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N14_P40_s631014/run.log",
+          "bytes": 285547,
+          "sha256": "7751b452104e954611168a36f8a0f7aec907378dfae74955ce63faf30ba3aea3"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N14_P40_table_s633014",
+      "original_hdf5_path": "simulations/rs10_t4_N14_P40_table_s633014/seed633014.h5",
+      "original_hdf5_sha256": "e73fdd9bd40c21c8666e6bf0b1f632c0527c4c028c9790c910161b66fcf44334",
+      "original_hdf5_bytes": 410294953,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N14_P40_table_s633014/seed633014.h5.gz",
+        "bytes": 144886358,
+        "sha256": "736c597cd7118501dda7acbd4adc05fbe2aa9711280a07b24af5d2d220a829aa"
+      },
+      "config_path": "configs/rs10_t4_N14_P40_table_s633014.cfg",
+      "config_sha256": "84cfc5596b79de2519f971155fa33790511cea3203d02e357e1e3b4231d2d87f",
+      "seed": 633014,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 14,
+      "P": 40,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 100000,
+      "npz_path": "series/rs10_t4_N14_P40_table_s633014.npz",
+      "npz_bytes": 750978,
+      "npz_sha256": "22fdd35c23e80df7ba83ad04cc125c3a7ffae68799ebedb7e2ec54cf37746f94",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "f4b85c61037be5b3850ff91f0e1639acc8be1df2a68b701d3a809bd2f7d80b04"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "b3ff026a65fc114e8348a90011706e62536b775185230988d97e65a5e571531a"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "9ffcb4e2e6ec81863d519ee3b1c627a5f40e2635fe17a359b8c1ca5301867bf0"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N14_P40_table_s633014/job_state.json",
+          "bytes": 691,
+          "sha256": "c19f68275172bd1e83375c9a95d5741db89fc452ab95f03ce842546deb25e087"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N14_P40_table_s633014/run.log",
+          "bytes": 50961,
+          "sha256": "b94b0a03818694221e2fabb3c42661b8069e04a83d953f1c64e449c5cfcfeaf9"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N14_P80_s631080",
+      "original_hdf5_path": "simulations/rs10_t4_N14_P80_s631080/seed631080.h5",
+      "original_hdf5_sha256": "4a5b85680779e87ad50b59a291c0e6ec711c25a0553aa79e4186e5583905f0b7",
+      "original_hdf5_bytes": 410342473,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N14_P80_s631080/seed631080.h5.gz",
+        "bytes": 144954022,
+        "sha256": "6cf1aee6a8ecfe3ee29f8be0b3a73152623aac444a0006ed1c956b455624e50a"
+      },
+      "config_path": "configs/rs10_t4_N14_P80_s631080.cfg",
+      "config_sha256": "7f78b7586937cfeef0fd48721724d97b55635cf077e9138520c485b66d51b4a6",
+      "seed": 631080,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 14,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 100000,
+      "npz_path": "series/rs10_t4_N14_P80_s631080.npz",
+      "npz_bytes": 751794,
+      "npz_sha256": "73c8fa3bdeb77687830503061cae5b6542cf1115eb7c855585d196eeed81225e",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "20814cd8246855ac699e16f09c59adebaf6de726aecd4b4fff8ab61ef0da9b23"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "4ae15750b15c1450eda900d75f26a38fd8e3f480919f00d9a6197468322e0118"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "7b6d7f3c89f1e631fe418ea3a13c51e2976c356602fefdbefb770dd5272ae483"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N14_P80_s631080/job_state.json",
+          "bytes": 563,
+          "sha256": "28b93372b3d337a87d76022217a89599ebb9bba710ed1b85cd6aaa28601f0d1e"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N14_P80_s631080/run.log",
+          "bytes": 294534,
+          "sha256": "7e0aeb6efead17880df4722c574e7165250d0e078502f4d4e9f2ca87bcc75125"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N34_P40_table_s633034",
+      "original_hdf5_path": "simulations/rs10_t4_N34_P40_table_s633034/seed633034.h5",
+      "original_hdf5_sha256": "2bf4c057b8d16f43f5a0d5cefb2b6c9d480406202cd978aa91b532f51695cd90",
+      "original_hdf5_bytes": 511151974,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N34_P40_table_s633034/seed633034.h5.gz",
+        "bytes": 154635336,
+        "sha256": "45ac668cc3cee0c337a12fa0486f15db4b307bf9ff30ab98fe78fd4344bbea63"
+      },
+      "config_path": "configs/rs10_t4_N34_P40_table_s633034.cfg",
+      "config_sha256": "114a8630d76da09a5bdfa68adcd95bcf365d3220c44e14e7b542de15e7fc69cc",
+      "seed": 633034,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 34,
+      "P": 40,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 100000,
+      "npz_path": "series/rs10_t4_N34_P40_table_s633034.npz",
+      "npz_bytes": 753129,
+      "npz_sha256": "5519445b8168d47c94f65cc62ec1ef6a0c447dc5febd7e7ae3f99c563b1adceb",
+      "datasets": {
+        "fermion_chin_standard_34_estimator_0": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "8a5fb77459cc66ae45cdd053f1d9e57dadb216ff606b2f4a095825fa23503580"
+        },
+        "fermion_chin_standard_34_estimator_2": {
+          "shape": [
+            101000
+          ],
+          "dtype": "<f8",
+          "sha256": "e166c9bba529913c1324016f3c3c62765ae45bcb911cc17d2909068f512fd49c"
+        },
+        "fermion_chin_standard_34_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "feedd900f26bf15fb29a9e5c923b1cfe8ee5b5c4e4f18e8d8344e7ec29d64275"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N34_P40_table_s633034/job_state.json",
+          "bytes": 710,
+          "sha256": "60822c7fc42ff8ce34f793c6a26b81eb7adbf38692aaa16b8ad8f0a906a589bd"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N34_P40_table_s633034/run.log",
+          "bytes": 54793,
+          "sha256": "621eae17c64a74368d447dd4ae2a293005ad2765b4d39d4c4d012f2de364005b"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N54_P160_table_s640154",
+      "original_hdf5_path": "simulations/rs10_t4_N54_P160_table_s640154/seed640154.h5",
+      "original_hdf5_sha256": "82d9e6273df2e097ff3a73ea98d7bd1c7601a774ed4c3ac8968d7dbfc8343be1",
+      "original_hdf5_bytes": 720128324,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N54_P160_table_s640154/seed640154.h5.gz",
+        "bytes": 99137368,
+        "sha256": "6cdc5800164db0391d79ef005834a51f8d29023b7e9f0bc6736d99123c142092"
+      },
+      "config_path": "configs/rs10_t4_N54_P160_table_s640154.cfg",
+      "config_sha256": "5acd8be62aa741c3dd2d138a293a15ef88c643c3444692af9d77be51095ec8d1",
+      "seed": 640154,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 54,
+      "P": 160,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs10_t4_N54_P160_table_s640154.npz",
+      "npz_bytes": 1518813,
+      "npz_sha256": "909c358eda9a3ade7e5134c86b38be33092fea457463b467544ce813074e44ff",
+      "datasets": {
+        "fermion_chin_standard_54_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "f6b38d07110b0a6e8ae22a8b61137bd22b89b52c24ac012c42c90956ed62ec95"
+        },
+        "fermion_chin_standard_54_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "4faaf8198fcb61aa2e60e2fd350148070593d3f8467e2d925a03ee4945908f4f"
+        },
+        "fermion_chin_standard_54_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "cfd579d3f80adb3a183c4c46f524860cb16aaed606fdc0a9fa25e452185b24a8"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N54_P160_table_s640154/job_state.json",
+          "bytes": 843,
+          "sha256": "229db022866d640aac883c024c148ae958ccac41bf474fb36deef61108966428"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N54_P160_table_s640154/run.log",
+          "bytes": 78424,
+          "sha256": "bcbe459110ecb0ea5396e8690fd8ee47de4e0864ff9d40d74db3a7e80b284a66"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N54_P40_table_s634054",
+      "original_hdf5_path": "simulations/rs10_t4_N54_P40_table_s634054/seed634054.h5",
+      "original_hdf5_sha256": "6268231dd8736acc7aa9d435c44a03bea51f1758245d18d229b290fa04006710",
+      "original_hdf5_bytes": 720421672,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N54_P40_table_s634054/seed634054.h5.gz",
+        "bytes": 99609886,
+        "sha256": "662ae1a2d4ad02e4c0140bda717cb7fe3ba495c171e995b5d04f65351614ddca"
+      },
+      "config_path": "configs/rs10_t4_N54_P40_table_s634054.cfg",
+      "config_sha256": "2f177c97521a6b2ff43ff64b6e1f19522c1f0c54d5a6b8ceee498dbcead39edc",
+      "seed": 634054,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 54,
+      "P": 40,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs10_t4_N54_P40_table_s634054.npz",
+      "npz_bytes": 1537024,
+      "npz_sha256": "e524e513e3ba08b0237f2e621573cc6d23f338f9f6c7c630cdf4b5439f7002c3",
+      "datasets": {
+        "fermion_chin_standard_54_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "bdc54dd52639c65dd3694271850955c9b0e02c98c43d0a84301c8514c6bbf146"
+        },
+        "fermion_chin_standard_54_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "25ae1e169eed9cdcf9ab2d9556eb391ba441ca5c21cdcb3243a662d1d9ac58ac"
+        },
+        "fermion_chin_standard_54_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "27e34f4e818b22a63d38aecb0cee33407b48005f5aeeb293f77f9cd097e71d9b"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N54_P40_table_s634054/job_state.json",
+          "bytes": 738,
+          "sha256": "69b829065bcc037b5b8d215158ad0205a9300b95d2ba57ea47aec61d16aa6547"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N54_P40_table_s634054/run.log",
+          "bytes": 76554,
+          "sha256": "13dcb2df36c55d3a1861432e1e34cb100d0637085fdd24a708d77b644bcae0ce"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N54_P80_table_s638080",
+      "original_hdf5_path": "simulations/rs10_t4_N54_P80_table_s638080/seed638080.h5",
+      "original_hdf5_sha256": "be396d34a97de37c126cc2bda100a8298498e0b3c8f6ebf71244cc145b514cba",
+      "original_hdf5_bytes": 720270971,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N54_P80_table_s638080/seed638080.h5.gz",
+        "bytes": 99227897,
+        "sha256": "ba92ccf79e28326fd680bce55443c95df52a70d7ea360ae6f753b1e9a6235e2d"
+      },
+      "config_path": "configs/rs10_t4_N54_P80_table_s638080.cfg",
+      "config_sha256": "5c959919958eb5ab092b244805163e238e2e063ee1b48a1b547535035eb55e92",
+      "seed": 638080,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 54,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs10_t4_N54_P80_table_s638080.npz",
+      "npz_bytes": 1526140,
+      "npz_sha256": "e5b0ff853c04e008528fe4fb821e88651e48d36d79dcb2c9dd5caf1faa48b354",
+      "datasets": {
+        "fermion_chin_standard_54_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "acaf7c310153a7d734e0dcf6137c6b1ea47329bb7fcbb91cf915057166860403"
+        },
+        "fermion_chin_standard_54_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "752a9fa4119d1d3c2fe784785d7fd777eca8ebfdc52243202a1d99f274b7a091"
+        },
+        "fermion_chin_standard_54_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "fca40e2802d6bfab0159451cf05138ded07d65c062c9a303ddaf29ecc4c66ab6"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N54_P80_table_s638080/job_state.json",
+          "bytes": 862,
+          "sha256": "a0b3fd8174a755a8385767032640d7261cef278a71e9f4dc5b2aca172f317a69"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N54_P80_table_s638080/run.log",
+          "bytes": 76639,
+          "sha256": "a7056bc7df0907848288baee5f19351a5a4d65c58cd5eb0df5bb9219dd6762dd"
+        }
+      }
+    },
+    {
+      "run": "rs10_t4_N74_P80_table_s639074",
+      "original_hdf5_path": "simulations/rs10_t4_N74_P80_table_s639074/seed639074.h5",
+      "original_hdf5_sha256": "004041388a334bd13f79bd65d9757d436c2201a6916d296814b9b5c46317482a",
+      "original_hdf5_bytes": 920604070,
+      "original_storage": {
+        "path": "simulations/rs10_t4_N74_P80_table_s639074/seed639074.h5.gz",
+        "bytes": 118392239,
+        "sha256": "34f11ed21520f264ab389771cab9d11c591475672587a1fbcff66f7a63409dc2"
+      },
+      "config_path": "configs/rs10_t4_N74_P80_table_s639074.cfg",
+      "config_sha256": "f8a54a7fd1d3bb73dbb0812c957bb3f0d677c9ee3d488fe1f30e664c347b73c3",
+      "seed": 639074,
+      "rs": 10.0,
+      "theta": 4.0,
+      "N": 74,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs10_t4_N74_P80_table_s639074.npz",
+      "npz_bytes": 1534023,
+      "npz_sha256": "40c90364284afaf5f22d3043d82b8f30b8af81e0f4dbfc31eac2af48cf2240df",
+      "datasets": {
+        "fermion_chin_standard_74_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "bbeb364d0ba735e5141d1c58a930e4684203f8d743a4e6d635d4056751123a61"
+        },
+        "fermion_chin_standard_74_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "6c7629a6fe777719ebdcdd132e5741eb7759fe1dbac60b2c1f1b66f5f58cb9f1"
+        },
+        "fermion_chin_standard_74_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "a6a8d7f5961c321a0cd07fc957623be29261aa5d0bd6f362eb8fc59e2ac1a669"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs10_t4_N74_P80_table_s639074/job_state.json",
+          "bytes": 838,
+          "sha256": "2611b7c31006afd1d5ae642aca4eb6c3ad07995e9bf9dc70795836c29e53c5bd"
+        },
+        "run_log": {
+          "path": "simulations/rs10_t4_N74_P80_table_s639074/run.log",
+          "bytes": 80419,
+          "sha256": "4b2e59bfd6fbd54224b41e5e8c153dc6898afde40096f1a0b230af5d34b739f8"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N14_P160_s636160",
+      "original_hdf5_path": "simulations/rs30_t1_N14_P160_s636160/seed636160.h5",
+      "original_hdf5_sha256": "55d863cf72c513ce8c6dffcd63fd610717a493304bde685bc139b439de92302a",
+      "original_hdf5_bytes": 319404476,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N14_P160_s636160/seed636160.h5.gz",
+        "bytes": 60620602,
+        "sha256": "776c52099797bbf9898e3e067f2a36b0aa2bf68e531f87d58f3621a885d52298"
+      },
+      "config_path": "configs/rs30_t1_N14_P160_s636160.cfg",
+      "config_sha256": "e452a8ecee7c755d4a7a6d2c23a7ffa2001053fc7009b3f916a414bc6cc69d80",
+      "seed": 636160,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 14,
+      "P": 160,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N14_P160_s636160.npz",
+      "npz_bytes": 1430980,
+      "npz_sha256": "d4d6b5d3915869319bc36ba2bb3b67b4421a5f749b711cf6dd82c090773c8a47",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "c57bce444b7cc61579342b3561ff948aac6403d4d94292300e86946686b55518"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "adce2adadba2765342adb4bac3823c182212126632300e211d1c28ce4446fb50"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "411d4c71b30f25500c9fc4a3d1b4bf094ad1d1d3763e1218039d28fa7912335e"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N14_P160_s636160/job_state.json",
+          "bytes": 953,
+          "sha256": "bd8f1d084ac1499dbc4142ff327cd6547c19de1ebceb861acb8adbedad01c897"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N14_P160_s636160/run.log",
+          "bytes": 99398,
+          "sha256": "aa665e058da3d891c3c13e704eea589b90f7e0c8b2bb88432cf0a3fd152ca2a7"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N14_P320_table_s640314",
+      "original_hdf5_path": "simulations/rs30_t1_N14_P320_table_s640314/seed640314.h5",
+      "original_hdf5_sha256": "b9469477b13b10b84f30d53b156254e2270fc95c46908eacec9490b11c1e90de",
+      "original_hdf5_bytes": 320062295,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N14_P320_table_s640314/seed640314.h5.gz",
+        "bytes": 60600737,
+        "sha256": "46f3174fc06ec649d4713b6d2a029270e7598c824c484e4b7d173c1a41b7c218"
+      },
+      "config_path": "configs/rs30_t1_N14_P320_table_s640314.cfg",
+      "config_sha256": "e192d9d80cd98cc46d2318c7c70d5c0e6b01ea0299ba66c012e5344817f8d05c",
+      "seed": 640314,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 14,
+      "P": 320,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N14_P320_table_s640314.npz",
+      "npz_bytes": 1435330,
+      "npz_sha256": "69b55f02cbd875fbaed71b1e8ee3ed6158c19d1e3221196ad9a877837172a948",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "b41dbe4a18e9421de90c810306807bfe8b030504a18420b8548402663af99629"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "2755e736d987841fe81579fd1f84e305133b67e412d0e5289f1f74ff04413a5c"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "a5ede96141e87649487743b74306add81ae5e300b3a3741cfddff14e3d0b8448"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N14_P320_table_s640314/job_state.json",
+          "bytes": 938,
+          "sha256": "c862848dc30f625d371065b8017d2730ca2f1eae99a5841daa57455178fd81fd"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N14_P320_table_s640314/run.log",
+          "bytes": 108662,
+          "sha256": "fe79706fea55e7ea2f5e8590a5b9c25b1c0f3a3bb9b9511c8f2028db702ab376"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N14_P80_s632014",
+      "original_hdf5_path": "simulations/rs30_t1_N14_P80_s632014/seed632014.h5",
+      "original_hdf5_sha256": "d9d96615f523c6aafc3c87a3e6808a0da9ef93f53826642ad8c6e80c81edd6c1",
+      "original_hdf5_bytes": 319392246,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N14_P80_s632014/seed632014.h5.gz",
+        "bytes": 60429706,
+        "sha256": "22cffec11c3983aec4b0b8e2e3f49e37ea47dbb49950f3b42f6274a60b4f03f4"
+      },
+      "config_path": "configs/rs30_t1_N14_P80_s632014.cfg",
+      "config_sha256": "4580dfca5ad23e8737bfeb2e9306e0d573cdb2a929d6faa402bbed76e8d0b98b",
+      "seed": 632014,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 14,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N14_P80_s632014.npz",
+      "npz_bytes": 1431555,
+      "npz_sha256": "f74b7db70e9aec655f788cd254b25dfd32cfb8a82c9082d4b017e182b935be27",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "cfca4a21f2b25651da8608488307d38b2c136f93f12f3df66f925a33be327a66"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "ab574c5d11c932fbe21d166d435af9b49d8e2a250c0d74b0dba063eee83233cc"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "25a77b439ee156352fda6a5f96d053451b01e615ce763a25ae13fbc9083fb97c"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N14_P80_s632014/job_state.json",
+          "bytes": 822,
+          "sha256": "706ab59044398e2c21d0f1945265632bbe42f77d5450052855722a5e4d5c246c"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N14_P80_s632014/run.log",
+          "bytes": 95844,
+          "sha256": "86aa33cff5f84423844b1a0db5a4f597cb63012cf754a7f6a7de3a202dcf769e"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N14_P80_s637014",
+      "original_hdf5_path": "simulations/rs30_t1_N14_P80_s637014/seed637014.h5",
+      "original_hdf5_sha256": "cecb93584a058ce024865f525e854d3c68e5fc1e58d27a0be8854b077703d2dc",
+      "original_hdf5_bytes": 319531099,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N14_P80_s637014/seed637014.h5.gz",
+        "bytes": 60935104,
+        "sha256": "70a5699278d7a6d1f812cbf3973f2a7229675481021ad7d7ec722dfd330ebbc3"
+      },
+      "config_path": "configs/rs30_t1_N14_P80_s637014.cfg",
+      "config_sha256": "942856eb0cf12f01bfc02a72f0e87d759f8ee555cd9a39c257252aaacf64359a",
+      "seed": 637014,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 14,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N14_P80_s637014.npz",
+      "npz_bytes": 1445374,
+      "npz_sha256": "90a69b21ddb43ce63e6316fb43e2f6930e70c27c3cbc019bcf1521607f8bc105",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "623a6c96ea3bdebdf1cc53d3d0410dc7cf13730bad227bd0b1cebe7f8e327311"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "e3a4e2ec4a6520006d0e0d2fa915ba8bf792ffc45ac4721997efe2dc6a8b0590"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "e4d867ced4de34f5aed40cab87b859f7d2041e644801adb3048b3194c1d23858"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N14_P80_s637014/job_state.json",
+          "bytes": 947,
+          "sha256": "ad649367bd7ae46085d595e72b614a3ceeece840277df05c86ea8ebf84ce2d4f"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N14_P80_s637014/run.log",
+          "bytes": 99453,
+          "sha256": "a15bcd30fb2a8af90fbe5a729f730249bb2206f4996c2209adcea063bca68389"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N34_P160_table_s638160",
+      "original_hdf5_path": "simulations/rs30_t1_N34_P160_table_s638160/seed638160.h5",
+      "original_hdf5_sha256": "784f55d8478e6971d08b50f93b6ec437a600458a93600c588b50ce00ee09b520",
+      "original_hdf5_bytes": 519773329,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N34_P160_table_s638160/seed638160.h5.gz",
+        "bytes": 78221088,
+        "sha256": "39f8f2641d397a63e3ce07570bd99b268e6bde0b7af8ed9d0f479233effff660"
+      },
+      "config_path": "configs/rs30_t1_N34_P160_table_s638160.cfg",
+      "config_sha256": "7eaf03ca75aaa8b021c3a91c55536ff76217712a96625d041500a311325011d2",
+      "seed": 638160,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 34,
+      "P": 160,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N34_P160_table_s638160.npz",
+      "npz_bytes": 1378992,
+      "npz_sha256": "4961b48130c4c179efbfee04d357c28fbed4cd939b902fa793c500a475e678b5",
+      "datasets": {
+        "fermion_chin_standard_34_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "eb7fd90687d98f78785ed0246cbf7f4dea4a64450c389e5d437903a291bb7905"
+        },
+        "fermion_chin_standard_34_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "325cb674dbea2bf31bac1465bf103cda198044383f92e3bab0141c85c3777e94"
+        },
+        "fermion_chin_standard_34_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "d3d085fccc9ee205b02d015ac89d27c0aa9a22723fc0fb724f34e6671942b1a7"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N34_P160_table_s638160/job_state.json",
+          "bytes": 975,
+          "sha256": "929bb8535dd1a62520acb4c2916127c7f7aec851bc4ae46a668a6b20d6edc2ea"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N34_P160_table_s638160/run.log",
+          "bytes": 81864,
+          "sha256": "4a3f5d9df7446eed5c500bbc1c8192b4db20bd5b919548063d57152caf49cce2"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N34_P320_table_s640334",
+      "original_hdf5_path": "simulations/rs30_t1_N34_P320_table_s640334/seed640334.h5",
+      "original_hdf5_sha256": "2f123067229caace362e879e2d664e4db7c9017699da24543ffa9bb5117f10f5",
+      "original_hdf5_bytes": 519065824,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N34_P320_table_s640334/seed640334.h5.gz",
+        "bytes": 78252325,
+        "sha256": "0d5fe99170299fd3bc30db336bf8ca0e9d334d18688c74b11c4084d9d9dc865e"
+      },
+      "config_path": "configs/rs30_t1_N34_P320_table_s640334.cfg",
+      "config_sha256": "3990f9f140934a808caac68b2de94f3d7918be252db78977477056f6868d669e",
+      "seed": 640334,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 34,
+      "P": 320,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N34_P320_table_s640334.npz",
+      "npz_bytes": 1377526,
+      "npz_sha256": "9b137632535883ce34a619166174417bc8b78dfa5ca01a96addf6614a5ea4a27",
+      "datasets": {
+        "fermion_chin_standard_34_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "44845513137a03a84e8c7d874e3f926f073fc53f01197d8d7327b7dde8ca50dd"
+        },
+        "fermion_chin_standard_34_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "fe28b0e193014e667b58b644f8913e6375ac6fac3273f0f0eef83b99433c6c51"
+        },
+        "fermion_chin_standard_34_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "7d2d479cc98b995fbbb30213f2c0d8429b1e3098c038c54b505b2d84265fb790"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N34_P320_table_s640334/job_state.json",
+          "bytes": 953,
+          "sha256": "543c64ea8582dd90a3419f140d72eb6210bafe4bb35d378369f9c5c065e4a8ab"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N34_P320_table_s640334/run.log",
+          "bytes": 85516,
+          "sha256": "915666f49184b656a9f83a302616a5668a84e8815af943bb3d960f74dd7e7881"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N34_P80_s636034",
+      "original_hdf5_path": "simulations/rs30_t1_N34_P80_s636034/seed636034.h5",
+      "original_hdf5_sha256": "4439172b40c2667dc7bb29cb077be46a19863c8fe88103b0f49b461c0b807d67",
+      "original_hdf5_bytes": 519905821,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N34_P80_s636034/seed636034.h5.gz",
+        "bytes": 78413756,
+        "sha256": "15db50f7214700cac512a00e59333d3c85b7e915a7d1f137e48c7e4004daf4c9"
+      },
+      "config_path": "configs/rs30_t1_N34_P80_s636034.cfg",
+      "config_sha256": "b690269263ed2cb448e657ed7d873ace567f4246f4b2367c701f7f260030a6fe",
+      "seed": 636034,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 34,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N34_P80_s636034.npz",
+      "npz_bytes": 1384262,
+      "npz_sha256": "0cc6d7ee0ee6ca8dc611a17ecb06b9ae481756b878681e66085b66839b981e55",
+      "datasets": {
+        "fermion_chin_standard_34_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "6f9e890d92e06fb3ac0aa8b21a2adbc7aa4d69608fad4ee5ab5762ed000eb2db"
+        },
+        "fermion_chin_standard_34_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "51624bcba9b4be76e90cf4961cc76d26d8823df2240e2bbcf6201195eebc3045"
+        },
+        "fermion_chin_standard_34_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "4a000b7e4f8a988e874dc0dfa372d22f00988b8b6afda387a598bc9733742241"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N34_P80_s636034/job_state.json",
+          "bytes": 965,
+          "sha256": "80b3501226c16dfb32b671cd7052014c4ba69745850712d85dff7848cd7b5edd"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N34_P80_s636034/run.log",
+          "bytes": 87188,
+          "sha256": "0549201cddfdc1cd72c61a123e6a2e8016bb0e739588ff70db63ce8c210e2243"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N54_P80_s638054",
+      "original_hdf5_path": "simulations/rs30_t1_N54_P80_s638054/seed638054.h5",
+      "original_hdf5_sha256": "78740f7bf23a9ca739b9cddf67e5acce39fc5daf814b88f0bce6d02899bef907",
+      "original_hdf5_bytes": 719231072,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N54_P80_s638054/seed638054.h5.gz",
+        "bytes": 95815215,
+        "sha256": "0041afc7386a4c7f33b224fb5a13464cf22bbd8901238943d37ffc43b1c824e4"
+      },
+      "config_path": "configs/rs30_t1_N54_P80_s638054.cfg",
+      "config_sha256": "53995a5e9522d09d104ed98605ad5f2ce86e0e16587a033292a82e344eb84c6b",
+      "seed": 638054,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 54,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N54_P80_s638054.npz",
+      "npz_bytes": 1348081,
+      "npz_sha256": "4d6244693ffdee9c9a666beddb260c20a1cfa5603c98a13199286634541cb42b",
+      "datasets": {
+        "fermion_chin_standard_54_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "d2c4653a75ee9a9e70dfc37e5cfd9c9fb601b9d20d9000c39aff04baa66c3077"
+        },
+        "fermion_chin_standard_54_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "0b890bf4a61e2d50f70ef01fabdd580f2cab8a30c23c8961c50c686ee8cc25ba"
+        },
+        "fermion_chin_standard_54_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "ff950b1aa3c7f5928f038f20ccc6d7fb880c8ffeaebfbaedce0be014baedc7dc"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N54_P80_s638054/job_state.json",
+          "bytes": 966,
+          "sha256": "4fa7645ef95ab8fda98f687a9caab7bd01454b61fe6d982d785e0ca1e640b9ae"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N54_P80_s638054/run.log",
+          "bytes": 83742,
+          "sha256": "9b1ac9e27a18cef530e807749c83a5eb559ac68c299b9793216f8df096956b4b"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N70_P160_table_s639170",
+      "original_hdf5_path": "simulations/rs30_t1_N70_P160_table_s639170/seed639170.h5",
+      "original_hdf5_sha256": "ffea39d4f79e670ac96a4d354419199e9c9b8710b08e0651f8179b80d7594c77",
+      "original_hdf5_bytes": 879845199,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N70_P160_table_s639170/seed639170.h5.gz",
+        "bytes": 110785497,
+        "sha256": "a61488546622ab2d508d2496f0c2bc06dd8e905350e7e11e14629ddd48903ace"
+      },
+      "config_path": "configs/rs30_t1_N70_P160_table_s639170.cfg",
+      "config_sha256": "c844294834ee7a626ac261398bb6c1a879423916780a87a1428af345005c0af3",
+      "seed": 639170,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 70,
+      "P": 160,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N70_P160_table_s639170.npz",
+      "npz_bytes": 1333607,
+      "npz_sha256": "82b95b57abb45c861cc43d3a0ca0f8fe0e9975f6fe2fed4cdafb0e4d4cc8d310",
+      "datasets": {
+        "fermion_chin_standard_70_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "cbbd31b46c56df99af4bdde54a16cff93f3381de155ee0c177a17f40ee7232ff"
+        },
+        "fermion_chin_standard_70_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "d2d5dfc56cd5aadfb81ddaa798de4bca98e416282ce563b43c305efe4114e024"
+        },
+        "fermion_chin_standard_70_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "9f25a3638963db8e6bca02a32473f155c050856ef7e7d7e5dd93ef874ec54f70"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N70_P160_table_s639170/job_state.json",
+          "bytes": 936,
+          "sha256": "63e39f7ad9401eab031a5905f3ccd399495b47b3e7168f984cd13fa9a0f67e1a"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N70_P160_table_s639170/run.log",
+          "bytes": 90506,
+          "sha256": "af78e45796db86ef7b39933b9bcba80c7b670cc625e09bdba815faa5c75361ee"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N70_P80_table_s638070",
+      "original_hdf5_path": "simulations/rs30_t1_N70_P80_table_s638070/seed638070.h5",
+      "original_hdf5_sha256": "ff988cdc68d19891a835724a96038af0aa301257464c4381dafd314a0dcd5b7f",
+      "original_hdf5_bytes": 880589614,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N70_P80_table_s638070/seed638070.h5.gz",
+        "bytes": 110732783,
+        "sha256": "7953faa9141d1dd3b5517c439137d7f6793659e3f74a4e4c206b7e1c21cc9228"
+      },
+      "config_path": "configs/rs30_t1_N70_P80_table_s638070.cfg",
+      "config_sha256": "413d2a775c613c831efcd005e66b2e21ea1395f710eecb3f487d5f25d2aed540",
+      "seed": 638070,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 70,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N70_P80_table_s638070.npz",
+      "npz_bytes": 1338261,
+      "npz_sha256": "40a2e17ffdeb82d536832fffe510796a4460a8d65f072c1e0e17dfd47adc3c26",
+      "datasets": {
+        "fermion_chin_standard_70_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "7579fa7594f6d9ef2ee8aec7506416b2189fa3c90db5acb48ebf48c0ef76c93d"
+        },
+        "fermion_chin_standard_70_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "efc67814db30e38c0f4dad3cc74274e0bd7c85202181f06fdeb5ade7ef19bfae"
+        },
+        "fermion_chin_standard_70_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "b3fcb7174a379632741cc46b501eae790c5f1c52d089661254c7e45b46d480e2"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N70_P80_table_s638070/job_state.json",
+          "bytes": 956,
+          "sha256": "8a67b17ca1f389479baa5bc6dc756e45dff46af7a2400a6acab1a2a13fbd0af9"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N70_P80_table_s638070/run.log",
+          "bytes": 86805,
+          "sha256": "cdabb54699669466c0fe915a004006e2bf80d442f59d24bb966e48cdd645ae73"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N98_P80_table_s639098",
+      "original_hdf5_path": "simulations/rs30_t1_N98_P80_table_s639098/seed639098.h5",
+      "original_hdf5_sha256": "6511699ff360737005727841249a09f697910d863d3a861643669b9064d9c161",
+      "original_hdf5_bytes": 1159404507,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N98_P80_table_s639098/seed639098.h5.gz",
+        "bytes": 136377762,
+        "sha256": "22dbe6e1579676e441cceec2be7b9b181544e25c2bbc4f3b1bdcc85f17675ca4"
+      },
+      "config_path": "configs/rs30_t1_N98_P80_table_s639098.cfg",
+      "config_sha256": "14d74b4b64ba86644e1cf4f2c10029f9d3600eaeab3e9215072b17fc4de1a02f",
+      "seed": 639098,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 98,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N98_P80_table_s639098.npz",
+      "npz_bytes": 1333661,
+      "npz_sha256": "66649bccc01651825ef7536ef3beecf5b02eaf8683a9d46e0608234056abca0e",
+      "datasets": {
+        "fermion_chin_standard_98_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "960400ca642b0164899185e4bbd7b5f8dd036acdbbc94e4420467721c15fc4d4"
+        },
+        "fermion_chin_standard_98_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "d98382e46475f9cb450831798583807a846f1f45845e1acfb28292ead7bc6f95"
+        },
+        "fermion_chin_standard_98_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "c4531a77f42896aaccadbf743dbcc30c6b3faa36bac10fb02a8686b402d08ff1"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N98_P80_table_s639098/job_state.json",
+          "bytes": 950,
+          "sha256": "f2590ba06bbad1f7979b0bf67f47d1eb7dadae43d607027d6c225b9467b4021c"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N98_P80_table_s639098/run.log",
+          "bytes": 92249,
+          "sha256": "d60115834529def70e0530e49b07b273afcbd8ba957a2acff2b3ba76a127115c"
+        }
+      }
+    },
+    {
+      "run": "rs30_t1_N98_P80_table_s639198",
+      "original_hdf5_path": "simulations/rs30_t1_N98_P80_table_s639198/seed639198.h5",
+      "original_hdf5_sha256": "e0a3052a0f9308b445bbe14380b62e2fe5dab3cbefca2abeb57970eac67624bd",
+      "original_hdf5_bytes": 1159732073,
+      "original_storage": {
+        "path": "simulations/rs30_t1_N98_P80_table_s639198/seed639198.h5.gz",
+        "bytes": 135726924,
+        "sha256": "07bc4e34775181ad6b233815aba15a4886d04738b55d09af0e892f7d7269eb14"
+      },
+      "config_path": "configs/rs30_t1_N98_P80_table_s639198.cfg",
+      "config_sha256": "59db2639270ae69624bdd8881ce31df7bd291d1f19e868e61930a9ebd85642a7",
+      "seed": 639198,
+      "rs": 30.0,
+      "theta": 1.0,
+      "N": 98,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t1_N98_P80_table_s639198.npz",
+      "npz_bytes": 1315754,
+      "npz_sha256": "70130854ded3d0fbc1b825a8ade671b5d4c4b0129735f1323d149628258caca1",
+      "datasets": {
+        "fermion_chin_standard_98_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "8bf9963092661fd76c3c04ba61db85ba1ca2ce37896e4838ae7139dd11d80189"
+        },
+        "fermion_chin_standard_98_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "63ddf548f6de4d853a352628969f4959feac283aacc148f8b084ead02f6fd614"
+        },
+        "fermion_chin_standard_98_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "c0fe37686121a58cae0c3e8097c3a0a809c1dffb458d3402ff7e5ff6d4aa08db"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t1_N98_P80_table_s639198/job_state.json",
+          "bytes": 950,
+          "sha256": "e2dac2b1ce1c339f11f6c97259bdb3647908880ce2b9e29911cd0844dd531449"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t1_N98_P80_table_s639198/run.log",
+          "bytes": 88612,
+          "sha256": "83227e58200a599dedf1f0791b98e13ace5c3c3d0583bef420010cb5df58fdc8"
+        }
+      }
+    },
+    {
+      "run": "rs30_t4_N14_P80_table_s640414",
+      "original_hdf5_path": "simulations/rs30_t4_N14_P80_table_s640414/seed640414.h5",
+      "original_hdf5_sha256": "54ff76ee1ba39e7551f8eb60d68793d3e72b9d26bd46780c182f63caee93d44c",
+      "original_hdf5_bytes": 316753226,
+      "original_storage": {
+        "path": "simulations/rs30_t4_N14_P80_table_s640414/seed640414.h5.gz",
+        "bytes": 57314332,
+        "sha256": "084da7a4330147d2fc7a1dafefa1328b2021bf09e018adf548807ce534393118"
+      },
+      "config_path": "configs/rs30_t4_N14_P80_table_s640414.cfg",
+      "config_sha256": "2f12a9c878b5af6c3b105cb74193717f8d31e9e8320798992c21134bc4eec5ba",
+      "seed": 640414,
+      "rs": 30.0,
+      "theta": 4.0,
+      "N": 14,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t4_N14_P80_table_s640414.npz",
+      "npz_bytes": 1396576,
+      "npz_sha256": "58c6980493dc67106f906bbee20d0440ac49006d512a96677c312176b3e23fb2",
+      "datasets": {
+        "fermion_chin_standard_14_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "b90266aa10f0ae50328d7ba433a264e97ec5d0adc29fa616954be23369c21b3c"
+        },
+        "fermion_chin_standard_14_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "da9de6eb567a00c6f8a2b01df5a2695396ce37bb1dc0c6d59e46beb70dbf0fb8"
+        },
+        "fermion_chin_standard_14_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "5eb591865383a83a180d71e5373106dcd24587daa10c6df3d4e608c9470a1b5e"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t4_N14_P80_table_s640414/job_state.json",
+          "bytes": 843,
+          "sha256": "49cbfef5a51792f485ed0182082bb5a1a23946b62ea73b86cb31c807e48b493f"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t4_N14_P80_table_s640414/run.log",
+          "bytes": 81591,
+          "sha256": "74d1faf78fc4f323cd71713a6a0d0c41bbf844f71a6a582db8b481576ddf0bf3"
+        }
+      }
+    },
+    {
+      "run": "rs30_t4_N34_P200_table_s640634",
+      "original_hdf5_path": "simulations/rs30_t4_N34_P200_table_s640634/seed640634.h5",
+      "original_hdf5_sha256": "07ebf9bc899ada603fc1561814155ab4b3a29689e439ac3a4117d3cd46cfdd81",
+      "original_hdf5_bytes": 517391806,
+      "original_storage": {
+        "path": "simulations/rs30_t4_N34_P200_table_s640634/seed640634.h5.gz",
+        "bytes": 76115421,
+        "sha256": "07a5bd8717986657803e9d5ff93884223387a87e4cc3cfc057857ed85f976412"
+      },
+      "config_path": "configs/rs30_t4_N34_P200_table_s640634.cfg",
+      "config_sha256": "c2a71c650390ac415c07e89d0b12ba39433b7613c94d4b06b80429970b5537bc",
+      "seed": 640634,
+      "rs": 30.0,
+      "theta": 4.0,
+      "N": 34,
+      "P": 200,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t4_N34_P200_table_s640634.npz",
+      "npz_bytes": 1384180,
+      "npz_sha256": "964a9a193f40ed888141b0b7f67ab5e21f137bf9b13914659d212243ed53f33d",
+      "datasets": {
+        "fermion_chin_standard_34_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "41aa0068f5e7a4027dcc41687ef5f4ec47f1f40f6a4497c0bf9ff1751ba73a1f"
+        },
+        "fermion_chin_standard_34_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "dc8948fffff9b301d6bfb84162ccae77b9c807d37362b09b6a804404b8f0d0f1"
+        },
+        "fermion_chin_standard_34_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "b01ff107089730e7f895fb361add8aa77a08edb4c58bbae109e80ed4c9fb6c75"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t4_N34_P200_table_s640634/job_state.json",
+          "bytes": 862,
+          "sha256": "1b1f471caae86acc64f9501c425375fcd78b8ec488cf087068d510203b226c28"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t4_N34_P200_table_s640634/run.log",
+          "bytes": 83785,
+          "sha256": "647de84a439a4cebaf70d010c5bbcae7bfd8976db033c87c8c0db7137407057e"
+        }
+      }
+    },
+    {
+      "run": "rs30_t4_N34_P80_table_s640434",
+      "original_hdf5_path": "simulations/rs30_t4_N34_P80_table_s640434/seed640434.h5",
+      "original_hdf5_sha256": "1f8369bad6275c4a2d435531ebb539f604a3901c3dde9abd151f2c991f98244b",
+      "original_hdf5_bytes": 517123198,
+      "original_storage": {
+        "path": "simulations/rs30_t4_N34_P80_table_s640434/seed640434.h5.gz",
+        "bytes": 75645086,
+        "sha256": "80a71fb2c5e8244cf3c2b0bfe975aa588e95cdb51dd822c90841d2af45d78071"
+      },
+      "config_path": "configs/rs30_t4_N34_P80_table_s640434.cfg",
+      "config_sha256": "c9e482c7659d3a609a657f550d1bc4a47df561b831280cc90acf731d41d87329",
+      "seed": 640434,
+      "rs": 30.0,
+      "theta": 4.0,
+      "N": 34,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t4_N34_P80_table_s640434.npz",
+      "npz_bytes": 1368527,
+      "npz_sha256": "23465b6443a2a076312b787cb6c62cc871b9a4950270e70b7faff474cc1304e4",
+      "datasets": {
+        "fermion_chin_standard_34_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "7cabd4a5f0d15a5779fce857b3862ce850e7211654d38be01d1f2a3fa1445f67"
+        },
+        "fermion_chin_standard_34_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "4be826c46b1158d16dd5dc2fd3aac2a93fda838a07c983fbd14ee2d99bde5eac"
+        },
+        "fermion_chin_standard_34_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "ac413026a1504872b15954ed3d9c0d20343e78a215e092cb03d3f39734525fb3"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t4_N34_P80_table_s640434/job_state.json",
+          "bytes": 860,
+          "sha256": "17676fc4c70424e2708d83785f48602574e89d1f0a581d9f71a09a05baf81cfe"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t4_N34_P80_table_s640434/run.log",
+          "bytes": 81938,
+          "sha256": "768ca132246b6fde7f4a7efb61adc5bd4a09c0ea7e5055c97e8453ef876a5a39"
+        }
+      }
+    },
+    {
+      "run": "rs30_t4_N34_P80_table_s640534",
+      "original_hdf5_path": "simulations/rs30_t4_N34_P80_table_s640534/seed640534.h5",
+      "original_hdf5_sha256": "9755c648e447c4cf66e936032bf9e274a9e23a555496f3c6ceea42dd0eeb38d0",
+      "original_hdf5_bytes": 517081719,
+      "original_storage": {
+        "path": "simulations/rs30_t4_N34_P80_table_s640534/seed640534.h5.gz",
+        "bytes": 75744988,
+        "sha256": "408e409437fc83a1324a56f488df7314cc97c7d0d2a09be5af7f9814730a1852"
+      },
+      "config_path": "configs/rs30_t4_N34_P80_table_s640534.cfg",
+      "config_sha256": "7a68f524ddc6cf88119db702a17c41ae409baa5eb9767b3a1665ad55aa334540",
+      "seed": 640534,
+      "rs": 30.0,
+      "theta": 4.0,
+      "N": 34,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t4_N34_P80_table_s640534.npz",
+      "npz_bytes": 1371185,
+      "npz_sha256": "d50c9073afb63e220b00c3921f6f0d37462e52e1fa1d5c359a174178116d8e72",
+      "datasets": {
+        "fermion_chin_standard_34_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "c003b6cfa04b6077e6aa0c92294997cad4924df5258217c5e989e22c87baa897"
+        },
+        "fermion_chin_standard_34_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "e5552f4ba062b523a009980793ba0e648120b439124237b161394188539d1c0c"
+        },
+        "fermion_chin_standard_34_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "8349372249481a259557414cdf4db7fbd241fd1feabf7599925540b042fdb3a3"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t4_N34_P80_table_s640534/job_state.json",
+          "bytes": 859,
+          "sha256": "75708c6faad6db49d77ff1d77ee3b98216e0398eb149591d09fbc2d5dd5177e5"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t4_N34_P80_table_s640534/run.log",
+          "bytes": 81921,
+          "sha256": "72511ac029e8fb267ccb03a3e24edafb8a3cf35f88b316c810dccde25eadce9d"
+        }
+      }
+    },
+    {
+      "run": "rs30_t4_N54_P80_table_s640454",
+      "original_hdf5_path": "simulations/rs30_t4_N54_P80_table_s640454/seed640454.h5",
+      "original_hdf5_sha256": "e9b5f1dcb8893c83b6a5fcdce47091acec4db3f490560fb8a2bd9bd7cd6869b0",
+      "original_hdf5_bytes": 717442456,
+      "original_storage": {
+        "path": "simulations/rs30_t4_N54_P80_table_s640454/seed640454.h5.gz",
+        "bytes": 94238471,
+        "sha256": "8940020f4423300f9074c1d2e05b0cb060bbc905ba2f3963b70496c7d4b673b3"
+      },
+      "config_path": "configs/rs30_t4_N54_P80_table_s640454.cfg",
+      "config_sha256": "c219bb96e56e0fc9b2838cb3c695a5e607b1816996bc4487d45b29ba73d8565c",
+      "seed": 640454,
+      "rs": 30.0,
+      "theta": 4.0,
+      "N": 54,
+      "P": 80,
+      "n_buffer": 1000,
+      "binning_level": 1,
+      "measurement_count": 200000,
+      "npz_path": "series/rs30_t4_N54_P80_table_s640454.npz",
+      "npz_bytes": 1357758,
+      "npz_sha256": "7ecb9bdd33716e54d89cd9212ecc95d736cfab83de1353e28d02df98712e5d44",
+      "datasets": {
+        "fermion_chin_standard_54_estimator_0": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "e955dd02af1d2c5c18f2d92cd57e11ce88b622bcc4e8f7297c8c99264729e957"
+        },
+        "fermion_chin_standard_54_estimator_2": {
+          "shape": [
+            201000
+          ],
+          "dtype": "<f8",
+          "sha256": "94a12ea5abc2edd7c3a17c117173c98b29e73048d773d3415c4a4b817ab0c9cd"
+        },
+        "fermion_chin_standard_54_accumulate": {
+          "shape": [
+            6
+          ],
+          "dtype": "<f8",
+          "sha256": "39205d3fa28458cb6842abbced0474ba473a5e84c90c3a1735f73a2981f05e2f"
+        }
+      },
+      "other_sectors": {},
+      "completion": {
+        "status": "complete",
+        "driver_exit_code": 1,
+        "success_marker_present": true,
+        "job_state": {
+          "path": "simulations/rs30_t4_N54_P80_table_s640454/job_state.json",
+          "bytes": 859,
+          "sha256": "358452c9718a67b6dae7cf1886827d6ccb96cec048e40627b588a636f7f445ff"
+        },
+        "run_log": {
+          "path": "simulations/rs30_t4_N54_P80_table_s640454/run.log",
+          "bytes": 85757,
+          "sha256": "acfd9c2017d4d04c391964cc0fcb5223be227939d9c065f6b92b60a2f5a78be8"
+        }
+      }
+    }
+  ]
+}
