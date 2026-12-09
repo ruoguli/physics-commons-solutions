@@ -127,8 +127,15 @@
         "default_wrapper_pass_verified": false
       },
       "public_review": {
-        "status": "under_review",
-        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/262"
+        "status": "accepted",
+        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/262",
+        "verification_status": "Machine-verified",
+        "decision_date": "2026-12-08",
+        "decision_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/262#issuecomment-7529319288",
+        "hosted_checker_attempt": 2,
+        "hosted_checker_elapsed_seconds": 700,
+        "hosted_checker_verdict_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/262#issuecomment-7523622404",
+        "expert_evaluation": "pending"
       },
       "paper_files": {
         "pdf": "PC-6117/paper/PC-6117_four_cycle_connectivity.pdf",

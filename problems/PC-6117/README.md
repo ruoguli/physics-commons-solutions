@@ -19,9 +19,13 @@ The local run of the registered checker accepted the standalone Lean 4.35.0 proo
 against the registered challenge and replayed the proof in the Lean kernel.
 [Checker output](check_output.txt)
 
-The hosted checker timed out after 900 seconds. A maintainer will rerun it
-with a longer time limit. [Issue #262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262) ·
-[Hosted checker report](https://github.com/OpenRSI-Foundation/physics-commons/issues/262#issuecomment-7454457121)
+The first hosted checker attempt timed out after 900 seconds. On its second
+run, the hosted checker accepted the registered theorem in 700 seconds
+(valid=true, level A, milestone L4, score 1). PC-6117 was accepted as
+**Machine-verified**; evaluation by a field expert is pending. [Issue #262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262) ·
+[first attempt](https://github.com/OpenRSI-Foundation/physics-commons/issues/262#issuecomment-7454457121) ·
+[successful rerun](https://github.com/OpenRSI-Foundation/physics-commons/issues/262#issuecomment-7523622404) ·
+[acceptance decision](https://github.com/OpenRSI-Foundation/physics-commons/issues/262#issuecomment-7529319288)
 
 The accepted `submission/Solution.lean` has SHA-256
 `ecd4b7355043d2ddb48bcd37ba6eb4c722ce4c00d8cf04d992db51a29a8e4c3e`.
