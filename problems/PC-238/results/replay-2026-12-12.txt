@@ -1,0 +1,1 @@
+{"valid": true, "level": "A", "milestone": "L4", "score": 1, "message": "accepted 1/1: ['ginibre_permanent_fourth_moment']; time all:319s"}

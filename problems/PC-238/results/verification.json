@@ -1,0 +1,59 @@
+{
+  "problem": "PC-000238",
+  "theorem": "ginibre_permanent_fourth_moment",
+  "proof": {
+    "path": "submission/Solution.lean",
+    "bytes": 78437,
+    "sha256": "240331548a5975211840b3509bdc5f347e1332eef3ef5cc3a180984e30a76747"
+  },
+  "registered_verifier": {
+    "dataset_revision": "dae5be249ad02623ba54ac2201d97532e498ae38",
+    "package": "https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/dae5be249ad02623ba54ac2201d97532e498ae38/tasks/PC-000238",
+    "matched_git_blobs": {
+      "tests/verifier/check.py": "6717703de5b70d9bfe2130b0ebccd00ea970cc9c",
+      "tests/verifier/problem.yaml": "1e5ce4eedecf7960520ebd7dfd27deba55de3fa5",
+      "tests/verifier/statement.md": "bb8db5fa34cb4e1b4c796bb93908156c3d13f0e8",
+      "tests/verifier/lean/Challenge.lean": "308a71e0a28c8707a6441474e510a245d8202aa6",
+      "tests/verifier/lean/lake-manifest.json": "7af55f0f4e620d768b6d25ebf14efb7f23862f01",
+      "tests/verifier/lean/lakefile.toml": "71e58cef20196b2c7a23c87310a70e072fb5c2e8",
+      "tests/verifier/lean/lean-toolchain": "d87704efd3de81b2ecd0f3ba0a7f033001da5b36"
+    },
+    "checker_sha256": "449a9e6b3c9fd153ecf39f1729fd296f253e86704ad2f2ac1a3d4eb730149d81",
+    "challenge_sha256": "d69fd3daec21fdfd4c0d855ee7b6a83fd03755d6516629ada6896279f8b2883d",
+    "problem_yaml_timeout_seconds": 300,
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  },
+  "local_environment": {
+    "architecture": "x86_64-unknown-linux-gnu",
+    "lean_version": "4.35.0",
+    "lean_revision": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "physlib_revision": "4a0b4acf65e13854b5c99a167749d295f849c958"
+  },
+  "runs": [
+    {
+      "date": "2026-12-11",
+      "context": "original server run supplied with the proof",
+      "verdict": "check_output.txt",
+      "verdict_sha256": "afed9095706331054fb9898ff1e00615d48b5eeab8304dd797d57cf9d2a6fb6a",
+      "reported_comparator_seconds": 197
+    },
+    {
+      "date": "2026-12-12",
+      "context": "local replay at the default checker timeout",
+      "verdict": "results/replay-2026-12-12.txt",
+      "verdict_sha256": "cf5d685fd1b6d5a680eeddd512ab8415eaea6a40906d8483a5cec3969d1defae",
+      "reported_comparator_seconds": 319,
+      "wall_seconds": 318.91
+    },
+    {
+      "date": "2026-12-12",
+      "context": "local replay with LEAN_CHECK_TIMEOUT=300",
+      "verdict": "results/replay-300s-2026-12-12.txt",
+      "verdict_sha256": "9b73ae3cd1a5e30d691a668c87243206614d0368926605b788388450b5eef2d4",
+      "reported_comparator_seconds": 254,
+      "wall_seconds": 253.85,
+      "comparator_timeout_seconds": 300
+    }
+  ]
+}

@@ -16,6 +16,7 @@
 | [PC-6117](problems/PC-6117/) | 三角晶格平行四边形的四边环翻转连通性，最小整数门槛为 17 个顶点 | [PDF](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.pdf) · [TeX](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.tex) · [MD](problems/PC-6117/manuscript.md) | 原始检查器在延长本地时限后通过，获 L4 | 已接收，Machine-verified；待领域专家评估（[#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)） | [尚未开展](problems/PC-6117/extensions.md) |
 | [PC-1838](problems/PC-1838/) | 归档注册命题的 Dirac 端点反例，以及加入动能尾部控制后的修正界 | [反例](problems/PC-1838/COUNTEREXAMPLE.md) · [修正界](problems/PC-1838/BOUND.md) | 书面证明，五条支持性标量引理经 Lean 验证 | 尚未提交 | [尚未开展](problems/PC-1838/extensions.md) |
 | [PC-6300](problems/PC-6300/) | 有限温度二维电子气的有限尺寸修正，在三组物理参数下检验 | [报告](problems/PC-6300/review_report.md) · [推导](problems/PC-6300/derive.md) · [图表 PDF](problems/PC-6300/results/direct_energy_validation.pdf) | 从 480 万次测量复算 26 条运行和四组较大体系比较 | 尚未提交 | [尚未开展](problems/PC-6300/extensions.md) |
+| [PC-238](problems/PC-238/) | 复 Ginibre 矩阵积和式第四矩恒等式的 Lean 形式化 | [证明说明](problems/PC-238/proof.md) | 原始检查器通过，A／L4，1/1 | 尚未提交 | [尚未开展](problems/PC-238/extensions.md) |
 
 检查器通过适用于其记录的定义和假设下的注册形式化定理。物理解释、新颖性及审查结论仍需要相应证据。后续探索页面记录更广泛的研究方向，这些探索目前尚未开展。
 

@@ -212,6 +212,42 @@
       },
       "exploration_file": "PC-6300/extensions.md",
       "exploration_status": "not_started"
+    },
+    {
+      "id": "PC-238",
+      "title": "The fourth moment of the complex Ginibre permanent",
+      "path": "PC-238",
+      "claim": "partial_result",
+      "scope": "The full registered Lean milestone proves integrability and E[(|Per(X)|^2/n!)^2] = n+1 for every positive integer n and an n-by-n matrix with independent standard complex Gaussian entries. The parent average-case hardness conjecture remains open.",
+      "ai_tools": [
+        {
+          "name": "OpenAI Codex",
+          "model": null
+        }
+      ],
+      "local_verification": {
+        "date": "2026-12-12",
+        "kind": "original_lean_checker",
+        "valid": true,
+        "level": "A",
+        "milestone": "L4",
+        "score": 1,
+        "theorem": "ginibre_permanent_fourth_moment",
+        "proof_sha256": "240331548a5975211840b3509bdc5f347e1332eef3ef5cc3a180984e30a76747",
+        "verdict_file": "PC-238/check_output.txt",
+        "replay_verdict_file": "PC-238/results/replay-300s-2026-12-12.txt",
+        "replay_timeout_seconds": 300,
+        "replay_elapsed_seconds": 254,
+        "evidence_file": "PC-238/results/verification.json"
+      },
+      "public_review": {
+        "status": "not_submitted"
+      },
+      "paper_files": {
+        "markdown": "PC-238/proof.md"
+      },
+      "exploration_file": "PC-238/extensions.md",
+      "exploration_status": "not_started"
     }
   ],
   "maintainer": {
