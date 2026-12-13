@@ -241,7 +241,13 @@
         "evidence_file": "PC-238/results/verification.json"
       },
       "public_review": {
-        "status": "not_submitted"
+        "status": "accepted",
+        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/634",
+        "verification_status": "Machine-verified",
+        "decision_date": "2026-12-12",
+        "decision_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/634#issuecomment-7660590772",
+        "hosted_checker_elapsed_seconds": 306,
+        "hosted_checker_verdict_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/634#issuecomment-7649672258"
       },
       "paper_files": {
         "markdown": "PC-238/proof.md"

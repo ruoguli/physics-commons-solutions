@@ -11,7 +11,7 @@ understand what a result teaches us, examine its limits, and explore the
 questions it opens. Anyone interested is welcome to help reproduce, critique,
 explain, or extend these results.
 
-Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
+Ruogu Li | [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 
 [中文说明](README.zh-CN.md)
 
@@ -25,7 +25,7 @@ Contact Ruogu Li at DEEPCURVE. [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 | [PC-6117](problems/PC-6117/) | Four-cycle dimer flip connectivity above the sharp cutoff of 17 vertices | [PDF](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.pdf) · [TeX](problems/PC-6117/paper/PC-6117_four_cycle_connectivity.tex) · [MD](problems/PC-6117/manuscript.md) | Original checker L4 with an extended local timeout | Accepted as Machine-verified; expert evaluation pending ([#262](https://github.com/OpenRSI-Foundation/physics-commons/issues/262)) | [Not started](problems/PC-6117/extensions.md) |
 | [PC-1838](problems/PC-1838/) | Counterexample to the archived Dirac endpoint and a bound with additional kinetic control | [Counterexample](problems/PC-1838/COUNTEREXAMPLE.md) · [Corrected bound](problems/PC-1838/BOUND.md) | Written proofs and five supporting scalar lemmas checked in Lean | Not submitted | [Not started](problems/PC-1838/extensions.md) |
 | [PC-6300](problems/PC-6300/) | Positive-temperature finite-size correction for the 2D electron gas, tested at three state points | [Report](problems/PC-6300/review_report.md) · [Derivation](problems/PC-6300/derive.md) · [Figure PDF](problems/PC-6300/results/direct_energy_validation.pdf) | 26 runs and four larger-cell comparisons replayed from 4.8 million measurements | Not submitted | [Not started](problems/PC-6300/extensions.md) |
-| [PC-238](problems/PC-238/) | Lean formalization of the complex Ginibre permanent fourth moment | [Proof notes](problems/PC-238/proof.md) | Original checker valid=true, A/L4, 1/1 | Not submitted | [Not started](problems/PC-238/extensions.md) |
+| [PC-238](problems/PC-238/) | Lean formalization of the complex Ginibre permanent fourth moment | [Proof notes](problems/PC-238/proof.md) | Original checker valid=true, A/L4, 1/1 | Accepted as Machine-verified ([#634](https://github.com/OpenRSI-Foundation/physics-commons/issues/634)) | [Not started](problems/PC-238/extensions.md) |
 
 A checker pass applies to the registered formal statement under its recorded
 definitions and assumptions. Physical interpretation, novelty, and review

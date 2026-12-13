@@ -19,6 +19,7 @@ with relative error remains open. [Physics Commons problem page](https://openrsi
 - The proof has two parts, a Gaussian moment calculation and a permutation count. [Proof notes](proof.md)
 - The Lean submission proves `ginibre_permanent_fourth_moment` with the registered definitions. [Solution.lean](submission/Solution.lean)
 - The original checker output and the local replays all record `valid: true`, level A, milestone L4, and score 1/1. [Original checker output](check_output.txt) · [First replay](results/replay-2026-12-12.txt) · [Replay with a 300-second cap](results/replay-300s-2026-12-12.txt)
+- The hosted checker passed at level A, milestone L4, 1/1 in 306 seconds. Physics Commons accepted the partial result as **Machine-verified**. [Hosted checker verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/634#issuecomment-7649672258) · [Acceptance decision](https://github.com/OpenRSI-Foundation/physics-commons/issues/634#issuecomment-7660590772)
 - The work log and redacted Codex trajectory record the development and checks. [Work log](log.md) · [Trajectory](trace/README.md)
 
 ## Reproduce the check
