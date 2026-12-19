@@ -51,13 +51,24 @@ $f(1)=C_D(q)$, and $b(u)\to0$ as $u\to0$. These properties suffice for
 the contradiction. The source record identifies the archived version by its file hashes.
 [Physics Commons problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1838) · [Source record](source_manifest.json)
 
+## Public review
+
+On December 14, 2026, Physics Commons upheld the challenge. The maintainers
+confirmed the counterexample to the archived inequality and checked the
+companion proof of the Dirac endpoint under square-root kinetic excess
+control. [Challenge decision](https://github.com/OpenRSI-Foundation/physics-commons/issues/302#issuecomment-7701985315)
+
+On December 15, 2026, Physics Commons announced that the revised statement was
+live, the former Lean checker had been retired, and new submissions would be
+judged by expert review. The explicit quantitative lower bound in the revised
+problem remains open. [Update announcement](https://github.com/OpenRSI-Foundation/physics-commons/issues/302#issuecomment-7735529693)
+
 ## Verification and reproduction
 
 The Slater construction, the Coulomb integral derivation, and the corrected
 many-body bound are written proofs. Lean checks five supporting scalar
 lemmas, including the strict constant comparison and the limiting
-contradiction conditional on the trial-state estimates. The registered theorem
-has no checker verdict for this result. Public review status is **not submitted**.
+contradiction conditional on the trial-state estimates.
 [Lean source](verification/ScalarChecks.lean) · [Lean output](results/scalar_lean_output.txt) · [Verification record](results/scalar_lean_replay.json)
 
 Install [elan](https://github.com/leanprover/elan), then run these commands

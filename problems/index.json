@@ -168,7 +168,14 @@
         "evidence_file": "PC-1838/results/scalar_lean_replay.json"
       },
       "public_review": {
-        "status": "not_submitted"
+        "status": "challenge_upheld",
+        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/302",
+        "decision_date": "2026-12-14",
+        "decision_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/302#issuecomment-7701985315",
+        "listing_update_announced_date": "2026-12-15",
+        "listing_update_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/302#issuecomment-7735529693",
+        "former_lean_checker_status": "retired",
+        "review_method_for_new_submissions": "expert_review"
       },
       "paper_files": {
         "markdown": "PC-1838/COUNTEREXAMPLE.md",
