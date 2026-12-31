@@ -15,4 +15,4 @@ Run python3 -B code/verify.py with Python 3 and SymPy.
 
 ## Review
 
-Prepared as a partial result for maintainer and expert review. The statement and limitations are documented in PROOF.md.
+Submitted for review as [#15647](https://github.com/OpenRSI-Foundation/physics-commons/issues/15647).

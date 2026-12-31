@@ -16,4 +16,4 @@ Run python3 -B verify.py with Python 3. The result is based on rounded Table 2 c
 
 ## Review
 
-Prepared as an additional fit-based partial benchmark, distinct in method and observable from #6142.
+Submitted as an additional fit-based partial benchmark in [#15651](https://github.com/OpenRSI-Foundation/physics-commons/issues/15651), distinct in method and observable from #6142.

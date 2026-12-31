@@ -28,7 +28,7 @@ The supplied `verify.py` was replayed. It checks that multiplication by 2 and 3 
 
 The card's posed source is Levit and Vigdorovich, [arXiv:2206.02268](https://arxiv.org/abs/2206.02268). Its abstract concerns dense periodic measures in the setting of compact abelian group automorphisms. The card's cited 2026 progress article by Rotem Yaari likewise states results for automorphisms. The maps ×2 and ×3 on the circle are noninvertible endomorphisms, so those automorphism results do not directly subsume the candidate's calculation or its open generalization. Neither source is needed for the elementary grid proof; both were checked to understand the card's context.
 
-Fresh all-state GitHub searches on 2026-12-31 returned no exact issue matches for either `PC-010760` or `PC-10760`. The local all-issues inventory also contains no PC-10760 issue. The current page lists no community result. Recent solution issues #15577 and #15572 were inspected for the live headings and title pattern.
+At audit time, fresh all-state searches returned no exact issue matches for either PC identifier and the current page listed no community result. The partial result was later submitted as issue #15649.
 
 ## Limits and disposition
 
@@ -37,11 +37,12 @@ Fresh all-state GitHub searches on 2026-12-31 returned no exact issue matches fo
 - The checker samples six q values and does not certify the theorem's universal statements.
 - No current-scope result material beyond this partial theorem was found in the reviewed package.
 - Recommendation: retain as a narrow partial result if the campaign accepts elementary first-step cases. It should not be presented as substantial progress on the ×2×3 measure problem.
-- If submitted, current examples support labels `type:solution`, `needs-review`, and `no-checker` (the card has no official checker). No issue was created or edited, and no shared repository files were changed.
+- The card has no official checker. Issue #15649 is under review with type:solution, needs-review, and no-checker labels.
 
-## Prepared files
+## Public packet files
 
-- `draft.md` — current-form English solution draft.
-- `trace.md` — sanitized English review summary for this review only.
-- `PAPER_PREVIEW.tex` and `PAPER_PREVIEW.pdf` — self-contained proof preview.
-- `verify.py` and `verify_output.txt` — exact original sample checker and replay output.
+- PROOF.md — result and proof.
+- paper/PAPER_PREVIEW.tex and paper/PAPER_PREVIEW.pdf — Paper Preview.
+- trace/trace.md — sanitized English independent-review summary.
+- verify.py and verify_output.txt — finite modular-permutation checks.
+- submission_body.md — validated issue body for #15649.

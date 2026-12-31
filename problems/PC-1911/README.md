@@ -15,4 +15,4 @@ Run python3 -I -B verify_extension.py with Python 3.
 
 ## Review
 
-Prepared as an improved partial record extending accepted issue #3952. The density-cap width parameter is not a support-diameter bound.
+Submitted as an improved record in [#15650](https://github.com/OpenRSI-Foundation/physics-commons/issues/15650). The density-cap width parameter is not a support-diameter bound.

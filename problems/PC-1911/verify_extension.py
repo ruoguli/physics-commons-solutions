@@ -46,7 +46,7 @@ for lam in (1.5,2.,3.):
     assert mass+1e-12 >= max(D,0)/peak
 print('PASS: unique positive-lobe roots, analytic lobe area, kernel peak bound, and discrete measure localization')
 
-# Dimensionless Gaussian examples in extension.md.
+# Dimensionless Gaussian examples in PROOF.md.
 def gaussian_contrast(lam, sigma):
     norm=math.sqrt(2*math.pi)*sigma
     return simpson(lambda z:h(z,lam)*math.exp(-z*z/(2*sigma*sigma))/norm, -16*sigma, 16*sigma, 200000)

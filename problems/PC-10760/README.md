@@ -15,4 +15,4 @@ Run python3 -B verify.py with Python 3. The script is a finite sanity check; the
 
 ## Review
 
-This is an elementary first-step partial result prepared for review.
+This elementary first-step partial result is under review in [#15649](https://github.com/OpenRSI-Foundation/physics-commons/issues/15649).

@@ -51,7 +51,7 @@ A search hit for closed issue #11248 was an incidental body mention of a legacy 
 
 - Source: Park & Ricotti, *Population III star formation in an X-ray background: V. Environmental dependence and halo occupation probability*, arXiv:2603.26353v2, Eq. (3), §4.3, Table 2. The arXiv API reports v2 updated 2026-06-09 and accepted for publication in MNRAS.
 - Directly checked the six Table 2 values in both HTML and PDF. The PDF's Figure 13/14 mass axes use M_sun/h. Eq. (3) and the source's discussion specify the fitted occupation fraction and interpretation.
-- Independent run: `python3 verify_quantiles.py` with Python 3.14.4 and the standard-library Decimal module at precision 70. It checked quantile ordering and substituted every result back into Eq. (3) to error below 1e-50. Output is in `verify_output.txt`.
+- Independent run: `python3 -B verify.py` with Python 3.14.4 and the standard-library Decimal module at precision 70. It checked quantile ordering and substituted every result back into Eq. (3) to error below 1e-50. Output is in `verify_output.txt`.
 - Exact-source capture used for local review only: arXiv v2 HTML and PDF. No source PDF or bulk paper text is included in this packet.
-- Current live issue form and recent solution examples were checked. The solution draft follows their current section order. No GitHub or shared repository mutation was made.
-The solution body passed the repository skill validator for PC-003805.
+- Current live issue form and recent solution examples were checked. The solution draft follows their current section order. At the time of this audit, no GitHub issue or shared repository mutation had been made; issue #15651 was filed after the audit.
+The validated issue body is stored as submission_body.md; issue #15651 is under review.

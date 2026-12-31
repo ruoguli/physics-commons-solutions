@@ -4,7 +4,7 @@ Review date 2026-12-31.
 
 ## Scope
 
-I independently reviewed the proposed arbitrary-temperature-ratio extension against accepted Physics Commons solution [#3952](https://github.com/OpenRSI-Foundation/physics-commons/issues/3952), replayed its pinned numerical check, derived the all-ratio background and kernel bounds, and recalculated the reported numerical examples. The result is a valid moderate extension under the assumptions stated in `extension.md`. It is not an experimental construction or a direct microscopic-scattering inversion.
+I independently reviewed the proposed arbitrary-temperature-ratio extension against accepted Physics Commons solution [#3952](https://github.com/OpenRSI-Foundation/physics-commons/issues/3952), replayed its pinned numerical check, derived the all-ratio background and kernel bounds, and recalculated the reported numerical examples. The result is a valid moderate extension under the assumptions stated in `PROOF.md`. It is not an experimental construction or a direct microscopic-scattering inversion.
 
 ## Current card and accepted submission
 
@@ -30,7 +30,7 @@ The extension verifier passes for λ=1.5, 2, and 3, including endpoint roots, po
 
 ## Issue coverage and form
 
-Fresh all-state GitHub searches on 2026-12-31 for `PC-001911` returned no result. The search for `PC-1911` returned accepted solution #3952 and challenge #4917. Challenge #4917 concerns the expired source link and metadata, and does not overlap this derivation. Recent live solution examples confirm the current solution headings and labels. This draft is for a partial/improved result and was not submitted.
+Fresh all-state GitHub searches on 2026-12-31 for `PC-001911` returned no result. The search for `PC-1911` returned accepted solution #3952 and challenge #4917. Challenge #4917 concerns the expired source link and metadata, and does not overlap this derivation. Recent live solution examples confirm the current solution headings and labels. The improved record was later submitted as issue #15650.
 
 ## Findings and limitations
 
@@ -38,12 +38,12 @@ Fresh all-state GitHub searches on 2026-12-31 for `PC-001911` returned no result
 - The transport distribution is explicitly defined as `Xi(u)=B(u)+J((−∞,u])`, with finite nonnegative rise measure `dJ`; `σ'_t` is derivative with respect to chemical potential. This makes the convolution and regularity assumptions explicit.
 - The bound on `W` is only for a density-cap width parameter. It does not bound support diameter or exclude long low-amplitude tails.
 - The numerical comparison is explicitly illustrative. It does not suggest experimental realization.
-- No issue was created or edited and no shared repository file was changed.
+- Issue #15650 was created after this audit and carries type:solution, needs-review, and no-checker labels.
 
-## Prepared files
+## Public packet files
 
-- `extension.md` — revised derivation and quantitative comparison.
-- `draft.md` — current-form English issue draft.
-- `trace.md` — sanitized English review summary for this review only.
-- `verify_extension.py` and `verify_extension_output.txt` — result-specific numerical checks and replay output.
-- `PAPER_PREVIEW.tex` and `PAPER_PREVIEW.pdf` — typeset review copy.
+- PROOF.md — revised derivation and quantitative comparison.
+- submission_body.md — validated improved-record issue body for #15650.
+- trace/trace.md — sanitized English independent-review summary.
+- verify_extension.py and verify_extension_output.txt — result-specific numerical checks and replay output.
+- paper/PAPER_PREVIEW.tex and paper/PAPER_PREVIEW.pdf — Paper Preview.
