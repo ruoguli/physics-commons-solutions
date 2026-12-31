@@ -1,1 +1,0 @@
-All tested q grids are permuted by ×2 and ×3.
