@@ -359,38 +359,6 @@
       "trajectory_file": "PC-1911/trace/trace.md",
       "submission_body_file": "PC-1911/submission_body.md",
       "exploration_status": "not_started"
-    },
-    {
-      "id": "PC-3805",
-      "title": "Quantiles of six published Population III occupation fits",
-      "path": "PC-3805",
-      "claim": "partial_result",
-      "scope": "Reproducible 10%, 50%, and 90% thresholds and 10–90% widths from six rounded published halo-occupation fit triples. The finite-volume fit is not identified with the card cold-core criterion and does not separate feedback mechanisms in a fixed ensemble.",
-      "ai_tools": [
-        {
-          "name": "OpenAI Codex",
-          "model": "GPT-6 family; exact variant unavailable"
-        }
-      ],
-      "local_verification": {
-        "date": "2026-12-31",
-        "kind": "70_digit_decimal_replay_of_18_quantiles",
-        "script": "PC-3805/verify.py",
-        "evidence_file": "PC-3805/check_output.txt"
-      },
-      "public_review": {
-        "status": "under_review",
-        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15651"
-      },
-      "paper_files": {
-        "pdf": "PC-3805/paper/PAPER_PREVIEW.pdf",
-        "tex": "PC-3805/paper/PAPER_PREVIEW.tex",
-        "proof_markdown": "PC-3805/PROOF.md"
-      },
-      "trajectory_file": "PC-3805/trace/trace.md",
-      "submission_body_file": "PC-3805/submission_body.md",
-      "source_manifest_file": "PC-3805/source_manifest.json",
-      "exploration_status": "not_started"
     }
   ],
   "maintainer": {

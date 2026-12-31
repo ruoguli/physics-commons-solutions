@@ -1,1 +1,0 @@
-{"problem":"PC-3805","builds_on":["https://github.com/OpenRSI-Foundation/physics-commons/issues/6142"],"sources":[{"url":"https://arxiv.org/abs/2603.26353","use":"Eq. (3), Table 2 occupation fits"},{"url":"https://arxiv.org/abs/2303.12500","use":"background"},{"url":"https://arxiv.org/abs/2303.08024","use":"cooling-threshold context"}]}

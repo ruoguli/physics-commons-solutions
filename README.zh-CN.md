@@ -19,7 +19,6 @@ Ruogu Li | [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 | [PC-238](problems/PC-238/) | 复 Ginibre 矩阵积和式第四矩恒等式的 Lean 形式化 | [证明说明](problems/PC-238/proof.md) | 原始检查器通过，A／L4，1/1 | 已接收，Machine-verified（[#634](https://github.com/OpenRSI-Foundation/physics-commons/issues/634)） | [尚未开展](problems/PC-238/extensions.md) |
 | [PC-90200](problems/PC-90200/) | 森林与单环 PEPS 图上、任意有限条件数下的归一化不动点唯一性 | [PDF](problems/PC-90200/paper/PC-90200_unicyclic_uniqueness.pdf) · [TeX](problems/PC-90200/paper/PC-90200_unicyclic_uniqueness.tex) · [证明](problems/PC-90200/PROOF.md) | 解析证明；条件数为 100 的三角形精确例子已核验 | 已提交，待专家审查（[#15647](https://github.com/OpenRSI-Foundation/physics-commons/issues/15647)） | 尚未开展 |
 | [PC-1911](problems/PC-1911/) | 将热对比局域界推广到所有大于一的温度比 | [PDF](problems/PC-1911/paper/PAPER_PREVIEW.pdf) · [TeX](problems/PC-1911/paper/PAPER_PREVIEW.tex) · [证明](problems/PC-1911/PROOF.md) | 解析推广；结果相关数值核验 | 已提交改进记录，待审查（[#15650](https://github.com/OpenRSI-Foundation/physics-commons/issues/15650)） | 尚未开展 |
-| [PC-3805](problems/PC-3805/) | 六组已发表 Pop III 占据率拟合的分位阈值 | [PDF](problems/PC-3805/paper/PAPER_PREVIEW.pdf) · [TeX](problems/PC-3805/paper/PAPER_PREVIEW.tex) · [证明](problems/PC-3805/PROOF.md) | 70 位十进制精度复算 18 个分位数 | 已提交，待审查（[#15651](https://github.com/OpenRSI-Foundation/physics-commons/issues/15651)） | 尚未开展 |
 
 检查器通过适用于其记录的定义和假设下的注册形式化定理。物理解释、新颖性及审查结论仍需要相应证据。后续探索页面记录更广泛的研究方向，这些探索目前尚未开展。
 
