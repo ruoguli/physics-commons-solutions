@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\title{An Exact One-Magnon Benchmark for PC-000604}
+\author{Partial result preview}
+\date{31 December 2026}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the spin-$1/2$ ferromagnetic nearest-neighbor Heisenberg dynamics on $\mathbb Z^d$, the one-magnon sector is an exactly solvable lattice Laplacian. Its propagator is a product of fixed-order Bessel functions. Every fixed-displacement amplitude, and a corresponding matrix element of a local commutator in the all-down state, decays as $t^{-d/2}$. This is a sector result and does not settle operator-norm asymptotic abelianness on the full algebra.
+\end{abstract}
+
+\section{Normalization and one-magnon reduction}
+Use
+\[
+H=\sum_{\langle x,y\rangle}(1-P_{xy}),
+\]
+where $P_{xy}$ swaps neighboring spins. This differs from the usual ferromagnetic Pauli exchange by a positive rescaling and an additive scalar. Let $\Omega$ be the all-down product vector and let $|x\rangle=S_x^+|\Omega\rangle$. Every bond annihilates $\Omega$. On $|x\rangle$, each of the $2d$ bonds incident to $x$ contributes the difference between $|x\rangle$ and the state with the magnon moved across that bond. Hence
+\[
+H_1|x\rangle=2d|x\rangle-\sum_{j=1}^d\bigl(|x+e_j\rangle+|x-e_j\rangle\bigr).
+\]
+The Fourier modes diagonalize this operator, with
+\[
+\epsilon(k)=2d-2\sum_{j=1}^d\cos k_j,
+\qquad k\in[-\pi,\pi]^d.
+\]
+
+\section{Exact propagator and fixed-displacement decay}
+For $r\in\mathbb Z^d$, define
+\[
+K_t(r)=\langle r|e^{-itH_1}|0\rangle
+=\int_{[-\pi,\pi]^d}\frac{e^{ik\cdot r-it\epsilon(k)}}{(2\pi)^d}\,dk.
+\]
+The integral factors over coordinates. Using
+\[
+\frac1{2\pi}\int_{-\pi}^{\pi}e^{ink+iz\cos k}\,dk=i^nJ_n(z),
+\]
+one obtains the exact formula
+\[
+K_t(r)=e^{-2dit}\prod_{j=1}^d i^{r_j}J_{r_j}(2t).
+\]
+For every fixed integer $n$, the fixed-order Bessel asymptotic is
+\[
+J_n(2t)=\frac{\cos(2t-n\pi/2-\pi/4)}{\sqrt{\pi t}}+O_n(t^{-3/2})
+\quad (t\to+\infty).
+\]
+Consequently, for each fixed $r$,
+\[
+K_t(r)=O_r(t^{-d/2}).
+\]
+The constant may depend on $r$. In particular, $K_t(0)=e^{-2dit}J_0(2t)^d$.
+
+\section{A commutator matrix element}
+Use the convention $\tau_t(A)=e^{itH}Ae^{-itH}$. Since $S_b^-\Omega=0$ and $H\Omega=0$,
+\begin{align*}
+\langle\Omega|[\tau_t(S_a^+),S_b^-]|\Omega\rangle
+&=-\langle\Omega|S_b^-\tau_t(S_a^+)|\Omega\rangle\\
+&=-\langle b|e^{itH_1}|a\rangle\\
+&=-\overline{K_t(b-a)}.
+\end{align*}
+The kernel is even in displacement, so $b-a$ can equivalently be replaced by $a-b$. Thus this matrix element is $O_{a-b}(t^{-d/2})$, in particular for the dimensions $d\ge2$ in PC-000604.
+
+\section{Scope}
+The calculation controls a single expectation in one invariant sector. It gives no uniform estimate over states, and therefore does not imply that $\|[\tau_t(A),B]\|$ tends to zero. The full operator-norm question in PC-000604 remains unresolved by this result.
+
+\paragraph{Numerical check.} The accompanying scripts compare selected factorized Bessel values with direct Fourier quadrature. These finite checks support the formula at the sampled points. The identity and the decay rate above follow from the one-magnon reduction and fixed-order Bessel asymptotics, not from the numerical checks.
+
+\paragraph{Sources.} Physics Commons, PC-604, \url{https://openrsi.foundation/openrsi-physics/commons/p/PC-000604/}. H. Narnhofer, \emph{Asymptotics for automorphisms of quantum systems on the lattice}, arXiv:2405.19696v1, \url{https://arxiv.org/abs/2405.19696}, inspected only for catalog/challenge context and not used in this derivation.
+\end{document}
