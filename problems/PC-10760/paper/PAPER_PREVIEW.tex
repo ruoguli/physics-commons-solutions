@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{Finite Jointly Invariant Approximants to Lebesgue Measure for Doubling and Tripling}
+\author{Partial result for PC-10760}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+Let $\mathbb T=\mathbb R/\mathbb Z$, and define $D(x)=2x\pmod 1$ and $T(x)=3x\pmod 1$. Write $m_{\mathbb T}$ for normalized Lebesgue measure on $\mathbb T$.
+
+\paragraph{Theorem.} For every integer $q\ge 2$ with $\gcd(q,6)=1$, the probability measure
+\[
+  \mu_q=\frac1q\sum_{j=0}^{q-1}\delta_{j/q}
+\]
+has finite support and is invariant under both $D$ and $T$. As $q\to\infty$ through integers coprime to $6$, $\mu_q$ converges weak-* to $m_{\mathbb T}$. In particular, the sequence $q_n=6n+1$ for $n\ge 1$ gives such an approximation.
+
+\paragraph{Proof.} Fix $q$ coprime to $6$. Multiplication by $2$ is a bijection of $\mathbb Z/q\mathbb Z$, since $2$ is invertible modulo $q$. Multiplication by $3$ is also a bijection for the same reason. For either $a\in\{2,3\}$, the map $j\mapsto aj\pmod q$ therefore permutes the residues $0,\ldots,q-1$. Since
+\[
+  a\left(\frac jq\right)\pmod 1=\frac{aj\pmod q}{q},
+\]
+pushforward by the corresponding circle map only permutes the atoms of $\mu_q$, preserving their equal weights. Hence $D_*\mu_q=T_*\mu_q=\mu_q$.
+
+For any continuous $f:\mathbb T\to\mathbb C$,
+\[
+  \int_{\mathbb T} f\,d\mu_q=\frac1q\sum_{j=0}^{q-1} f(j/q).
+\]
+These are uniform Riemann sums, and thus converge to $\int_0^1 f(x)\,dx$ as $q\to\infty$. The same holds along the subsequence $q_n=6n+1$ ($n\ge 1$), each term of which is coprime to $6$. This is weak-* convergence to normalized Lebesgue measure. \qed
+
+\paragraph{Scope.} This proves the finite-support approximation statement for Lebesgue measure only. It does not prove the corresponding assertion for every probability measure jointly invariant under $D$ and $T$. A finite convex combination of finite-orbit jointly invariant measures is already finite-supported and jointly invariant, so it requires no separate approximation argument.
+
+\paragraph{Checker note.} The supplied Python checker tests the modular permutation property for six sample values of $q$. It is a sanity check, not a proof of the universal statement or weak-* convergence; those follow from the arguments above.
+\end{document}

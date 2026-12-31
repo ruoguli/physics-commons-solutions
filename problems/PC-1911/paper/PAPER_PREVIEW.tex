@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{microtype}
+\title{A Continuous Family of Thermal Contrasts for Bulk Energy Filtering}
+\author{Independent review of a partial result for Physics Commons PC-1911}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We independently review a parameterized extension of accepted Physics Commons solution \#3952. For every temperature ratio $\lambda>1$, a signed contrast of chemical-potential derivatives has a single positive lobe, an explicit area, and a ratio-dependent smooth-background error bound. Under a nonnegative filter-rise model and a bound on the background third derivative, it yields a localized rise-mass lower bound and a density-cap width upper bound. The $\lambda=2$ case recovers the accepted kernel and its numerical constants. Dimensionless Gaussian examples show that the preferred ratio depends on the rise width and the curvature-error budget. The result remains conditional and does not establish a bulk material realization.
+\end{abstract}
+\section{Model}
+Let $t=k_BT$. Define the transport distribution $\Xi(u)=B(u)+J(( -\infty,u])$, where $dJ\ge0$ is a finite rise measure of mass $A$. Assume $|B'''|\le M$ on the full energy domain sampled by the convolution and that the convolution and integration-by-parts boundary terms are well-defined. Logistic kernels have infinite support, so a curvature bound on only a finite experimental interval requires a rigorous tail allowance in the error budget. The broadened conductivity and kernel are
+\[
+\sigma_t(E)=\int \frac{\operatorname{sech}^2((E-u)/(2t))}{4t}\,\Xi(u)\,du,\qquad K_t(x)=\frac{\operatorname{sech}^2(x/(2t))}{4t}.
+\]
+Here $\sigma'_t$ is the derivative with respect to chemical potential $E$. For $\lambda>1$, let
+\[
+D_\lambda(E)=4t[\sigma'_t(E)-\sigma'_{\lambda t}(E)].
+\]
+Integration by parts gives filter contribution $\int H_\lambda((u-E)/t)\,dJ(u)$, with
+\[
+H_\lambda(y)=\operatorname{sech}^2(y/2)-\lambda^{-1}\operatorname{sech}^2(y/(2\lambda)).
+\]
+\section{Background allowance}
+Both kernels are normalized and even, so the contrast annihilates quadratic backgrounds. Let $X$ have unit logistic density $\operatorname{sech}^2(x/2)/4$, so $\mathbb E X^2=\pi^2/3$. The unscaled background contrast is $\mathbb E[B'(E+tX)-B'(E+\lambda tX)]$. Odd terms cancel. The derivative of the even part of $B'$ at displacement $s$ has magnitude at most $M|s|$. Integrating from $t|X|$ to $\lambda t|X|$, then multiplying by $4t$, gives
+\[
+|D_{\lambda,B}(E)|\le \eta_{\rm bg}=\frac{2\pi^2}{3}(\lambda^2-1)Mt^3.
+\]
+Let $\eta_\lambda$ include this allowance and an independently justified contrast-measurement error.
+\section{Positive lobe and bounds}
+For $y>0$, $H_\lambda(y)>0$ iff
+\[
+\frac{\cosh(y/2)}{\cosh(y/(2\lambda))}<\sqrt{\lambda}.
+\]
+The left side increases strictly from $1$ to infinity because its logarithmic derivative is $[\tanh(y/2)-\lambda^{-1}\tanh(y/(2\lambda))]/2>0$. Thus it has one positive root $y_\lambda$. The positive lobe is $|y|<y_\lambda$, and $\max H_\lambda=1-\lambda^{-1}$. Its area is
+\[
+I_\lambda=4[\tanh(y_\lambda/2)-\tanh(y_\lambda/(2\lambda))].
+\]
+Nonnegativity of $dJ$ and nonpositivity of the kernel outside that lobe imply
+\[
+J([E-y_\lambda t,E+y_\lambda t])\ge \frac{(D_\lambda-\eta_\lambda)_+}{1-\lambda^{-1}}.
+\]
+If $dJ/du\le A/W$, then $D_\lambda-\eta_\lambda\le (A/W)tI_\lambda$, so $W\le AtI_\lambda/(D_\lambda-\eta_\lambda)$ for positive corrected contrast. This $W$ is a density-cap width parameter. It is not a support-diameter bound; a long low-amplitude tail remains possible.
+\section{Comparison with accepted solution \#3952}
+At $\lambda=2$ the extension exactly recovers the accepted contrast kernel $\operatorname{sech}^2(y/2)-\tfrac12\operatorname{sech}^2(y/4)$, peak $1/2$, root $y_2=2.122550124\ldots$, lobe area $I_2=1.201132424\ldots$, and curvature allowance $2\pi^2Mt^3$. Accepted \#3952 states a conservative localization window of radius $4t$; the exact positive-lobe argument here gives radius $2.12255t$ for the same contrast. The new extension is the derivation for arbitrary $\lambda>1$ and its ratio-dependent tradeoff.
+\section{Dimensionless illustrative comparison}
+Take a Gaussian rise density with standard deviation $st$, normalized to mass $A$. Numerically integrate $H_\lambda$ against this density. For independent contrast error $0.005A$ and $Mt^3/A=0.0002$, the bounds are
+\[
+\begin{array}{c|ccc|ccc|c}
+s& D_{1.5}/A&D_2/A&D_3/A&W_{1.5}/t&W_2/t&W_3/t&\sqrt{2\pi}s\\\hline
+0.5&0.295074&0.451756&0.613128&2.488957&2.712533&3.039937&1.253314\\
+2&0.108955&0.192464&0.303054&7.016780&6.545119&6.318250&5.013257
+\end{array}
+\]
+These assumptions are illustrative. They are not measurements or evidence for a specific material.
+\section{Scope}
+The result assumes an elastic convolution with a frozen transport distribution, nonnegative filter-rise measure, calibrated temperature ratio, and bounded background curvature. Temperature-dependent microstructure or inelastic processes and derivative-estimation errors must be included in $\eta_\lambda$ or controlled separately. It does not demonstrate fabrication or infer microscopic scattering directly from conductivity.
+\section*{Sources}
+\begin{itemize}
+\item PC-1911: \url{https://openrsi.foundation/openrsi-physics/commons/p/PC-001911/}
+\item Accepted solution \#3952: \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/3952}
+\item Pinned proof and check: \url{https://github.com/QingyunQian/OpenProblemHunter/tree/eb0191c9f533706468b0f8f1781aea7449d09976/problems/PC-001911}
+\end{itemize}
+\end{document}

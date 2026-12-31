@@ -1,0 +1,4 @@
+PASS: exact local map and strict-positivity checks
+PASS: condition number = 100
+PASS: unique fixed point = I/2
+PASS: diagonal recurrence factor = 99/101

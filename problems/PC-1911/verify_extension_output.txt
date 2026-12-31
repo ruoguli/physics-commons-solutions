@@ -1,0 +1,9 @@
+lambda=1.5 y=1.872180781 peak=0.333333333 I=0.717888525 eta_coeff=8.224670334
+lambda=2 y=2.122550124 peak=0.500000000 I=1.201132424 eta_coeff=19.739208802
+lambda=3 y=2.494328837 peak=0.666666667 I=1.816666770 eta_coeff=52.637890139
+PASS: unique positive-lobe roots, analytic lobe area, kernel peak bound, and discrete measure localization
+Gaussian sigma/t=0.5: D/A=[0.295074391, 0.451756281, 0.613127638]
+  W/t upper=[2.48895703, 2.712532818, 3.039937395] true=1.253314137
+Gaussian sigma/t=2: D/A=[0.108955181, 0.192463581, 0.303054452]
+  W/t upper=[7.016780299, 6.545119383, 6.318250336] true=5.013256549
+PASS: dimensionless Gaussian comparison and width bounds
