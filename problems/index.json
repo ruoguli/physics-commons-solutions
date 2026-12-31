@@ -261,6 +261,41 @@
       },
       "exploration_file": "PC-238/extensions.md",
       "exploration_status": "not_started"
+    },
+    {
+      "id": "PC-604",
+      "title": "Exact one-magnon propagator and fixed-displacement decay",
+      "path": "PC-604",
+      "claim": "partial_result",
+      "scope": "The spin-1/2 ferromagnetic nearest-neighbor Heisenberg model on Z^d: exact one-magnon propagator and O_r(t^{-d/2}) decay at fixed displacement, including one all-down-state commutator matrix element. No operator-norm decay is claimed.",
+      "ai_tools": [
+        {
+          "name": "OpenAI Codex",
+          "model": "GPT-6"
+        }
+      ],
+      "local_verification": {
+        "date": "2026-12-31",
+        "kind": "analytic_derivation_with_finite_fourier_quadrature_checks",
+        "scripts": [
+          "PC-604/verify.py",
+          "PC-604/check_fixed_displacements.py"
+        ],
+        "evidence_file": "PC-604/check_output.txt"
+      },
+      "public_review": {
+        "status": "under_review",
+        "issue_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/15579"
+      },
+      "paper_files": {
+        "pdf": "PC-604/paper_preview.pdf",
+        "tex": "PC-604/paper_preview.tex",
+        "markdown": "PC-604/PAPER.md",
+        "proof_markdown": "PC-604/PROOF.md"
+      },
+      "trajectory_file": "PC-604/trace/trace.md",
+      "submission_body_file": "PC-604/submission_body.md",
+      "exploration_status": "not_started"
     }
   ],
   "maintainer": {
