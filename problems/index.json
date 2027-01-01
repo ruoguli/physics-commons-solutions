@@ -493,6 +493,27 @@
         "tex": "PC-9915/PAPER_PREVIEW.tex",
         "markdown": "PC-9915/RESULT.md"
       }
+    },
+    {
+      "id": "PC-091152",
+      "title": "A second 48Ca 2+ level fails to pin the 0ν matrix element for one posted interaction pair",
+      "path": "PC-091152",
+      "claim": "partial_result",
+      "scope": "For the two interactions posted in Physics Commons issue #10021, BIGSTICK independently replays second 2+ excitation energies that agree within 0.00026 MeV. Conditional on the issue-reported M0nu values (0.4468 and 0.8900) and exact-fit membership, this is one bounded Q1 counterexample; other Q1/Q2 observables and combinations remain open.",
+      "local_verification": {
+        "date": "2027-01-01",
+        "kind": "pinned_BIGSTICK_spectrum_replay",
+        "script": "PC-091152/check_spectra.py",
+        "evidence_file": "PC-091152/check_spectra.out"
+      },
+      "public_review": {
+        "status": "not_submitted"
+      },
+      "paper_files": {
+        "pdf": "PC-091152/PAPER_PREVIEW.pdf",
+        "tex": "PC-091152/PAPER_PREVIEW.tex",
+        "markdown": "PC-091152/RESULT.md"
+      }
     }
   ],
   "maintainer": {

@@ -1,0 +1,4 @@
+ca48_low.int n= 195 factor range= 0.900000 1.100000 max |factor-1|= 0.100000
+ca48_high.int n= 195 factor range= 0.900000 1.100000 max |factor-1|= 0.100000
+low rounded-table chi2= 10.9470340819
+high rounded-table chi2= 10.9887207924

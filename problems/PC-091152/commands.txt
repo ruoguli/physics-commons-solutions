@@ -1,0 +1,8 @@
+BIGSTICK commit: 63e16b5472f22dd6135ebe2bae7dae79cd50e849
+
+# Reproduce the spectra in a temporary RAM-backed directory; only stdout files are copied back.
+python3 replay.sh /path/to/bigstick.x
+
+# Check the saved spectra and the input interaction factors/rounded-table fit cross-checks.
+python3 check_spectra.py
+python3 check_factors.py

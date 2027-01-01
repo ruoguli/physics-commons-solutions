@@ -1,0 +1,10 @@
+BIGSTICK version 8.0.0, commit 63e16b5472f22dd6135ebe2bae7dae79cd50e849
+
+ca48_low.int: 50-state run, 420 iterations, reported convergence 0.00009 MeV
+State 9, E = -67.06358 MeV, Ex = 6.57671 MeV, J = 2.000, T = 4.000
+
+ca48_high.int: 50-state run, 410 iterations, reported convergence 0.00076 MeV
+State 8, E = -67.66955 MeV, Ex = 6.57645 MeV, J = 2.000, T = 4.000
+
+Difference in Ex = 0.00026 MeV; each differs from the midpoint 6.57658 MeV by 0.00013 MeV.
+Source issue #10021 reports M0nu = 0.4468 and 0.8900 for these same files (difference 0.4432); these M0nu values were not independently recomputed in this packet.

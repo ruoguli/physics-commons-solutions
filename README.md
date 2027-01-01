@@ -38,6 +38,7 @@ Ruogu Li | [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 
 | [PC-1286](problems/PC-1286/) | Time-normalized entangled-clock rate/dead-time bound (partial result) | [PDF](problems/PC-1286/PAPER_PREVIEW.pdf) · [TeX](problems/PC-1286/PAPER_PREVIEW.tex) · [Result](problems/PC-1286/RESULT.md) | Independent rational and direct-cycle replay pass | Materials prepared; issue pending | Not started |
 | [PC-3181](problems/PC-3181/) | Transient parity spectrum benchmark audit and local PTA retuning (partial result) | [PDF](problems/PC-3181/PAPER_PREVIEW.pdf) · [TeX](problems/PC-3181/PAPER_PREVIEW.tex) · [Result](problems/PC-3181/RESULT.md) | Analytic derivative, bin and integral replay pass | Materials prepared; issue pending | Not started |
+| [PC-091152](problems/PC-091152/) | Second 48Ca 2+ excitation as a bounded counterexample to pinning one posted M0nu pair | [PDF](problems/PC-091152/PAPER_PREVIEW.pdf) · [TeX](problems/PC-091152/PAPER_PREVIEW.tex) · [Result](problems/PC-091152/RESULT.md) | Pinned BIGSTICK spectrum replay and factor check; M0nu values remain imported premises | Materials prepared; issue not filed | Not started |
 
 A checker pass applies to the registered formal statement under its recorded
 definitions and assumptions. Physical interpretation, novelty, and review

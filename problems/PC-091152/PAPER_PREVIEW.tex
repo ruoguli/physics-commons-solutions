@@ -1,0 +1,38 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{A second $2^+$ level does not pin the $^{48}$Ca $0\nu\beta\beta$ matrix element in one posted interaction pair}
+\author{Ruogu Li}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.} This note is a bounded partial result for PC-091152. It addresses only the second $2^+$ excitation energy in $^{48}$Ca. It does not address the other levels or strengths in Q1/Q2, or combinations of them.
+
+\paragraph{Inputs and replay.} Physics Commons issue \#10021 prints two interactions, `ca48\_low.int` and `ca48\_high.int`, and reports respectively $M^{0\nu}=0.4468$ and $0.8900$, with $\chi^2=10.97$ and $10.99$. The interactions have 195 TBMEs in GXPF1A order, with factors in $[0.9,1.1]$. Replaying the full $^{48}$Ca $J_z=0$ spectrum using BIGSTICK at commit `63e16b5472f22dd6135ebe2bae7dae79cd50e849` gives the following second $2^+$ levels:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Input & $E_x(2^+_2)$ (MeV) & Lanczos iterations \\
+\midrule
+`ca48\_low.int` & 6.57671 & 420 \\
+`ca48\_high.int` & 6.57645 & 410 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The difference is $2.6\times10^{-4}$ MeV. The two values therefore agree within Q1's 0.05-MeV tolerance: both differ from the midpoint 6.57658 MeV by only $1.3\times10^{-4}$ MeV. But the source issue's reported matrix-element difference is $0.8900-0.4468=0.4432>0.25$. Conditional on those source values and fit membership, this pair proves
+\[
+ W(\{E_x(2^+_2;{}^{48}\mathrm{Ca})\})\ge 0.4432.
+\]
+Thus the second $2^+$ excitation is one specific single observable that does not pin the matrix element to the requested width.
+
+\paragraph{Verification limits.} The 50-state BIGSTICK runs report convergence indicators $9\times10^{-5}$ and $7.6\times10^{-4}$ MeV, both below the code's $10^{-3}$ MeV criterion. A repeat run reproduces the displayed values. The issue's printed eleven-observable table recomputes to $\chi^2=10.9470$ and $10.9887$ using its rounded entries; these check, but do not replace, the issue's unrounded claims. No $0\nu$ operator/checker was included in the problem materials, so the two $M^{0\nu}$ values are explicitly taken from \#10021, not independently recalculated here.
+
+\paragraph{Novelty.} Horoi, Neacsu, and Stoica, arXiv:2203.10577, Sec. II and Table VI, study correlations for the lowest $2^+$, $4^+$ and $6^+$ levels and first GT/$B(E2)$ transitions. The second-$2^+$ energies of this specific interaction pair and the resulting pairwise width are not reported there. Issue \#10021 itself supplies the interactions and matrix elements; this note adds the second-level replay only. The result leaves the rest of PC-091152 open.
+
+\paragraph{Reproduction.} The complete BIGSTICK output, exact commands, interaction inputs, factor checker, and source locators are in this packet. Source: \texttt{https://github.com/OpenRSI-Foundation/physics-commons/issues/10021}. Pinned solver: \texttt{https://github.com/cwjsdsu/BigstickPublick/tree/63e16b5472f22dd6135ebe2bae7dae79cd50e849}.
+\end{document}
