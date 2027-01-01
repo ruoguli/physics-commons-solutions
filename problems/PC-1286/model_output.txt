@@ -1,0 +1,21 @@
+T_R 0.5
+tau_g 90.90909090909092
+ideal_wall_gain 0.021879661859771256
+ideal_sigma_ratio 6.760513697534046
+fidelity_shot_gain_lower 3.3708959999999997
+fidelity_wall_gain_lower_bound_calculation 0.01843851616111387
+ideal_rate_threshold 0.6666666666666666
+fidelity_rate_threshold 0.8435629399180733
+ideal_T_threshold 30.303030303030308
+fidelity_T_threshold 38.343769996276066
+T_R 0.015
+tau_g 90.90909090909092
+ideal_wall_gain 0.0006598911179655356
+ideal_sigma_ratio 38.928158383765286
+fidelity_shot_gain_lower 3.3708959999999997
+fidelity_wall_gain_lower_bound_calculation 0.000556106082496388
+ideal_rate_threshold 22.22222222222222
+fidelity_rate_threshold 28.118764663935778
+ideal_T_threshold 30.303030303030308
+fidelity_T_threshold 38.343769996276066
+2m_sanity 3.9277297721916735 3.3244304791830315

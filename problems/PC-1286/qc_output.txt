@@ -1,0 +1,4 @@
+PASS rational formula and direct-cycle replay
+g= 3.370896 ideal_wall_gain= 0.02187966185977126 sigma_ratio= 6.760513697534045
+rate_threshold= 0.6666666666666666 fidelity_rate_threshold= 0.8435629399180732
+T_threshold_ideal= 30.303030303030305 T_threshold_fidelity= 38.34376999627605

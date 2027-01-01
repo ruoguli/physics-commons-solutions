@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{A Time-Normalized Bound for Entangled Optical Clock Comparisons}
+\author{Ruogu Li \\ DEEPCURVE}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a practical, conditional wall-clock bound for the long-fibre entangled-clock problem PC-001286. If an entangled state must be generated serially before each Ramsey interrogation, the ideal two-ion shot gain is at most four, so a net wall-clock variance reduction requires the mean generation time to be less than three Ramsey times. Applying the bound to the published 1.2-km ion link, with rate $0.011\,\mathrm{s}^{-1}$ and Bell fidelity $0.959\pm0.015$, shows that even a perfect Bell state would give at most $0.02188$ precision-squared gain at $T_R=0.5\,\mathrm{s}$; the corresponding standard-deviation ratio is at least $6.76$. This is a bounded partial result, not a long-distance clock demonstration.
+\end{abstract}
+\section{Model}
+Let $T_R$ be the Ramsey time and $\tau_g$ the mean serial entanglement-generation time. For an unentangled shot, $N_u=\mathcal T/T_R$; for an entangled shot, $N_e=\mathcal T/(T_R+\tau_g)$. The ideal differential-parity shot gain is at most $g_{\rm shot}=4$, hence
+\[
+G_{\rm wall}=g_{\rm shot}\frac{T_R}{T_R+\tau_g}\le4\frac{T_R}{T_R+\tau_g}.
+\]
+Thus $G_{\rm wall}>1$ requires $\tau_g<3T_R$.
+\section{Fidelity bound}
+For target Bell fidelity $F_B$, positivity gives $F_B\le1/2+|c|$ for the relevant off-diagonal coherence $c$. Since $C_e=2|c|$, $C_e\ge2F_B-1$. Against the ideal correlated-unentangled contrast $C_u=1/2$, the guaranteed shot-gain expression is $g_F=4(2F_B-1)^2$.
+\section{Published benchmark}
+The 1.2-km experiment reports $r_g=0.011\,\mathrm{s}^{-1}$ and $F_B=0.959\pm0.015$, so $\tau_g=90.9091\,$s. At $T_R=0.5\,$s, $G_{\rm wall}\le4(0.5)/(0.5+90.9091)=0.0218797$ and $\sigma_e/\sigma_u\ge6.7605$. The ideal rate threshold is $r_g>2/3\,\mathrm{s}^{-1}$, 60.6 times the reported rate.\section{Limit}
+This result assumes serial generation and no pipelining or quantum memory. It does not address the same-number-of-interrogations criterion and does not rule out a future frequency-converted or repeater-assisted network.
+\end{document}

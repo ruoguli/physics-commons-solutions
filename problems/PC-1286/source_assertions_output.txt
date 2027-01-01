@@ -1,0 +1,7 @@
+PASS Nichol 2m '2'
+PASS Nichol 9ms 'mean duration of 9'
+PASS Nichol 500ms '500'
+PASS Cui rate '0.011'
+PASS Cui fidelity '95.9'
+PASS Cui 1.2km '1.2'
+PASS Krelina clock network '2.5 Quantum Network of Clocks'

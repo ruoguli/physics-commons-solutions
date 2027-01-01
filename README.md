@@ -36,6 +36,9 @@ Ruogu Li | [ruoguli96@gmail.com](mailto:ruoguli96@gmail.com)
 | [PC-11262](problems/PC-11262/) | Exact cold-dispersion asymptotic near 90 degrees (partial result) | [PDF](problems/PC-11262/PAPER_PREVIEW.pdf) · [TeX](problems/PC-11262/PAPER_PREVIEW.tex) · [Result](problems/PC-11262/DERIVATION.md) | Independent asymptotic verifier passes | Filed, review pending ([#17864](https://github.com/OpenRSI-Foundation/physics-commons/issues/17864)) | Not started |
 | [PC-5932](problems/PC-5932/) | Exact two-stream Eckart stress relation (partial result) | [PDF](problems/PC-5932/PAPER_PREVIEW.pdf) · [TeX](problems/PC-5932/PAPER_PREVIEW.tex) · [Result](problems/PC-5932/PARTIAL_RESULT.md) | 4 symbolic identities and 250 projections pass | Filed, review pending ([#17865](https://github.com/OpenRSI-Foundation/physics-commons/issues/17865)) | Not started |
 
+| [PC-1286](problems/PC-1286/) | Time-normalized entangled-clock rate/dead-time bound (partial result) | [PDF](problems/PC-1286/PAPER_PREVIEW.pdf) · [TeX](problems/PC-1286/PAPER_PREVIEW.tex) · [Result](problems/PC-1286/RESULT.md) | Independent rational and direct-cycle replay pass | Materials prepared; issue pending | Not started |
+| [PC-3181](problems/PC-3181/) | Transient parity spectrum benchmark audit and local PTA retuning (partial result) | [PDF](problems/PC-3181/PAPER_PREVIEW.pdf) · [TeX](problems/PC-3181/PAPER_PREVIEW.tex) · [Result](problems/PC-3181/RESULT.md) | Analytic derivative, bin and integral replay pass | Materials prepared; issue pending | Not started |
+
 A checker pass applies to the registered formal statement under its recorded
 definitions and assumptions. Physical interpretation, novelty, and review
 decisions require their own evidence. The further-exploration pages describe proposed
