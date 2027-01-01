@@ -1,0 +1,16 @@
+PC-010233 novelty and duplicate check
+Date: 2027-01-02 (Asia/Singapore)
+
+1. GitHub all-state solution issues, exact quoted identifiers:
+   gh issue list -R OpenRSI-Foundation/physics-commons --state all --search '"PC-010233"' --json number,title,url,state --limit 20
+   gh issue list -R OpenRSI-Foundation/physics-commons --state all --search '"PC-10233"' --json number,title,url,state --limit 20
+   Result: both empty. (Unquoted search is fuzzy and returns false positives; it was not used for this conclusion.)
+
+2. Current accepted-contribution export:
+   https://openrsi.foundation/openrsi-physics/data/commons_contributions.json
+   Stream-scanned the `solutions` records for exact problem IDs PC-010233 / PC-10233 / 10233 on 2027-01-02. Result: 0 exact matches. The export contained 11,717 solution records at the time of scan.
+
+3. Literature opened and compared:
+   - Ivan Cuezva, arXiv:2609.24449v1 (2026), §§2–6. Section 6 explicitly asks whether an injective finite local rule can be nonpermutive in every coordinate. Section 4 records A*BA and its symbol-conjugate B*AB in the monodromy image.
+   - Zin Arai, Physica D 334 (2016), 133–140, §4, Proposition 7. The reported loop monodromy rho(gamma_s) interchanges 0010 and 0110, which is exactly marker A*BA (A=0, B=1).
+   The packet claims novelty as an explicit answer to Cuezva's auxiliary question relative to the prior PC record. It does not claim an exhaustive priority search across all literature or a classification of radius-three rules.
