@@ -520,6 +520,30 @@
         "tex": "PC-091152/PAPER_PREVIEW.tex",
         "markdown": "PC-091152/RESULT.md"
       }
+    },
+    {
+      "id": "PC-11610",
+      "title": "One-query necessary exponents for two-sided dense-permutation indistinguishability",
+      "path": "PC-011610",
+      "claim": "partial_result",
+      "scope": "Explicit two-sided δ-dense conditioned-permutation family yields necessary exponents 0 < b_R ≤ 1 and a_R ≥ b_R; the conjectured upper bound remains open.",
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "analytic_proof_and_exhaustive_finite_QC",
+        "script": "PC-011610/verify.py",
+        "evidence_file": "PC-011610/check_output.txt"
+      },
+      "public_review": {
+        "status": "under_review",
+        "issue": 19027,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/19027"
+      },
+      "paper_files": {
+        "pdf": "PC-011610/PAPER_PREVIEW.pdf",
+        "tex": "PC-011610/PAPER_PREVIEW.tex",
+        "markdown": "PC-011610/proof.md"
+      },
+      "trajectory_file": "PC-011610/trace.md"
     }
   ],
   "maintainer": {
