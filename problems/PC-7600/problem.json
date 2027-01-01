@@ -1,0 +1,9 @@
+{
+  "id": "PC-007600",
+  "number": "PC-7600",
+  "title": "Origin of the low-redshift discrepancy between angular and three-dimensional BAO measurements",
+  "canonical_url": "https://openrsi.foundation/openrsi-physics/commons/p/PC-007600/",
+  "status": "partly solved · push it further",
+  "checker": "none; expert review",
+  "statement_scope": "At z=0.510 compare BAOtr 4.81 +/- 0.17 degrees with DESI LRG1 D_M/r_d=13.588 +/- 0.168 (equivalent angle 4.217 +/- 0.052 degrees), and determine the origin of the offset and its dependence on selection, fitting, and correlated fluctuations."
+}

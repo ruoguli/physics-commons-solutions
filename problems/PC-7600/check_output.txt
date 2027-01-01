@@ -1,0 +1,8 @@
+$ python3 submission/verify.py
+{"claims": 5, "claims_passed": 5, "desi_exact": {"pull_max": 5.038050679561926, "pull_min": 2.669169082637996, "pull_rho0": 3.3355622954786286, "sigma_deg": 0.05225099113589048, "theta_deg": 4.216774525874429}, "desi_rounded": {"pull_max": 5.025423728813558, "pull_min": 2.671171171171171, "pull_rho0": 3.3356745142860627}, "sdss_rounded": {"pull_max": 5.004289221341021, "pull_min": 2.222860121488172, "pull_rho0": 2.8729271998139696}, "valid": true}
+$ python3 submission/qc_independent.py
+DESI exact rho=-1 2.669169082638 rho=0 3.335562295479 rho=+1 5.038050679562
+SDSS rounded rho=-1 2.222860121488 rho=0 2.872927199814 rho=+1 5.004289221341
+independent QC: PASS (monotone pull and endpoint equality)
+$ pdflatex -interaction=nonstopmode -halt-on-error PAPER_PREVIEW.tex
+exit_code=0; PDF=PAPER_PREVIEW.pdf; bytes=154931

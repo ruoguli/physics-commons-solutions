@@ -1,0 +1,45 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{A correlation-robust diagnostic for the\\ $z=0.510$ BAOtr--3D discrepancy}
+\author{Ruogu Li \textbar{} DEEPCURVE}
+\date{2027-01-01}
+\begin{document}
+\maketitle
+\begin{abstract}
+The published BAOtr--DESI comparison reports a $3.34\sigma$ angle-space pull after treating the two quoted errors as independent, while the cross-covariance is unavailable. We profile the same scalar Gaussian diagnostic over every admissible correlation coefficient. The standardized residual is bounded below by the observed difference divided by the sum of the two marginal errors. At $z=0.510$ this gives $2.669$ for the pinned DESI values (or $2.671$ using rounded source values), and $2.223$ for the SDSS DR12 comparison. This is a conditional statistical bound, not a p-value or an explanation of survey systematics.
+\end{abstract}
+\section{Setup}
+Let the two angle estimates have marginal errors $s_1,s_2$ and correlation $\rho$. Their difference has variance
+\[
+ V_\Delta=s_1^2+s_2^2-2\rho s_1s_2,
+ \qquad -1\leq\rho\leq 1.
+\]
+For observed difference $d$, define $T(\rho)=d/\sqrt{V_\Delta}$. Since $V_\Delta\leq(s_1+s_2)^2$, 
+\[
+ T(\rho)\geq \frac{d}{s_1+s_2},
+ \tag{1}
+\]
+with equality at $\rho=-1$. This profiles the diagnostic over unknown scalar cross-correlation.
+\section{$z=0.510$ numbers}
+The pinned values in Sec.~VII.1 of arXiv:2611.12556v2 are $x=D_M/r_d=13.58758434$ and $s_x=0.16836678$. Converting to an equivalent angle and using first-order propagation gives
+\[
+ \theta_2=\frac{180^\circ/\pi}{x}=4.216774526^\circ,
+ \quad s_2=\frac{180^\circ}{\pi}\frac{s_x}{x^2}=0.052250991^\circ.
+\]
+For BAOtr, $\theta_1=4.81^\circ$ and $s_1=0.17^\circ$, so $d=0.593225474^\circ$. Equation (1) gives
+\[
+ T(0)=3.3355623,\qquad T_{\min}=2.6691691,\qquad T_{\max}=5.0380507.
+\]
+The rounded $4.217\pm0.052^\circ$ values give $T(0)=3.3356745$ and $T_{\min}=2.6711712$. The SDSS DR12 point gives $T(0)=2.8729272$ and $T_{\min}=2.2228601$.
+\section{Novelty and limits}
+The 3.34 and 3.70 diagnostics, the missing-cross-covariance caveat, and the open systematic explanation are already reported in arXiv:2602.11936, 2604.11106, 2610.10215, and 2611.12556. The new contribution here is the explicit correlation profile and lower envelope in Eq.~(1). It constrains only statistical correlation under a scalar Gaussian model. Selection-window effects, method-specific biases, non-Gaussian likelihoods, and shared systematic mean shifts remain open.
+\section*{References}
+\begin{itemize}
+\item Xu et al., arXiv:2602.11936v4, Sec.~III.4.1.
+\item Pantos and Perivolaropoulos, arXiv:2604.11106v2, Sec.~7.
+\item Paopiamsap et al., arXiv:2610.10215v1, Sec.~5.3.
+\item Magklara and Perivolaropoulos, arXiv:2611.12556v2, Sec.~VII.1.
+\end{itemize}
+\end{document}
