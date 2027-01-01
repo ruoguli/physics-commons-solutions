@@ -1,0 +1,4 @@
+radius-1 rule-table survivors for periodic lengths 1..8: [(15, [0]), (51, [1]), (85, [2]), (170, [2]), (204, [1]), (240, [0])]
+marker patterns screened (left/right lengths 1..2): 12
+ordered composition pairs checked (sum-radius <= 4): 144
+composition pairs with no permutive coordinate: [((0,), (1, 0), (1,), (0, 0), 4), ((0,), (1, 0), (1,), (0, 1), 4), ((0,), (1, 0), (0, 1), (0,), 4), ((0,), (1, 0), (0, 1), (0, 0), 4), ((0,), (1, 0), (0, 1), (0, 1), 4), ((0,), (1, 0), (1, 0), (1, 1), 4), ((0,), (1, 0), (1, 1), (0, 1), 4), ((1,), (0, 0), (0,), (1, 0), 4), ((1,), (0, 0), (0, 0), (1,), 4), ((1,), (0, 0), (1, 0), (1,), 4)]

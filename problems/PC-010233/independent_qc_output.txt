@@ -1,0 +1,8 @@
+independent method: direct marker updates on cyclic arrays
+independently generated G truth table contexts: 128
+radius-three reduction contexts checked: 512
+G truth table matches primary verifier: True
+nonpermutivity witnesses independently found: [(-3, ('0000000', 0, '1000000', 0)), (-2, ('0000000', 0, '0100000', 0)), (-1, ('0000010', 0, '0010010', 0)), (0, ('0000100', 0, '0001100', 0)), (1, ('0000000', 0, '0000100', 0)), (2, ('0000000', 0, '0000010', 0)), (3, ('0000000', 0, '0000001', 0))]
+both inverse identities pass on periodic configurations by length: [(1, 2), (2, 4), (3, 8), (4, 16), (5, 32), (6, 64), (7, 128), (8, 256), (9, 512), (10, 1024)]
+total periodic configurations checked in each inverse direction: 2046
+verdict: PASS

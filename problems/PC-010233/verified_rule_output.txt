@@ -1,0 +1,18 @@
+alphabet: A=0, B=1; windows: left-to-right, lexicographic
+phi=A*BA; psi=B*AB; P=psi o phi; G_i=P(x)_(i-1)
+P local essential offsets: [-2, -1, 0, 1, 2, 3, 4]
+P inverse local essential offsets: [-2, -1, 0, 1, 2, 3, 4]
+individual marker involution checks: [('A*BA', 512), ('B*AB', 512)]
+inverse composition checks: [('Ginv o G', 131072), ('G o Ginv', 131072)]
+G centered radius: 3
+G essential offsets: [-3, -2, -1, 0, 1, 2, 3]
+G nonpermutive offsets: [-3, -2, -1, 0, 1, 2, 3]
+G truth table for 0000000 through 1111111: 00000000111100001101001000001111001000010000110011111111111111110000000011110000111111110000111100100001000011001101001011111111
+nonpermutivity witnesses: (input with coordinate 0, output, input with coordinate 1, output)
+-3 ('0000000', 0, '1000000', 0)
+-2 ('0000000', 0, '0100000', 0)
+-1 ('0000010', 0, '0010010', 0)
+0 ('0000100', 0, '0001100', 0)
+1 ('0000000', 0, '0000100', 0)
+2 ('0000000', 0, '0000010', 0)
+3 ('0000000', 0, '0000001', 0)
