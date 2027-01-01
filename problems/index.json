@@ -37,7 +37,9 @@
         "evidence_file": "PC-1286/qc_output.txt"
       },
       "public_review": {
-        "status": "not_submitted"
+        "status": "under_review",
+        "issue": 18026,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/18026"
       },
       "paper_files": {
         "pdf": "PC-1286/PAPER_PREVIEW.pdf",
@@ -259,7 +261,9 @@
         "evidence_file": "PC-3181/verification.txt"
       },
       "public_review": {
-        "status": "not_submitted"
+        "status": "under_review",
+        "issue": 18027,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/18027"
       },
       "paper_files": {
         "pdf": "PC-3181/PAPER_PREVIEW.pdf",
@@ -507,7 +511,9 @@
         "evidence_file": "PC-091152/check_spectra.out"
       },
       "public_review": {
-        "status": "not_submitted"
+        "status": "under_review",
+        "issue": 18044,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/18044"
       },
       "paper_files": {
         "pdf": "PC-091152/PAPER_PREVIEW.pdf",
