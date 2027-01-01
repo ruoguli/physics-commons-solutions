@@ -1,81 +1,66 @@
-# PC-009915 audit and bounded partial result
+# PC-009915 common-window partial result
 
-**Verdict: GO-PARTIAL (subject to coordinator novelty review).**
+**Verdict: GO-PARTIAL, limited to a common 66-year diagnostic.**
 
-## Exact problem
+## Question
 
-**PC-009915 — Warming and cooling per unit CO2 in the TIPMIP overshoot experiments.** The card asks, at the 2 C and 4 C branch points, how global-mean surface-air-temperature rise per unit CO2 emitted compares with the fall per unit CO2 removed, and how consistent this departure from equality is across models.
+PC-009915 asks how global-mean surface-air-temperature change per unit emitted carbon compares with the cooling change per unit removed carbon in the TIPMIP overshoot experiments, at the 2°C and 4°C branch points, and how consistent the comparison is across models.
 
-## Result
+## Revised result using one cooling interval for every model
 
-I independently reprocessed the public GMSAT files attached to the TIPMIP protocol paper (Zenodo record 17055322). For each model and branch:
+The earlier packet compared the final available negative-emission endpoints. Those endpoints span different durations, so their ratios are retained only as an audit trail in `endpoint_metrics.py` and `endpoint_metrics.json`. They are not used for the cross-model conclusion here.
 
-- use the protocol's centered 31-year GMSAT mean;
-- let `t0` be the first ramp-up model year in the public file and `tb` the first year of the corresponding zero-emission branch;
-- let `tr` be the first year of the negative-emission branch (the prescribed 50-year zero-emission delay);
-- let `te` be the last negative-branch year for which a centered 31-year mean is available;
-- compute `S+ = GWL/[X (tb-t0)]` and `S- = [T31(tr)-T31(te)]/[X (te-tr)]`, where `X` is the model's absolute emission rate in GtC yr^-1.
+I reprocessed the public annual GMSAT data for all seven models with a public negative-emission branch. Every cooling slope now uses the first 66 elapsed years after the negative-emission branch begins. This is the shortest complete interval among the seven published branches. For each branch I apply the protocol's centered 31-year mean and set `t_e = t_r + 66`, where `t_r` is the first negative-emission year. The warming slope uses the duration from the first ramp-up year `t_0` to the corresponding zero-emission branch year `t_b`:
 
-Thus `S-/S+` is an endpoint secant ratio over the public negative branch. The endpoint need not reach the preindustrial baseline, which is necessary for reproducibility because several public files stop before that crossing.
+`S+ = GWL / [X (t_b - t_0)]`
 
-| Model | 2 C ratio | 4 C ratio |
+`S- = [T31(t_r) - T31(t_r + 66)] / (66 X)`
+
+Here `X` is the magnitude of the model's prescribed emission rate in GtC yr^-1. The reported ratio is `S-/S+`. The common interval is a finite-window diagnostic. It does not estimate a complete return to the preindustrial baseline.
+
+| Model | 2°C ratio | 4°C ratio |
 |---|---:|---:|
-| GFDL-ESM2M | 0.9223 | 0.9503 |
-| UKESM1-2 | 0.9487 | 0.7672 |
-| EC-Earth3-ESM-1 | 1.1982 | 1.1768 |
-| CESM2 | 0.8424 | 0.7704 |
-| MIROC-ES2L | 1.0834 | 1.1095 |
-| NorESM2 | 1.0326 | 0.9505 |
-| ACCESS-ESM1-5 | 0.9770 | 0.8752 |
-| **Range** | **0.8424–1.1982** | **0.7672–1.1768** |
-| **Mean (SD)** | **1.0007 (0.1164)** | **0.9428 (0.1569)** |
+| GFDL-ESM2M | 1.0028 | 0.7146 |
+| UKESM1-2 | 0.9487 | 0.7096 |
+| EC-Earth3-ESM-1 | 1.1842 | 1.0710 |
+| CESM2 | 1.0482 | 1.0528 |
+| MIROC-ES2L | 1.1264 | 0.9921 |
+| NorESM2 | 1.0466 | 1.3723 |
+| ACCESS-ESM1-5 | 1.1182 | 0.7121 |
+| **Range** | **0.9487–1.1842** | **0.7096–1.3723** |
+| **Mean (sample SD)** | **1.0679 (0.0804)** | **0.9463 (0.2500)** |
 
-The seven-model endpoint calculation therefore shows an approximately symmetric ensemble mean at 2 C and a lower mean cooling/warming ratio at 4 C, with substantial inter-model spread. It is a bounded partial result, not a full all-model baseline-crossing analysis.
-
-### ACCESS-ESM1-5 emission-rate correction
-
-The ACCESS-ESM1-5 emission rate is **12.0 GtC yr$^{-1}$**, following Jones et al. (2026), Table 4. The earlier value 15.39 GtC yr$^{-1}$ was erroneous for ACCESS and has been replaced in `analyze.py`, `endpoint_metrics.py`, and `independent_qc.py`. The reported endpoint ratios above are unchanged because the common emission-rate factor cancels algebraically in $S_-/S_+$. The absolute carbon masses and per-carbon slopes do change. With 12.0 GtC yr$^{-1}$, ACCESS 2 C uses 1,116 GtC emitted and 1,188 GtC removed, with $S_+=0.00179211$ and $S_-=0.00181384$ K/GtC. At 4 C it uses 2,172 GtC emitted and 2,676 GtC removed, with $S_+=0.00184162$ and $S_-=0.00163099$ K/GtC. The 2 C and 4 C ratios remain 1.0121 and 0.8856. The source is Jones et al., Table 4 (ACCESS-ESM1-5 emission rate), DOI `10.5194/gmd-19-6941-2026`.
-
+The 2°C mean is 1.0679 across these seven models, with values on both sides of unity. The 4°C mean is 0.9463, and its wider spread includes values substantially above and below unity. These descriptive summaries do not establish a consistent model-independent asymmetry, statistical significance, or a causal mechanism. The result is limited to the first common 66-year cooling window and the seven available model branches.
 
 ## Literature and novelty map
 
 | Claim | Classification | Evidence / locator |
 |---|---|---|
-| TIPMIP protocol branches at the first 31-year-mean 2 C and 4 C crossings, waits 50 years at zero emissions, then applies the negative of the ramp-up rate | Already published | Jones et al. (2026), GMD 19, 6941, DOI `10.5194/gmd-19-6941-2026`, Section 3 and Table 1. |
-| A GFDL single-model path is approximately symmetric | Already published | Jones et al., Section 5, Figure 2 discussion. |
-| The multi-model departure from equal warming/cooling rates remains to be established | Already published as the open gap | Jones et al., Section 3.1 and Section 5: the protocol paper says this is an emergent property and that the degree to which it holds for the ensemble will be assessed in forthcoming studies. |
-| Exact seven-model endpoint ratios and the range/mean/SD above | **Independent extension** | Recomputed from the paper's small public GMSAT files in Zenodo record `17055322`; these ratios are not tabulated in Jones et al. |
-| Carbon-cycle asymmetry can cause non-equal TCRE/TCRR | Already published, but different experiment | Chimuka & Zickfeld (2026), Biogeosciences 23, 6211–6228, DOI `10.5194/bg-23-6211-2026`, Sections 2–3; one UVic model with symmetric concentration-driven experiments, not the TIPMIP multi-model endpoint analysis. |
-| Emissions-driven reversibility diagnostics and ZEC context | Already published, different protocol | Sanderson et al. (2025), flat10MIP, GMD 18, 5699, DOI `10.5194/gmd-18-5699-2025`, Sections 2–3. |
+| TIPMIP branches at the first centered-31-year-mean 2°C and 4°C crossings, has a 50-year zero-emission delay, then applies negative emissions | Published protocol | Jones et al. (2026), GMD 19, 6941, DOI `10.5194/gmd-19-6941-2026`, Section 3 and Table 1. |
+| A GFDL single-model path is approximately symmetric | Published example | Jones et al. (2026), Section 5 and Figure 2 discussion. |
+| Exact seven-model ratios over a uniform first 66-year cooling window | Independent extension | Recomputed from the public GMSAT files in Zenodo record `17055322`; not tabulated in the protocol paper. |
+| Carbon-cycle asymmetry can cause non-equal TCRE/TCRR | Published, different experiment | Chimuka & Zickfeld (2026), Biogeosciences 23, 6211–6228, DOI `10.5194/bg-23-6211-2026`, Sections 2–3. This is a one-model concentration-driven study, not this TIPMIP multi-model window calculation. |
+| Emissions-driven reversibility diagnostics and ZEC context | Published, different protocol | Sanderson et al. (2025), flat10MIP, GMD 18, 5699, DOI `10.5194/gmd-18-5699-2025`, Sections 2–3. |
 
-No exact `PC-009915` issue or accepted contribution was found in all GitHub issue states, and the local accepted-contribution index has no exact PC entry.
+No exact `PC-009915` issue or accepted contribution was found in the searched GitHub issue states or the local accepted-contribution index.
 
-## Independent QC
+## Independent replay
 
-A separate script, `independent_qc.py`, re-parses the MIROC and ACCESS source rows without importing `analyze.py` and reproduces the branch-start temperatures, endpoints, slopes and ratios. Output:
+`common_interval_metrics.py` parses the seven source datasets and calculates all 14 ratios. `independent_common_interval_qc.py` uses a separately written parser and direct 31-year averaging, then checks both smoothed endpoints and all ratios against the primary results within `5e-13`. Its saved output reports a pass for all 14 branch ratios.
 
-```text
-MIROC-ES2L GWL2 ... ratio=1.116428399  [baseline-crossing replay]
-MIROC-ES2L GWL4 ... ratio=1.117327128  [baseline-crossing replay]
-ACCESS-ESM1-5 GWL2 ... ratio=1.012121212 [baseline-crossing replay]
-ACCESS-ESM1-5 GWL4 ... ratio=0.885624910 [baseline-crossing replay]
-```
-
-The endpoint replay in `endpoint_metrics.py` independently yields the seven-model table above. Baseline-crossing and endpoint definitions are deliberately distinguished: the former is available for MIROC and ACCESS (and GFDL), while the latter is needed to include the other public branches that stop above baseline.
-
-ACCESS source temperatures are rounded to 0.1 K. Perturbing its baseline by +/-0.1 K changes the 2 C ratio to 0.988–1.032 and the 4 C ratio to 0.876–0.919, so the qualitative ACCESS result is not robust to the source's rounding at 4 C. The seven-model endpoint ratios do not require a baseline value.
-
-No official checker exists; the card uses expert review. No public issue or repository was mutated.
+The packet also retains the earlier baseline-crossing calculations where the available data support them. Those calculations have different endpoints and do not define the common-window table above. The older variable-length endpoint table is retained for traceability only and is superseded for this comparison.
 
 ## Reproduction
 
 ```sh
+python3 common_interval_metrics.py > common_interval_66y_output.txt
+python3 independent_common_interval_qc.py > independent_common_interval_qc_output.txt
 python3 analyze.py > check_output.txt
-python3 independent_qc.py
-python3 endpoint_metrics.py
+python3 independent_qc.py > independent_qc_output.txt
+python3 endpoint_metrics.py > endpoint_output.txt
 ```
 
-The scripts use Python 3 standard-library modules only. `metrics.json` contains baseline-crossing calculations where available; `endpoint_metrics.json` contains the seven-model endpoint table. The public source files are under `data/` and are all small ASCII/CSV files from Zenodo record 17055322.
+The scripts use Python 3 standard-library modules only. Source files are small ASCII/CSV GMSAT files from Zenodo record `17055322`.
 
 ## Sources
 
@@ -87,12 +72,11 @@ The scripts use Python 3 standard-library modules only. `metrics.json` contains 
 
 ## Packet status
 
-- `analyze.py`: baseline-crossing and source parsing replay.
-- `endpoint_metrics.py`: independent seven-model endpoint analysis.
-- `independent_qc.py`: separate row-level replay for MIROC and ACCESS.
-- `metrics.json`, `endpoint_metrics.json`, `check_output.txt`: numerical output.
-- `PAPER_PREVIEW.tex`, `PAPER_PREVIEW.pdf`: short manuscript preview.
-- `README.md`, `log.md`: reproduction and research log.
-- No official checker and no public mutation.
+- `common_interval_metrics.py` and `common_interval_66y_metrics.json` contain the primary uniform-window calculation.
+- `independent_common_interval_qc.py` independently replays all 14 ratios and endpoint temperatures.
+- `endpoint_metrics.py` and its output preserve the earlier variable-length endpoint calculation for audit only.
+- `analyze.py`, `independent_qc.py`, and their outputs preserve baseline-crossing calculations where available.
+- `PAPER_PREVIEW.tex` and `PAPER_PREVIEW.pdf` summarize the common-window result.
+- No official checker exists. No public issue or repository was mutated by the calculation itself.
 
-Contributor line for a future solution issue: `Ruogu Li | DEEPCURVE | https://github.com/ruoguli | ruoguli | solver`.
+Contributor line for the solution issue: `Ruogu Li | DEEPCURVE | https://github.com/ruoguli | ruoguli | solver`.

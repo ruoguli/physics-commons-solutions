@@ -1,0 +1,226 @@
+[
+  {
+    "model": "GFDL-ESM2M",
+    "rate_GtCyr": 18.491,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 98,
+        "removal_start_year": 148,
+        "common_end_year": 214,
+        "window_years": 66,
+        "T_start_K": 288.73121003181706,
+        "T_end_K": 287.36652005103326,
+        "warm_K_per_GtC": 0.0011150590395884986,
+        "cool_K_per_GtC": 0.0011182262138860297,
+        "ratio": 1.0028403646668789
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 204,
+        "removal_start_year": 254,
+        "common_end_year": 320,
+        "window_years": 66,
+        "T_start_K": 291.0364182995212,
+        "T_end_K": 290.10713737241684,
+        "warm_K_per_GtC": 0.001065622924532851,
+        "cool_K_per_GtC": 0.0007614522766229794,
+        "ratio": 0.7145607128870523
+      }
+    }
+  },
+  {
+    "model": "UKESM1-2",
+    "rate_GtCyr": 8.0,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 95,
+        "removal_start_year": 145,
+        "common_end_year": 211,
+        "window_years": 66,
+        "T_start_K": 288.8351635483871,
+        "T_end_K": 287.50293161290324,
+        "warm_K_per_GtC": 0.0026595744680851063,
+        "cool_K_per_GtC": 0.002523166544476956,
+        "ratio": 0.9487106207233355
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 195,
+        "removal_start_year": 245,
+        "common_end_year": 311,
+        "window_years": 66,
+        "T_start_K": 291.2031203225807,
+        "T_end_K": 290.23753612903226,
+        "warm_K_per_GtC": 0.002577319587628866,
+        "cool_K_per_GtC": 0.0018287579423265324,
+        "ratio": 0.7095580816226946
+      }
+    }
+  },
+  {
+    "model": "EC-Earth3-ESM-1",
+    "rate_GtCyr": 12.4,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 104,
+        "removal_start_year": 154,
+        "common_end_year": 220,
+        "window_years": 66,
+        "T_start_K": 289.8763548387097,
+        "T_end_K": 288.35870967741937,
+        "warm_K_per_GtC": 0.0015659254619480112,
+        "cool_K_per_GtC": 0.0018544051335414441,
+        "ratio": 1.1842231182795662
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 206,
+        "removal_start_year": 256,
+        "common_end_year": 322,
+        "window_years": 66,
+        "T_start_K": 292.17216129032255,
+        "T_end_K": 290.79293548387096,
+        "warm_K_per_GtC": 0.0015735641227380016,
+        "cool_K_per_GtC": 0.0016852710245009608,
+        "ratio": 1.0709897360703606
+      }
+    }
+  },
+  {
+    "model": "CESM2",
+    "rate_GtCyr": 10.0,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 116,
+        "removal_start_year": 166,
+        "common_end_year": 232,
+        "window_years": 66,
+        "T_start_K": 289.1044193548387,
+        "T_end_K": 287.90127096774194,
+        "warm_K_per_GtC": 0.0017391304347826088,
+        "cool_K_per_GtC": 0.0018229521016617368,
+        "ratio": 1.0481974584554987
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 231,
+        "removal_start_year": 281,
+        "common_end_year": 347,
+        "window_years": 66,
+        "T_start_K": 291.3553225806451,
+        "T_end_K": 290.14687419354834,
+        "warm_K_per_GtC": 0.0017391304347826088,
+        "cool_K_per_GtC": 0.0018309824046920911,
+        "ratio": 1.0528148826979524
+      }
+    }
+  },
+  {
+    "model": "MIROC-ES2L",
+    "rate_GtCyr": 15.39,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 26,
+        "zero_branch_year": 125,
+        "removal_start_year": 175,
+        "common_end_year": 241,
+        "window_years": 66,
+        "T_start_K": 289.9862677419355,
+        "T_end_K": 288.4844451612903,
+        "warm_K_per_GtC": 0.001312671877974022,
+        "cool_K_per_GtC": 0.001478550200489478,
+        "ratio": 1.126366935483887
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 26,
+        "zero_branch_year": 240,
+        "removal_start_year": 290,
+        "common_end_year": 356,
+        "window_years": 66,
+        "T_start_K": 292.1398645161291,
+        "T_end_K": 290.9160225806451,
+        "warm_K_per_GtC": 0.0012145281861628803,
+        "cool_K_per_GtC": 0.0012048771688463196,
+        "ratio": 0.99205369012715
+      }
+    }
+  },
+  {
+    "model": "NorESM2",
+    "rate_GtCyr": 16.807,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 102,
+        "removal_start_year": 152,
+        "common_end_year": 218,
+        "window_years": 66,
+        "T_start_K": 289.4433380645162,
+        "T_end_K": 288.07554161290324,
+        "warm_K_per_GtC": 0.0011781983815088834,
+        "cool_K_per_GtC": 0.0012330688796812173,
+        "ratio": 1.046571527370512
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 208,
+        "removal_start_year": 258,
+        "common_end_year": 324,
+        "window_years": 66,
+        "T_start_K": 291.7254312903226,
+        "T_end_K": 289.97523645161294,
+        "warm_K_per_GtC": 0.0011497394834048041,
+        "cool_K_per_GtC": 0.0015778011314817064,
+        "ratio": 1.3723118621700747
+      }
+    }
+  },
+  {
+    "model": "ACCESS-ESM1-5",
+    "rate_GtCyr": 12.0,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 101,
+        "zero_branch_year": 194,
+        "removal_start_year": 244,
+        "common_end_year": 310,
+        "window_years": 66,
+        "T_start_K": 289.7741935483871,
+        "T_end_K": 288.18709677419355,
+        "warm_K_per_GtC": 0.0017921146953405018,
+        "cool_K_per_GtC": 0.002003910068426169,
+        "ratio": 1.1181818181818024
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 101,
+        "zero_branch_year": 282,
+        "removal_start_year": 332,
+        "common_end_year": 398,
+        "window_years": 66,
+        "T_start_K": 291.9935483870967,
+        "T_end_K": 290.9548387096774,
+        "warm_K_per_GtC": 0.001841620626151013,
+        "cool_K_per_GtC": 0.0013115021179536865,
+        "ratio": 0.7121456500488518
+      }
+    }
+  }
+]

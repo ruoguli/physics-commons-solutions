@@ -1,19 +1,18 @@
-# PC-009915: TIPMIP warming/cooling endpoint ratios
+# PC-009915: TIPMIP warming/cooling common-window ratios
 
-This packet contains a bounded seven-model endpoint analysis of the TIPMIP overshoot experiment. It computes cooling-per-removed-CO2 divided by warming-per-emitted-CO2 at the 2 C and 4 C branches using the public Zenodo GMSAT files. Several branches end above the preindustrial baseline, so the endpoint secant is reported explicitly and is not called a baseline-crossing estimate.
+This packet reports a bounded seven-model diagnostic from the public TIPMIP overshoot GMSAT data. To address the review request about unequal endpoint durations, every model now uses the same first 66 elapsed years after its negative-emission branch begins, with the protocol's centered 31-year GMSAT mean.
 
 ## Result
 
-The ACCESS-ESM1-5 emission rate is 12.0 GtC/yr from Jones et al. (2026), Table 4. Its corrected carbon masses and per-carbon slopes are reported in `RESULT.md`. The seven-model endpoint ratios have range 0.8424–1.1982, mean 1.0007 (SD 0.1164) at 2 C, and range 0.7672–1.1768, mean 0.9428 (SD 0.1569) at 4 C. This is a partial result; it does not establish a universal ratio or causal mechanism.
+The cooling-to-warming slope ratio ranges from 0.9487 to 1.1842 at 2°C, with mean 1.0679 and sample SD 0.0804. At 4°C it ranges from 0.7096 to 1.3723, with mean 0.9463 and sample SD 0.2500. Values at both branch points span unity, and the 4°C model spread is wide. These finite-window summaries do not establish a model-independent asymmetry or causal mechanism.
+
+The earlier calculation used the last available negative-branch year for each model, yielding unequal windows. Its script and outputs remain in the packet for audit only and are superseded for cross-model comparison.
 
 ## Reproduce
 
 ```sh
-python3 analyze.py > check_output.txt
-python3 independent_qc.py
-python3 endpoint_metrics.py
+python3 common_interval_metrics.py > common_interval_66y_output.txt
+python3 independent_common_interval_qc.py > independent_common_interval_qc_output.txt
 ```
 
-See `RESULT.md` for exact definitions, source locators, novelty comparison and limitations. `PAPER_PREVIEW.tex` and `PAPER_PREVIEW.pdf` are the manuscript preview.
-
-Public review issue: pending at the time of this commit.
+See `RESULT.md` for definitions, literature context, limitations and the other audit commands. `PAPER_PREVIEW.tex` and `PAPER_PREVIEW.pdf` are the updated manuscript preview.

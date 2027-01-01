@@ -193,6 +193,6 @@ def main():
     out = Path(__file__).parent / "metrics.json"
     out.write_text(json.dumps(results,indent=2)+"\n")
     print(json.dumps(results,indent=2))
-    print("wrote",out)
+    print("wrote metrics.json")
 
 if __name__ == "__main__": main()

@@ -176,4 +176,4 @@
     }
   }
 ]
-wrote /opt/solution_campaign_20270101/admin_work/problems/PC-9915/metrics.json
+wrote metrics.json

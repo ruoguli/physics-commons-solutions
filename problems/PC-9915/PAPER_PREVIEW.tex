@@ -1,37 +1,40 @@
 \documentclass{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
-\title{A reproducible endpoint audit of warming/cooling per carbon in TIPMIP}
+\title{A common-window audit of warming and cooling per carbon in TIPMIP}
 \author{Ruogu Li -- DEEPCURVE}
 \date{2027-01-02}
 \begin{document}
 \maketitle
 \section*{Scope}
-PC-009915 asks how warming per unit emitted CO$_2$ compares with cooling per unit removed CO$_2$ in the two TIPMIP branches at 2 and 4 degree global warming levels. The published protocol paper reports a GFDL example and states that the multi-model symmetry question remains open.
+PC-009915 asks how warming per unit emitted carbon compares with cooling per unit removed carbon in TIPMIP overshoot branches at 2 and 4 degrees of global warming. The protocol paper reports a GFDL example and leaves the multi-model comparison for future work. The present calculation is limited to the seven models with public negative-emission GMSAT branches.
 \section*{Method}
-For each branch, the source annual GMSAT series is reduced with a centered 31-year mean, following the protocol. If the zero-emission branch begins in model year $t_b$ and the negative branch begins after the prescribed 50-year zero-emission delay at $t_r$, the secant rates are
+For each branch, annual GMSAT is reduced with a centered 31-year mean, following the protocol. Let $t_0$ be the first ramp-up year, $t_b$ the first year of the corresponding zero-emission branch, and $t_r$ the first negative-emission year after the prescribed 50-year zero-emission delay. To compare models over a uniform interval, set $t_e=t_r+66$ for every model. The first 66 years are the shortest complete negative-emission interval among the seven branches. The secant slopes are
 \[
  S_+ = \frac{GWL}{X(t_b-t_0)},\qquad
- S_- = \frac{T_{31}(t_r)-T_{31}(t_e)}{X(t_e-t_r)},
+ S_- = \frac{T_{31}(t_r)-T_{31}(t_e)}{66X},
 \]
-where $X$ is the model's absolute emission rate and $t_e$ is the last negative-branch year available in the public data. This endpoint definition does not require the branch to reach the preindustrial baseline.
+where $X$ is the model's absolute emission rate in GtC yr$^{-1}$. This is a finite-window diagnostic, not a complete return-to-baseline estimate.
 \section*{Audited values}
 \begin{center}
 \begin{tabular}{lcc}
 \toprule
 Model & 2 degree $S_-/S_+$ & 4 degree $S_-/S_+$\\
 \midrule
-GFDL-ESM2M & 0.9223 & 0.9503\\
-UKESM1-2 & 0.9487 & 0.7672\\
-EC-Earth3-ESM-1 & 1.1982 & 1.1768\\
-CESM2 & 0.8424 & 0.7704\\
-MIROC-ES2L & 1.0834 & 1.1095\\
-NorESM2 & 1.0326 & 0.9505\\
-ACCESS-ESM1-5 & 0.9770 & 0.8752\\
+GFDL-ESM2M & 1.0028 & 0.7146\\
+UKESM1-2 & 0.9487 & 0.7096\\
+EC-Earth3-ESM-1 & 1.1842 & 1.0710\\
+CESM2 & 1.0482 & 1.0528\\
+MIROC-ES2L & 1.1264 & 0.9921\\
+NorESM2 & 1.0466 & 1.3723\\
+ACCESS-ESM1-5 & 1.1182 & 0.7121\\
+\midrule
+Mean (sample SD) & 1.0679 (0.0804) & 0.9463 (0.2500)\\
+Range & 0.9487--1.1842 & 0.7096--1.3723\\
 \bottomrule
 \end{tabular}
 \end{center}
-Across seven models, the endpoint ratio range is 0.842--1.198 at 2 degrees (mean 1.001, SD 0.116) and 0.767--1.177 at 4 degrees (mean 0.943, SD 0.157). The ACCESS-ESM1-5 emission rate is 12.0 GtC yr$^{-1}$, as given in Jones et al. (2026), Table 4. This replaces an erroneous 15.39 value in an earlier packet revision. The ratio is unchanged because that rate cancels from $S_-/S_+$, while the corresponding carbon masses and per-carbon slopes are recomputed. At 2 degrees ACCESS emits/removes 1,116/1,188 GtC, with slopes 0.00179211/0.00181384 K/GtC; at 4 degrees it emits/removes 2,172/2,676 GtC, with slopes 0.00184162/0.00163099 K/GtC. ACCESS source values are rounded to 0.1 K; shifting its baseline by $\pm0.1$ K changes its 2-degree ratio to 0.988--1.032 and its 4-degree ratio to 0.876--0.919. These are bounded, reproducible diagnostics rather than a complete all-model estimate.
+At both branch points the model values span unity. The 4-degree values show substantial spread. These summaries do not establish a consistent model-independent asymmetry, statistical significance, or a causal mechanism. The old variable-length endpoint calculation is retained in the packet for audit and is not used for this table.
 \section*{Novelty and limitation}
-The protocol and source data are published by Jones et al. (2026). The exact seven-model endpoint ratios are not tabulated in that paper; the paper explicitly leaves multi-model warming/cooling symmetry for future work. This packet is a bounded partial result: it does not cover models without a public negative branch and does not fit a common endpoint-to-baseline interval.
+The protocol and source data are published by Jones et al. (2026). The uniform first-66-year ratios are not tabulated in that paper. This is a bounded extension over the seven public branches and one common cooling interval. It does not cover models without a public negative branch or establish what happens over longer cooling intervals.
 \end{document}
