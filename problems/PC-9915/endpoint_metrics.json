@@ -1,0 +1,254 @@
+[
+  {
+    "model": "GFDL-ESM2M",
+    "rate_GtCyr": 18.491,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 98,
+        "removal_start_year": 148,
+        "last_centered_year": 265,
+        "T_removal_start_K": 288.73121003181706,
+        "T_last_centered_K": 286.50635750063003,
+        "warm_years": 97,
+        "removed_years": 117,
+        "warm_K_per_GtC": 0.0011150590395884986,
+        "cool_K_per_GtC_endpoint": 0.0010283831918170517,
+        "endpoint_ratio": 0.9222679295946216,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 204,
+        "removal_start_year": 254,
+        "last_centered_year": 569,
+        "T_removal_start_K": 291.0364182995212,
+        "T_last_centered_K": 285.13823872227823,
+        "warm_years": 203,
+        "removed_years": 315,
+        "warm_K_per_GtC": 0.001065622924532851,
+        "cool_K_per_GtC_endpoint": 0.0010126212541395868,
+        "endpoint_ratio": 0.9502622652224763,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      }
+    }
+  },
+  {
+    "model": "UKESM1-2",
+    "rate_GtCyr": 8.0,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 95,
+        "removal_start_year": 145,
+        "last_centered_year": 211,
+        "T_removal_start_K": 288.8351635483871,
+        "T_last_centered_K": 287.50293161290324,
+        "warm_years": 94,
+        "removed_years": 66,
+        "warm_K_per_GtC": 0.0026595744680851063,
+        "cool_K_per_GtC_endpoint": 0.002523166544476956,
+        "endpoint_ratio": 0.9487106207233355,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 195,
+        "removal_start_year": 245,
+        "last_centered_year": 351,
+        "T_removal_start_K": 291.2031203225807,
+        "T_last_centered_K": 289.5264074193548,
+        "warm_years": 194,
+        "removed_years": 106,
+        "warm_K_per_GtC": 0.002577319587628866,
+        "cool_K_per_GtC_endpoint": 0.0019772557821059527,
+        "endpoint_ratio": 0.7671752434571096,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      }
+    }
+  },
+  {
+    "model": "EC-Earth3-ESM-1",
+    "rate_GtCyr": 12.4,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 104,
+        "removal_start_year": 154,
+        "last_centered_year": 234,
+        "T_removal_start_K": 289.8763548387097,
+        "T_last_centered_K": 288.01503225806454,
+        "warm_years": 103,
+        "removed_years": 80,
+        "warm_K_per_GtC": 0.0015659254619480112,
+        "cool_K_per_GtC_endpoint": 0.0018763332466180957,
+        "endpoint_ratio": 1.198226411290316,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 206,
+        "removal_start_year": 256,
+        "last_centered_year": 437,
+        "T_removal_start_K": 292.17216129032255,
+        "T_last_centered_K": 288.01609677419356,
+        "warm_years": 205,
+        "removed_years": 181,
+        "warm_K_per_GtC": 0.0015735641227380016,
+        "cool_K_per_GtC_endpoint": 0.0018517485814155197,
+        "endpoint_ratio": 1.1767862234895627,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      }
+    }
+  },
+  {
+    "model": "CESM2",
+    "rate_GtCyr": 10.0,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 116,
+        "removal_start_year": 166,
+        "last_centered_year": 285,
+        "T_removal_start_K": 289.1044193548387,
+        "T_last_centered_K": 287.3610419354839,
+        "warm_years": 115,
+        "removed_years": 119,
+        "warm_K_per_GtC": 0.0017391304347826088,
+        "cool_K_per_GtC_endpoint": 0.0014650230414745983,
+        "endpoint_ratio": 0.842388248847894,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 231,
+        "removal_start_year": 281,
+        "last_centered_year": 576,
+        "T_removal_start_K": 291.3553225806451,
+        "T_last_centered_K": 287.4030677419355,
+        "warm_years": 230,
+        "removed_years": 295,
+        "warm_K_per_GtC": 0.0017391304347826088,
+        "cool_K_per_GtC_endpoint": 0.001339747402952414,
+        "endpoint_ratio": 0.770354756697638,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      }
+    }
+  },
+  {
+    "model": "MIROC-ES2L",
+    "rate_GtCyr": 15.39,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 26,
+        "zero_branch_year": 125,
+        "removal_start_year": 175,
+        "last_centered_year": 290,
+        "T_removal_start_K": 289.9862677419355,
+        "T_last_centered_K": 287.4691677419355,
+        "warm_years": 99,
+        "removed_years": 115,
+        "warm_K_per_GtC": 0.001312671877974022,
+        "cool_K_per_GtC_endpoint": 0.001422210921829517,
+        "endpoint_ratio": 1.0834473913043352,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 26,
+        "zero_branch_year": 240,
+        "removal_start_year": 290,
+        "last_centered_year": 490,
+        "T_removal_start_K": 292.1398645161291,
+        "T_last_centered_K": 287.992370967742,
+        "warm_years": 214,
+        "removed_years": 200,
+        "warm_K_per_GtC": 0.0012145281861628803,
+        "cool_K_per_GtC_endpoint": 0.001347463790898994,
+        "endpoint_ratio": 1.1094545241935503,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      }
+    }
+  },
+  {
+    "model": "NorESM2",
+    "rate_GtCyr": 16.807,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 102,
+        "removal_start_year": 152,
+        "last_centered_year": 236,
+        "T_removal_start_K": 289.4433380645162,
+        "T_last_centered_K": 287.7257406451613,
+        "warm_years": 101,
+        "removed_years": 84,
+        "warm_K_per_GtC": 0.0011781983815088834,
+        "cool_K_per_GtC_endpoint": 0.0012166114312877631,
+        "endpoint_ratio": 1.0326032104454985,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 1,
+        "zero_branch_year": 208,
+        "removal_start_year": 258,
+        "last_centered_year": 449,
+        "T_removal_start_K": 291.7254312903226,
+        "T_last_centered_K": 288.2171583870968,
+        "warm_years": 207,
+        "removed_years": 191,
+        "warm_K_per_GtC": 0.0011497394834048041,
+        "cool_K_per_GtC_endpoint": 0.0010928732646693323,
+        "endpoint_ratio": 0.9505399096436439,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      }
+    }
+  },
+  {
+    "model": "ACCESS-ESM1-5",
+    "rate_GtCyr": 15.39,
+    "branches": {
+      "2": {
+        "available": true,
+        "ramp_first_year": 101,
+        "zero_branch_year": 194,
+        "removal_start_year": 244,
+        "last_centered_year": 355,
+        "T_removal_start_K": 289.7741935483871,
+        "T_last_centered_K": 287.44193548387096,
+        "warm_years": 93,
+        "removed_years": 111,
+        "warm_K_per_GtC": 0.0013973603862304108,
+        "cool_K_per_GtC_endpoint": 0.0013652588638440259,
+        "endpoint_ratio": 0.9770270270270195,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      },
+      "4": {
+        "available": true,
+        "ramp_first_year": 101,
+        "zero_branch_year": 282,
+        "removal_start_year": 332,
+        "last_centered_year": 564,
+        "T_removal_start_K": 291.9935483870967,
+        "T_last_centered_K": 287.5064516129033,
+        "warm_years": 181,
+        "removed_years": 232,
+        "warm_K_per_GtC": 0.0014359615018721347,
+        "cool_K_per_GtC_endpoint": 0.0012567208818403818,
+        "endpoint_ratio": 0.8751772803114374,
+        "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
+      }
+    }
+  }
+]

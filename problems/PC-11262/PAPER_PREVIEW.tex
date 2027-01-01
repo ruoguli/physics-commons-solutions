@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\title{A cold-dispersion asymptotic for the whistler 90-degree resonance}
+\author{Physics Commons partial result PC-011262}
+\date{2027-01-01}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate the exact parallel cold-plasma whistler dispersion relation quoted by Yerger et al. near the cyclotron resonance at zero parallel velocity. Writing $u=|v_\parallel|/v_{\rm th}$, $K=k_\parallel\rho_e$, and $\beta=\beta_e$, the resonance obeys $uK^3+\beta uK-\beta=0$. Thus $K\sim(\beta/u)^{1/3}$ and the resonance Jacobian is $3u$ at small $u$. If the resonant magnetic spectrum is $S(K)\sim K^{-\alpha}$, the quasi-linear rate scales as $u^{\alpha/3-1}$. For the measured high-$K$ index $\alpha\simeq4$ reported by Yerger et al., this gives $\nu_{\rm QL}\sim u^{1/3}\to0$. Exact cold dispersion therefore softens, but does not by itself close, the 90-degree gap. Thermal dispersion and finite-amplitude mechanisms remain open.
+\end{abstract}
+
+\section{Definitions and resonance}
+The full parallel cold relation quoted as Eq.~(69) by Yerger et al. is
+\begin{equation}
+ {\omega(K)\over\Omega_e}={K^2/\beta\over1+K^2/\beta}={K^2\over\beta+K^2}.
+\end{equation}
+For the cyclotron branch with $u>0$ and positive $K$, choose the harmonic sign so that
+\begin{equation}
+ D(K;u)={K^2\over\beta+K^2}+uK-1=0.
+\end{equation}
+Multiplying by $\beta+K^2$ gives
+\begin{equation}
+ uK^3+\beta uK-\beta=0. \label{eq:cubic}
+\end{equation}
+
+\section{Small-$u$ limit}
+Set $K=(\beta/u)^{1/3}x$ in Eq.~\eqref{eq:cubic}. Then
+\begin{equation}
+ x^3+\beta^{1/3}u^{2/3}x-1=0,
+\end{equation}
+so $x\to1$ and
+\begin{equation}
+ K\sim(\beta/u)^{1/3}.
+\end{equation}
+The derivative of the resonance function is
+\begin{equation}
+ |D'(K)|=u+{2\beta K\over(\beta+K^2)^2}\sim3u,
+\end{equation}
+where $K^2\gg\beta$ and $\beta/K^3\sim u$ were used.
+
+\section{Implication for quasi-linear scattering}
+For a scalar resonant weight $S(K)=AK^{-\alpha}$, the delta-function integral has the leading dependence
+\begin{equation}
+ \nu_{\rm QL}(u)\propto{S(K(u))\over|D'(K(u))|}
+ \sim {A\over3}\beta^{-\alpha/3}u^{\alpha/3-1}.
+\end{equation}
+Yerger et al. report a $K^{-4}$ magnetic-energy spectrum for $K\ge1$ (Section~4.3 and Figure~6), giving $\nu_{\rm QL}\sim u^{1/3}$. This tends to zero at exact 90 degrees, although the singularity is weaker than the low-frequency $u^3$ behavior obtained from the quadratic approximation.
+
+The distinction matters because the related PC-014710 packet inserts $c=0.23$ into the numerator, $\omega/\Omega_e=cK^2/(\beta+K^2)$. For any fixed $c<1$, its small-$u$ branch instead has $K\sim(1-c)/u$ and $\nu_{\rm QL}\sim u^{\alpha-1}$. That is not the unscaled Eq.~(69) printed by Yerger et al.
+
+\section{Limitations}
+This is a cold-plasma asymptotic baseline. It does not evaluate the thermally corrected Vlasov--Maxwell relation, oblique polarization and Bessel factors, resonance broadening, trapping, or nonlinear saturation. If the effective resonant weight has a different high-$K$ tail, the exponent changes; for the fitted $K^{-3}$ model tail the limiting rate is constant, but the $u=0$ resonance remains a nonuniform infinite-$K$ limit.
+
+\section*{Sources}
+Yerger et al., arXiv:2405.06481v2, Sections 4.3, 5.2.1--5.2.2, and 6.4.3; Stix, \emph{Waves in Plasmas} (1992), Chapter 10.
+
+\end{document}

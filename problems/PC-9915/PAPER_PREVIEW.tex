@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\title{A reproducible endpoint audit of warming/cooling per carbon in TIPMIP}
+\author{Ruogu Li -- DEEPCURVE}
+\date{2027-01-01}
+\begin{document}
+\maketitle
+\section*{Scope}
+PC-009915 asks how warming per unit emitted CO$_2$ compares with cooling per unit removed CO$_2$ in the two TIPMIP branches at 2 and 4 degree global warming levels. The published protocol paper reports a GFDL example and states that the multi-model symmetry question remains open.
+\section*{Method}
+For each branch, the source annual GMSAT series is reduced with a centered 31-year mean, following the protocol. If the zero-emission branch begins in model year $t_b$ and the negative branch begins after the prescribed 50-year zero-emission delay at $t_r$, the secant rates are
+\[
+ S_+ = \frac{GWL}{X(t_b-t_0)},\qquad
+ S_- = \frac{T_{31}(t_r)-T_{31}(t_e)}{X(t_e-t_r)},
+\]
+where $X$ is the model's absolute emission rate and $t_e$ is the last negative-branch year available in the public data. This endpoint definition does not require the branch to reach the preindustrial baseline.
+\section*{Audited values}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Model & 2 degree $S_-/S_+$ & 4 degree $S_-/S_+$\\
+\midrule
+GFDL-ESM2M & 0.9223 & 0.9503\\
+UKESM1-2 & 0.9487 & 0.7672\\
+EC-Earth3-ESM-1 & 1.1982 & 1.1768\\
+CESM2 & 0.8424 & 0.7704\\
+MIROC-ES2L & 1.0834 & 1.1095\\
+NorESM2 & 1.0326 & 0.9505\\
+ACCESS-ESM1-5 & 0.9770 & 0.8752\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across seven models, the endpoint ratio range is 0.842--1.198 at 2 degrees (mean 1.001, SD 0.116) and 0.767--1.177 at 4 degrees (mean 0.943, SD 0.157). ACCESS source values are rounded to 0.1 K; shifting its baseline by $\pm0.1$ K changes its 2-degree ratio to 0.988--1.032 and its 4-degree ratio to 0.876--0.919. These are bounded, reproducible diagnostics rather than a complete all-model estimate.
+\section*{Novelty and limitation}
+The protocol and source data are published by Jones et al. (2026). The exact seven-model endpoint ratios are not tabulated in that paper; the paper explicitly leaves multi-model warming/cooling symmetry for future work. This packet is a bounded partial result: it does not cover models without a public negative branch and does not fit a common endpoint-to-baseline interval.
+\end{document}

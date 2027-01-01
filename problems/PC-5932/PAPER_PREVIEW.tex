@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\title{An exact two-stream Eckart special case for heat-flow inertia in relativistic pair reconnection}
+\author{Physics Commons PC-005932 -- partial result}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive an exact local stress decomposition for two cold monoenergetic electron streams in the particle-number (Eckart) frame. The streams have a common out-of-plane drift and opposite inflow velocities. The $yz$ pressure and heat-flow stresses are equal and opposite to leading order at a symmetric crossing, while their magnitudes obey an exact ratio between one and two. This is a checkable special case relevant to the heat-flow-inertia question in relativistic pair reconnection; it is not a kinetic PIC solution or a high-magnetization threshold.
+\end{abstract}
+
+\section{Setup}
+Use $\eta=\operatorname{diag}(-1,1,1,1)$ and coordinates $(t,y,x,z)$, with $y$ out of the reconnection plane and $z$ the inflow direction. Let
+\[
+ u_\pm^\mu=\gamma(1,v,0,\pm w),\qquad
+ \gamma=(1-v^2-w^2)^{-1/2},
+\]
+with $v^2+w^2<1$. Give the two streams invariant weights
+\[
+ \nu_\pm=\frac{n}{2}(1\pm\delta),\qquad |\delta|<1.
+\]
+The parameter $\delta$ measures the local imbalance of the two counter-streams.
+
+The particle current and stress tensor are
+\[
+ N^\mu=\sum_\pm\nu_\pm u_\pm^\mu,
+ \qquad T^{\mu\nu}=\sum_\pm\nu_\pm u_\pm^\mu u_\pm^\nu.
+\]
+Set
+\[
+ D_0=1-v^2-w^2,\qquad D_\delta=1-v^2-\delta^2w^2.
+\]
+Then $N^\mu=n\gamma(1,v,0,\delta w)$, its invariant norm is $N_E=n\gamma\sqrt{D_\delta}$, and the Eckart velocity is $U^\mu=N^\mu/N_E$.
+
+\section{Eckart projection}
+With $\Delta^\mu{}_{\nu}=\delta^\mu{}_{\nu}+U^\mu U_\nu$, define
+\[
+ q^\mu=-\Delta^\mu{}_{\nu}T^{\nu\rho}U_\rho,
+ \quad P^{\mu\nu}=\Delta^\mu{}_{\alpha}\Delta^\nu{}_{\beta}T^{\alpha\beta},
+ \quad Q^{\mu\nu}=q^\mu U^\nu+q^\nu U^\mu.
+\]
+Direct contraction and simplification give
+\begin{align}
+ P^{yz}&=\frac{n\delta v w^3(1-\delta^2)(1-v^2)}{D_0D_\delta^2},\\
+ Q^{yz}&=-\frac{n\delta v w^3(1-\delta^2)(1-v^2+\delta^2w^2)}{D_0D_\delta^2}.
+\end{align}
+Consequently, when $P^{yz}\ne0$,
+\[
+ \frac{Q^{yz}}{P^{yz}}=-\left(1+\frac{\delta^2w^2}{1-v^2}\right).
+\]
+Because $w^2<1-v^2$ and $|\delta|<1$, $1<|Q^{yz}/P^{yz}|<2$. The sum is
+\[
+ (P+Q)^{yz}=-\frac{n\delta^3 v w^5(1-\delta^2)}{D_0D_\delta^2}.
+\]
+
+\section{Symmetric crossing}
+At a locally symmetric X-line, let $\delta\to0$ while $v,w$ are smooth. Writing
+\[
+ C=\frac{n v w^3}{D_0(1-v^2)},
+\]
+we obtain
+\[
+ P^{yz}=C\delta+O(\delta^3),\qquad Q^{yz}=-C\delta+O(\delta^3).
+\]
+If $\delta(z)$ crosses zero smoothly, the exact sum is a smooth prefactor times $\delta^3$, so
+$\partial_zQ^{yz}=-\partial_zP^{yz}$ exactly at the crossing. Near it, the correction is
+$O(\delta^2\partial_z\delta)+O(\delta^3)$ for bounded smooth prefactors. Thus separately comparable heat-flow and pressure stresses need not produce a dominant heat-flow contribution in the total stress: their leading terms cancel in this idealized state.
+
+\section{Verification and scope}
+The accompanying Python script checks four exact SymPy identities, 250 direct Lorentz projections over random timelike parameters, and centered finite-difference symmetric limits, including smooth variation of $n,v,w$. It reports maximum direct-projection residual $2.033\times10^{-14}$, $dQ/dP=-1.000000000028$ at $(v,w)=(0.6,0.4)$, and $d(P+Q)/dz=4.020\times10^{-11}$ under smooth prefactor variation. The calculation assumes delta-function streams and omits finite temperature, orbit spreading, field evolution, time derivatives, and the other spatial divergence. It therefore gives an exact local partial result, not a claim about actual PIC orbit populations, upstream magnetization thresholds, or dominance of the reconnection electric field.
+
+\section*{Relation to prior work}
+Zenitani (2018) derives the relativistic Eckart Ohm law and identifies energetic Speiser-like electrons as the heat-flow source in one initially hot PIC run; the paper leaves cold/high-magnetization behavior open. Goodbred and Liu (2022) analyze bulk enthalpy inertia in cold, strongly magnetized pair reconnection. Zenitani et al. (2024) restate the heat-flow term as an open kinetic issue. McGrae-Menge et al. (2026) derive a nonrelativistic counter-streaming heat-flux closure for electron-only reconnection. The present formula is a distinct relativistic Eckart two-stream special case and is not presented as a priority claim beyond this bounded comparison.
+
+\begin{thebibliography}{4}
+\bibitem{zenitani2018} S. Zenitani, \emph{Dissipation in Relativistic Pair-plasma Reconnection: Revisited}, arXiv:1709.05811 (2018).
+\bibitem{goodbred2022} M. Goodbred and Y.-H. Liu, \emph{First-Principles Theory of the Relativistic Magnetic Reconnection Rate in Astrophysical Pair Plasmas}, arXiv:2301.12111 (2022).
+\bibitem{zenitani2024} S. Zenitani et al., \emph{Magnetic Reconnection and Associated Particle Acceleration in High-energy Astrophysics}, arXiv:2309.13382 (2024).
+\bibitem{mcgrae2026} M. C. McGrae-Menge et al., \emph{Counter-streaming heat-flux closure for electron-only collisionless magnetic reconnection}, arXiv:2607.07106 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\title{A Gaussian Source-Scale Check of the ALICE $\pi K$ Femtoscopy Radius}
+\author{OpenRSI Physics Commons local preview}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The dispersive paper already observes that its fitted radii lie below the usual $\gtrsim1$ fm scale in other ALICE femtoscopy. We add a bounded quantitative check of those radii against independent ALICE pion and charged-kaon source scales for the three selections. Independent isotropic Gaussian emissions imply an exact cross-radius identity. Applying it to published same-species source fits gives cross-radius central estimates 2.25--2.97 times the dispersive-fit values. The source comparison also uses charged kaons as a proxy for $K_S^0$, and the multiplicity bins are only nearest matches. This is a Gaussian-null consistency check, not a significance claim or a full refit.
+\end{abstract}
+
+\section{Identity}
+Let the single-particle emission coordinates be independent, co-centered isotropic Gaussians with per-coordinate variances $\sigma_\pi^2$ and $\sigma_K^2$. The relative coordinate then has variance $\sigma_\pi^2+\sigma_K^2$. For the source convention
+\[
+ S_{ij}(\mathbf r)=\frac{\exp[-r^2/(4R_{ij}^2)]}{(4\pi R_{ij}^2)^{3/2}},
+\]
+the per-coordinate variance is $2R_{ij}^2$. Identical-pair radii obey $R_{ii}=\sigma_i$, and therefore
+\begin{equation}
+ R_{\pi K}^2=\frac{R_{\pi\pi}^2+R_{KK}^2}{2}.
+\end{equation}
+The Fourier transform of this source is $\exp(-R^2q^2)$, matching the identical-pair Gaussian radius convention used by ALICE. The identity assumes independent Gaussian emissions and does not model resonance halos or pair-dependent source effects. The independent ALICE source analysis uses charged kaons, while the target $\pi K$ sample contains $K_S^0$; treating their radii as comparable is only a proxy assumption.
+
+\section{Published central values}
+We evaluate the ALICE spherical-event source lines $R=a+b m_T$ from arXiv:2310.07509, Table 5. That paper converts its exponential pion radii to Gaussian form by dividing by $\sqrt{\pi}$ before comparing them with kaons, at the mean $k_T$ values listed for the three $\pi K$ selections in arXiv:2503.19746, Sec. 3, using $m_{T,i}=\sqrt{k_T^2+m_i^2}$ with $m_\pi=0.13957039$ GeV and $m_{K_S^0}=0.497611$ GeV (PDG 2025). The $K_S^0$ mass is evaluated in the charged-kaon radius line as a proxy. The nearest source multiplicity bins are used.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$\pi K$ selection & $R_{\pi K}$ predicted (fm) & fit $R$ (fm) & ratio \\
+\midrule
+0--100\%, $k_T>0$ & 1.070 & 0.36 & 2.97 \\
+0--100\%, $k_T<0.5$ & 1.197 & 0.41 & 2.92 \\
+0--5\%, $k_T<0.5$ & 1.533 & 0.68 & 2.25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Table 5’s low bin is $3(1)$--18, meaning 3--18 for pions and 1--18 for charged kaons. The first two source-bin multiplicities are $dN_{ch}/d\eta=7.8\pm0.4$ versus 6.89 for the $\pi K$ selections. The high-bin comparison is 25.4$\pm$1.0 versus 21.2. These are similar, not identical, event partitions. As a species-specific cross-check, ALICE arXiv:2111.06611 Table 3 reports $R_{K_S^0K_S^0}=1.039\pm0.089$ fm at 13 TeV for minimum-bias $k_T=0.5$--0.7 GeV/$c$. Combining this with the selection-I pion line gives $R_{\pi K_S}=1.066$ fm, or a 2.96 central-value ratio to the 0.36 fm fit; the event partition is still not identical. Marginal coefficient errors are available but their covariance is not given in the source table; no statistical significance is inferred.
+
+\section{Scope}
+Under the independent-Gaussian null model, the fitted cross radii are about 2.3--3.0 times smaller than the central source-scale prediction. This does not refute the dispersive amplitude. It motivates a joint fit to the actual $\pi K$ data with source distributions, core--halo/resonance effects, and correlated-pair strength constrained by independent source information. The calculation and exact inputs are in the accompanying \texttt{check.py}.
+
+\section*{Sources}
+\begin{itemize}
+\item Albaladejo et al., arXiv:2503.19746, \url{https://ar5iv.labs.arxiv.org/html/2503.19746}.
+\item ALICE, arXiv:2310.07509, \url{https://ar5iv.labs.arxiv.org/html/2310.07509}.
+\item ALICE, arXiv:2311.14527, common source and resonance-induced source shapes, \url{https://ar5iv.labs.arxiv.org/html/2311.14527}.
+\item ALICE, arXiv:2111.06611, direct $K_S^0K_S^0$ source radius at 13 TeV, \url{https://ar5iv.labs.arxiv.org/html/2111.06611}.
+\item Particle Data Group 2025, $K^0$ mass listing, \url{https://pdg.lbl.gov/2025/listings/rpp2025-list-K-zero.pdf}.
+\item ALICE, arXiv:2312.12830, \url{https://ar5iv.labs.arxiv.org/html/2312.12830}.
+\item arXiv:2609.35133, Sec. VII, \url{https://ar5iv.labs.arxiv.org/html/2609.35133}.
+\end{itemize}
+\end{document}
