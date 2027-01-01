@@ -564,7 +564,9 @@
         ]
       },
       "public_review": {
-        "status": "prepared_for_submission"
+        "status": "under_review",
+        "issue": 19203,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/19203"
       },
       "paper_files": {
         "pdf": "PC-010233/paper_preview.pdf",
