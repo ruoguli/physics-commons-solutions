@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\title{A One-Query Lower Bound for Two-Sided Dense Permutations}
+\author{Ruogu Li \\ DEEPCURVE}
+\date{January 2, 2027}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a family of random permutations that is dense in both the forward and inverse tables but remains distinguishable from a uniform permutation with one query. Conditioning a uniform $P\in S_N$ on $P(1)\in S$, where $m=|S|$, gives density parameter $\delta=\log_N(N/m)$ and one-query distinguishing advantage $1-m/N=1-N^{-\delta}$. Consequently, any uniform upper bound of the proposed form $C_R(1+T+\sum_r\log_2N_r)^{a_R}\delta^{b_R}$ must satisfy $b_R\le1$ and $a_R\ge b_R$. This is a necessary-exponent result only; it neither proves nor refutes the conjecture in the remaining exponent regime.
+\end{abstract}
+\section{Conditioned permutation family}
+Let $U$ be uniform on $S_N$, choose a nonempty proper $S\subset[N]$, put $m=|S|$, and let $D$ be the law of $U$ conditioned on $A=\{U(1)\in S\}$. The conditioning probability is $p=m/N$. Define $\delta=\log_N(1/p)$, so $p=N^{-\delta}$.
+\begin{theorem}
+The law $D$ is $\delta$-dense for both its forward and inverse tables. A one-query algorithm distinguishes $D$ from $U$ with advantage $1-p$.
+\end{theorem}
+\begin{proof}
+For any compatible partial table assignment $B$ of size $k$, $\Pr_U(B)=1/(N)_k$. By conditioning,
+\[
+\Pr_D(B)=\frac{\Pr_U(B\cap A)}p\le \frac{1}{p(N)_k}.
+\]
+For $k=0$ the density condition is immediate. If $k\ge1$, then $(N)_k\ge N$ and $1/p=N^\delta\le (N)_k^\delta$, hence
+\[
+\Pr_D(B)\le (N)_k^{-(1-\delta)}.
+\]
+Under $U$, the inverse permutation is also uniform, so the same conditioning argument proves the inverse-table condition. For the distinguisher, query $P(1)$ and accept iff the output is in $S$. Acceptance is certain under $D$ and has probability $p$ under $U$.
+\end{proof}
+\section{Exponent constraints}
+Embed the construction in the first component of an $R$-tuple and leave all other components uniform. Suppose the conjectured upper bound holds with finite fixed exponents. Taking $m=\lfloor N/e\rfloor$ gives constant advantage and $\delta=\Theta(1/\log N)$, so the bound cannot hold if $a_R<b_R$. Taking $m=N-1$ gives advantage $1/N$ and $\delta=\Theta(1/(N\log N))$, so it cannot hold if $b_R>1$. Therefore $0<b_R\le1$ and $a_R\ge b_R$ are necessary.
+\section{Scope}
+The construction leaves open all exponent choices with $0<b_R\le1$ and $a_R\ge b_R$. No general quantum upper bound is proved.
+\end{document}
