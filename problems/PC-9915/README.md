@@ -4,7 +4,7 @@ This packet contains a bounded seven-model endpoint analysis of the TIPMIP overs
 
 ## Result
 
-The seven-model endpoint ratios have range 0.8424–1.1982, mean 1.0007 (SD 0.1164) at 2 C, and range 0.7672–1.1768, mean 0.9428 (SD 0.1569) at 4 C. This is a partial result; it does not establish a universal ratio or causal mechanism.
+The ACCESS-ESM1-5 emission rate is 12.0 GtC/yr from Jones et al. (2026), Table 4. Its corrected carbon masses and per-carbon slopes are reported in `RESULT.md`. The seven-model endpoint ratios have range 0.8424–1.1982, mean 1.0007 (SD 0.1164) at 2 C, and range 0.7672–1.1768, mean 0.9428 (SD 0.1569) at 4 C. This is a partial result; it does not establish a universal ratio or causal mechanism.
 
 ## Reproduce
 

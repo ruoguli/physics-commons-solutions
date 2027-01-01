@@ -8,3 +8,5 @@
 - Re-ran the algebra and numerical calculations in a deterministic Python script.
 - Checked an alternative using uncorrected source-radius fits and documented the selection mismatch.
 - Prepared compact local review materials only; no public mutation was performed.
+
+Maintainer correction: current result consistently uses Table 4 uncorrected PRF radii. The mixed-pair mean kT is applied to the identical-pair source lines as an equal-momentum proxy. The direct neutral-kaon source interval includes the mixed-pair mean but remains minimum-bias rather than matching the PC multiplicity selection.

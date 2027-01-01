@@ -16,3 +16,6 @@
 - Extended the analysis to all seven source models with a public negative-emission branch, using the last centered 31-year value as a documented endpoint when the preindustrial crossing was not present. Endpoint ratio range/mean: 2 C 0.8424–1.1982 / 1.0007; 4 C 0.7672–1.1768 / 0.9428.
 - `endpoint_metrics.py` was independently replayed after final edits; `endpoint_output.txt` and `independent_qc_output.txt` are saved.
 - Final packet is GO-PARTIAL for coordinator novelty review; no public issue or repository mutation.
+
+
+2027-01-02 correction: verified Jones et al. (2026) Table 4 lists ACCESS-ESM1-5 at 12.0 GtC yr^-1, not 15.39. Updated all three scripts and regenerated outputs. Endpoint ratios remain invariant because the rate factor cancels, while ACCESS carbon masses and per-carbon slopes are corrected and summarized in RESULT.md.

@@ -4,7 +4,7 @@ def wall_gain(T, tau, shot_gain):
     return shot_gain*T/(T+tau)
 
 def fidelity_gain(F):
-    return 4*(2*F-1)**2
+    return 4*max(0.0,2*F-1)**2
 
 # Primary benchmark: 1.2-km paper (r=0.011 s^-1, F=0.959 +/- 0.015).
 r = 0.011

@@ -8,7 +8,9 @@ C = 2.73e-7 * H * H
 B_PUBLISHED = 1.0e5
 FSTAR_PUBLISHED = 3.2e-9
 F_YR = 1.0 / (365.25 * 86400.0)
-A_STAR = 4.25e-8
+A_STAR_OMEGA = 4.25e-8
+H0_REDUCED = 0.674  # adopted H0=67.4 km/s/Mpc for converting Omega to h^2 Omega
+A_STAR_H2 = H0_REDUCED**2 * A_STAR_OMEGA
 N_T = 2.08
 F_BBN = 1.84e-11
 DELTA_N_LIMIT = 0.2
@@ -64,7 +66,7 @@ def bin_average(n, years, b0, fstar, steps=100000):
 
 def solve_retuned_pair():
     # Solve local_slope(f_yr)=N_T for the first growing branch, then choose
-    # b0 to make omega(f_yr)=A_STAR. This is a one-dimensional bisection.
+    # b0 to make h^2 omega(f_yr)=h^2 A_STAR. This is a one-dimensional bisection.
     target = N_T
     lo, hi = 0.01, 0.5
     for _ in range(100):
@@ -75,7 +77,7 @@ def solve_retuned_pair():
             hi = mid
     k = (lo+hi)/2
     fstar = F_YR/k
-    b2 = (A_STAR/C - 1.0) / shape(k)
+    b2 = (A_STAR_H2/C - 1.0) / shape(k)
     return math.sqrt(b2), fstar
 
 
@@ -105,7 +107,7 @@ def main():
     print(f'published kappa={F_YR/FSTAR_PUBLISHED:.12f}')
     op=omega(F_YR,B_PUBLISHED,FSTAR_PUBLISHED)
     sp=local_slope(F_YR,B_PUBLISHED,FSTAR_PUBLISHED)
-    print(f'published pivot omega={op:.12e}; target={A_STAR:.12e}; ratio={op/A_STAR:.12f}')
+    print(f'published pivot omega={op:.12e}; target_h2={A_STAR_H2:.12e}; ratio={op/A_STAR_H2:.12f}')
     print(f'published pivot local slope={sp:.12f}; target={N_T:.12f}')
     print('published selected multiples:')
     for x in (0.5,1.0,1.5,2.0,3.0):
@@ -117,7 +119,7 @@ def main():
     print('published 15-year bin averages, target PL at bin center:')
     for n in (14,15,16):
         avg=bin_average(n,15,B_PUBLISHED,FSTAR_PUBLISHED)
-        target=A_STAR*(n/15.0)**N_T
+        target=A_STAR_H2*(n/15.0)**N_T
         print(f'  n={n} avg={avg:.12e} PL={target:.12e} ratio={avg/target:.8f}')
 
     b,f=solve_retuned_pair()
@@ -126,14 +128,14 @@ def main():
     print(f'  pivot omega={omega(F_YR,b,f):.12e}; slope={local_slope(F_YR,b,f):.12f}')
     ratios=[]
     for x in (0.5,0.67,1.0,1.5,2.0):
-        om=omega(x*F_YR,b,f); pl=A_STAR*x**N_T
+        om=omega(x*F_YR,b,f); pl=A_STAR_H2*x**N_T
         ratios.append(om/pl)
         print(f'  x={x:g} omega={om:.12e} PL={pl:.12e} ratio={om/pl:.8f} slope={local_slope(x*F_YR,b,f):.8f}')
     print(f'  max ratio on listed half-to-two interval={max(ratios):.8f}')
     print('retuned 15-year bin averages:')
     ratios=[]
     for n in range(1,16):
-        avg=bin_average(n,15,b,f); target=A_STAR*(n/15.0)**N_T
+        avg=bin_average(n,15,b,f); target=A_STAR_H2*(n/15.0)**N_T
         ratios.append(avg/target)
         print(f'  n={n} avg={avg:.12e} PL={target:.12e} ratio={avg/target:.8f}')
     print(f'  15-bin ratio range={min(ratios):.8f}..{max(ratios):.8f}; this is not a global bin fit')

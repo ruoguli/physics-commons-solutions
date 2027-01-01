@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,booktabs}
 \title{A Time-Normalized Bound for Entangled Optical Clock Comparisons}
 \author{Ruogu Li \\ DEEPCURVE}
-\date{January 1, 2027}
+\date{January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -16,7 +16,7 @@ G_{\rm wall}=g_{\rm shot}\frac{T_R}{T_R+\tau_g}\le4\frac{T_R}{T_R+\tau_g}.
 \]
 Thus $G_{\rm wall}>1$ requires $\tau_g<3T_R$.
 \section{Fidelity bound}
-For target Bell fidelity $F_B$, positivity gives $F_B\le1/2+|c|$ for the relevant off-diagonal coherence $c$. Since $C_e=2|c|$, $C_e\ge2F_B-1$. Against the ideal correlated-unentangled contrast $C_u=1/2$, the guaranteed shot-gain expression is $g_F=4(2F_B-1)^2$.
+For target Bell fidelity $F_B$, positivity gives $F_B\le1/2+|c|$ for the relevant off-diagonal coherence $c$. Since $C_e=2|c|$, the physical bound is $C_e\ge\max(0,2F_B-1)$. Against the ideal correlated-unentangled contrast $C_u=1/2$, $g_F=4\max(0,2F_B-1)^2$. The fidelity-based rate threshold below is conditional on preserving this measured coherence through mapping to clock states, interrogation and readout.
 \section{Published benchmark}
 The 1.2-km experiment reports $r_g=0.011\,\mathrm{s}^{-1}$ and $F_B=0.959\pm0.015$, so $\tau_g=90.9091\,$s. At $T_R=0.5\,$s, $G_{\rm wall}\le4(0.5)/(0.5+90.9091)=0.0218797$ and $\sigma_e/\sigma_u\ge6.7605$. The ideal rate threshold is $r_g>2/3\,\mathrm{s}^{-1}$, 60.6 times the reported rate.\section{Limit}
 This result assumes serial generation and no pipelining or quantum memory. It does not address the same-number-of-interrogations criterion and does not rule out a future frequency-converted or repeater-assisted network.

@@ -111,7 +111,7 @@
   },
   {
     "model": "ACCESS-ESM1-5",
-    "emission_rate_GtC_per_year": 15.39,
+    "emission_rate_GtC_per_year": 12.0,
     "baseline_K": 287.6322580645161,
     "ramp_first_year": 101,
     "branches": {
@@ -119,61 +119,61 @@
         "available": true,
         "branch_year": 194,
         "warm_duration_years": 93,
-        "warm_mass_GtC": 1431.27,
+        "warm_mass_GtC": 1116.0,
         "warm_deltaT_K": 2,
-        "warm_K_per_GtC": 0.0013973603862304108,
+        "warm_K_per_GtC": 0.0017921146953405018,
         "removal_start_year": 244,
         "T_removal_start_31ymean_K": 289.7741935483871,
         "return_year": 343,
         "T_return_31ymean_K": 287.6193548387097,
         "removal_duration_years": 99,
-        "removed_mass_GtC": 1523.6100000000001,
+        "removed_mass_GtC": 1188.0,
         "cool_deltaT_K": 2.154838709677392,
-        "cool_K_per_GtC": 0.0014142980878816705,
+        "cool_K_per_GtC": 0.0018138372977082426,
         "cool_over_warm_ratio": 1.0121212121211993
       },
       "4": {
         "available": true,
         "branch_year": 282,
         "warm_duration_years": 181,
-        "warm_mass_GtC": 2785.59,
+        "warm_mass_GtC": 2172.0,
         "warm_deltaT_K": 4,
-        "warm_K_per_GtC": 0.0014359615018721347,
+        "warm_K_per_GtC": 0.001841620626151013,
         "removal_start_year": 332,
         "T_removal_start_31ymean_K": 291.9935483870967,
         "return_year": 555,
         "T_return_31ymean_K": 287.6290322580645,
         "removal_duration_years": 223,
-        "removed_mass_GtC": 3431.9700000000003,
+        "removed_mass_GtC": 2676.0,
         "cool_deltaT_K": 4.364516129032211,
-        "cool_K_per_GtC": 0.0012717232752711156,
-        "cool_over_warm_ratio": 0.8856249095906168
+        "cool_K_per_GtC": 0.0016309851005352058,
+        "cool_over_warm_ratio": 0.8856249095906167
       }
     },
     "baseline_method": "computed mean of first 31 piControl annual values (file has no baseline metadata)",
     "file": "six GMSAT_ACCESS-ESM1-5 experiment files",
     "ratio_baseline_sensitivity": {
       "baseline_shift_-0.10K": {
-        "2": 0.9877358490565781,
-        "4": 0.8764383465996194
+        "2": 0.9877358490565782,
+        "4": 0.8764383465996192
       },
       "baseline_shift_-0.05K": {
-        "2": 1.0058823529411685,
+        "2": 1.0058823529411687,
         "4": 0.8783672891907096
       },
       "baseline_shift_+0.00K": {
         "2": 1.0121212121211993,
-        "4": 0.8856249095906168
+        "4": 0.8856249095906167
       },
       "baseline_shift_+0.05K": {
         "2": 1.0140624999999863,
-        "4": 0.9077156789197179
+        "4": 0.9077156789197178
       },
       "baseline_shift_+0.10K": {
         "2": 1.032065217391285,
-        "4": 0.9189016897081262
+        "4": 0.9189016897081261
       }
     }
   }
 ]
-wrote /opt/solution_campaign_20270101/round7/PC-009915/metrics.json
+wrote /opt/solution_campaign_20270101/admin_work/problems/PC-9915/metrics.json

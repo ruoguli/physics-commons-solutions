@@ -83,5 +83,5 @@ a=access_table()
 def access_base(rows):
     pi=[rows[t]["pi"] for t in sorted(rows) if rows[t].get("pi") is not None]
     return sum(pi[:31])/31
-run("ACCESS-ESM1-5",a,access_base,15.39,101,
+run("ACCESS-ESM1-5",a,access_base,12.0,101,
     ("up","z2","z4","d2","d4"))

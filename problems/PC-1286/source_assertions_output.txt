@@ -1,7 +1,10 @@
-PASS Nichol 2m '2'
-PASS Nichol 9ms 'mean duration of 9'
-PASS Nichol 500ms '500'
-PASS Cui rate '0.011'
-PASS Cui fidelity '95.9'
-PASS Cui 1.2km '1.2'
-PASS Krelina clock network '2.5 Quantum Network of Clocks'
+PASS Nichol short-baseline source
+PASS Nichol generation latency
+PASS Nichol interrogation comparison
+PASS Cui link distance
+PASS Cui generation rate
+PASS Cui reported fidelity
+PASS conditional fidelity floor
+PASS conditional mapped-clock assumption
+PASS updated rate threshold
+PASS all 9 packet/source consistency assertions

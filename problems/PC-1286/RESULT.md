@@ -16,7 +16,7 @@ Cui et al.'s published 1.2 km link has `r_g=0.011 s^-1` and Bell fidelity `0.959
 
 `G_wall <= 0.0218797`, hence `sigma_e/sigma_u >= 6.7605`.
 
-The ideal rate threshold is `r_g > 0.6667 s^-1`, 60.6 times the reported rate. The fidelity-only coherence bound `C_e >= 2F-1` gives central shot-gain expression `g_F=3.370896` and rate threshold `0.84356 s^-1`.
+The ideal rate threshold is `r_g > 0.6667 s^-1`, 60.6 times the reported rate. The physical fidelity-only contrast bound is `C_e >= max(0, 2F-1)`, so `g_F = 4 max(0, 2F-1)^2`. At the reported central fidelity, this gives `g_F=3.370896` and the conditional rate threshold `0.84356 s^-1`, provided the measured Bell coherence survives mapping to the clock states, interrogation, and readout. For `F<=1/2`, this fidelity bound gives zero contrast and no positive sufficient-rate threshold.
 
 ## Independent QC
 

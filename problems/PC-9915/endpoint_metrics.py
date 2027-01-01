@@ -67,7 +67,7 @@ def main():
     out.append(one('CESM2',10.0,load(F('GMSAT_tipmip_CESM2_20250417.txt')),'esm-esm-up2p0','esm-up2p0-swl2p0','esm-up2p0-swl4p0','esm-up2p0-swl2p0-50y-dn2p0','esm-up2p0-swl4p0-50y-dn2p0'))
     out.append(one('MIROC-ES2L',15.39,load(F('GMSAT_tipmip_MIROCES2L_20240120.txt')),'es2l.ed-rampup.tip.e02','es2l.ed-ZE2K.tip.e02','es2l.ed-ZE4K.tip.e02','es2l.ed-rdn2K.tip.e02','es2l.ed-rdn4K.tip.e02'))
     out.append(one('NorESM2',16.807,load(F('GMSAT_TIPMIP_sampledata_NorESM2.csv')),'up2p0','up2p0-swl2p0','up2p0-swl4p0','up2p0-swl2p0-50yr-dn2p0','up2p0-swl4p0-50yr-dn2p0'))
-    out.append(one('ACCESS-ESM1-5',15.39,access(),'up','z2','z4','d2','d4'))
+    out.append(one('ACCESS-ESM1-5',12.0,access(),'up','z2','z4','d2','d4'))
     Path(ROOT/'endpoint_metrics.json').write_text(json.dumps(out,indent=2)+'\n')
     for x in out:
       print(x['model'])

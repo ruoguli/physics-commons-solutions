@@ -10,4 +10,6 @@ This is a concise procedural summary, not a raw session transcript. No private p
 6. Integrated the conditional extra-radiation constraint in log-frequency coordinates using Simpson quadrature; repeated with twice as many intervals to verify convergence.
 7. Re-read the original statement and source locators, re-ran the script, checked the PDF text extraction, validated all solution-form headings, and refreshed the SHA-256 manifest.
 
-Key outputs: benchmark `h²Ω(f_yr)=1.758021755347e-8`, slope `-12.840046420574`; retuned pair `b0=1.67242481654e6`, `f*=1.37121647450e-7 Hz`; conditional `ΔN_eff=0.2` threshold `Treh=6.967270901 GeV`. Full commands and numerical output are in `reproduce.py` and `verification.txt`.
+Key outputs: benchmark `h²Ω(f_yr)=1.758021755347e-8`, slope `-12.840046420574`; retuned pair `b0=1.12721432631e6`, `f*=1.37121647450e-7 Hz`; conditional `ΔN_eff=0.2` threshold `Treh=9.596421752 GeV`. Full commands and numerical output are in `reproduce.py` and `verification.txt`.
+
+Correction: Figueroa et al. define the fitted amplitude for Ω, whereas Tasinato Eq. (3.4) uses h²Ω. The corrected comparison adopts h=0.674 and uses h²A*. This supersedes all earlier amplitude, retuning and reheating values in the initial work-log entries.

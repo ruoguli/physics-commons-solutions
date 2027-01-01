@@ -32,6 +32,11 @@ Thus `S-/S+` is an endpoint secant ratio over the public negative branch. The en
 
 The seven-model endpoint calculation therefore shows an approximately symmetric ensemble mean at 2 C and a lower mean cooling/warming ratio at 4 C, with substantial inter-model spread. It is a bounded partial result, not a full all-model baseline-crossing analysis.
 
+### ACCESS-ESM1-5 emission-rate correction
+
+The ACCESS-ESM1-5 emission rate is **12.0 GtC yr$^{-1}$**, following Jones et al. (2026), Table 4. The earlier value 15.39 GtC yr$^{-1}$ was erroneous for ACCESS and has been replaced in `analyze.py`, `endpoint_metrics.py`, and `independent_qc.py`. The reported endpoint ratios above are unchanged because the common emission-rate factor cancels algebraically in $S_-/S_+$. The absolute carbon masses and per-carbon slopes do change. With 12.0 GtC yr$^{-1}$, ACCESS 2 C uses 1,116 GtC emitted and 1,188 GtC removed, with $S_+=0.00179211$ and $S_-=0.00181384$ K/GtC. At 4 C it uses 2,172 GtC emitted and 2,676 GtC removed, with $S_+=0.00184162$ and $S_-=0.00163099$ K/GtC. The 2 C and 4 C ratios remain 1.0121 and 0.8856. The source is Jones et al., Table 4 (ACCESS-ESM1-5 emission rate), DOI `10.5194/gmd-19-6941-2026`.
+
+
 ## Literature and novelty map
 
 | Claim | Classification | Evidence / locator |

@@ -9,7 +9,7 @@ This packet contains a bounded partial result for **PC-003181**, not a full infl
 - `log.md`: English work log.
 - `trace/summary.md`: English redacted procedural trace summary (not a raw transcript).
 - `PAPER_PREVIEW.tex` / `PAPER_PREVIEW.pdf`: paper-preview manuscript.
-- `ISSUE_DRAFT.md`: current solution-form draft for coordinator review; the materials URL must be replaced by the repository commit after publication.
+- The existing solution issue is #18027. The corrected packet is prepared for a maintainer response in that thread.
 
 Run:
 
@@ -17,4 +17,4 @@ Run:
 python3 reproduce.py
 ```
 
-The calculation uses the published Tasinato Eq. (3.4), the PTA central values quoted in Tasinato Eq. (3.5) and Figueroa et al., and the Figueroa Supplement Eqs. (S.8)–(S.9). The retuned pair is a narrow extension and leaves scalar consistency, reheating transfer details, stability, and a full PTA likelihood open.
+The calculation distinguishes Figueroa et al.’s Ω amplitude from Tasinato Eq. (3.4)’s h²Ω and applies the explicit conversion h=0.674. It uses the Figueroa Supplement Eqs. (S.8)–(S.9). The retuned pair is a narrow extension and leaves scalar consistency, reheating transfer details, stability, and a full PTA likelihood open.

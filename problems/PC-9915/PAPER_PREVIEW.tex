@@ -3,7 +3,7 @@
 \usepackage{booktabs}
 \title{A reproducible endpoint audit of warming/cooling per carbon in TIPMIP}
 \author{Ruogu Li -- DEEPCURVE}
-\date{2027-01-01}
+\date{2027-01-02}
 \begin{document}
 \maketitle
 \section*{Scope}
@@ -31,7 +31,7 @@ ACCESS-ESM1-5 & 0.9770 & 0.8752\\
 \bottomrule
 \end{tabular}
 \end{center}
-Across seven models, the endpoint ratio range is 0.842--1.198 at 2 degrees (mean 1.001, SD 0.116) and 0.767--1.177 at 4 degrees (mean 0.943, SD 0.157). ACCESS source values are rounded to 0.1 K; shifting its baseline by $\pm0.1$ K changes its 2-degree ratio to 0.988--1.032 and its 4-degree ratio to 0.876--0.919. These are bounded, reproducible diagnostics rather than a complete all-model estimate.
+Across seven models, the endpoint ratio range is 0.842--1.198 at 2 degrees (mean 1.001, SD 0.116) and 0.767--1.177 at 4 degrees (mean 0.943, SD 0.157). The ACCESS-ESM1-5 emission rate is 12.0 GtC yr$^{-1}$, as given in Jones et al. (2026), Table 4. This replaces an erroneous 15.39 value in an earlier packet revision. The ratio is unchanged because that rate cancels from $S_-/S_+$, while the corresponding carbon masses and per-carbon slopes are recomputed. At 2 degrees ACCESS emits/removes 1,116/1,188 GtC, with slopes 0.00179211/0.00181384 K/GtC; at 4 degrees it emits/removes 2,172/2,676 GtC, with slopes 0.00184162/0.00163099 K/GtC. ACCESS source values are rounded to 0.1 K; shifting its baseline by $\pm0.1$ K changes its 2-degree ratio to 0.988--1.032 and its 4-degree ratio to 0.876--0.919. These are bounded, reproducible diagnostics rather than a complete all-model estimate.
 \section*{Novelty and limitation}
 The protocol and source data are published by Jones et al. (2026). The exact seven-model endpoint ratios are not tabulated in that paper; the paper explicitly leaves multi-model warming/cooling symmetry for future work. This packet is a bounded partial result: it does not cover models without a public negative branch and does not fit a common endpoint-to-baseline interval.
 \end{document}

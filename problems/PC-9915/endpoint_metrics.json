@@ -217,7 +217,7 @@
   },
   {
     "model": "ACCESS-ESM1-5",
-    "rate_GtCyr": 15.39,
+    "rate_GtCyr": 12.0,
     "branches": {
       "2": {
         "available": true,
@@ -229,9 +229,9 @@
         "T_last_centered_K": 287.44193548387096,
         "warm_years": 93,
         "removed_years": 111,
-        "warm_K_per_GtC": 0.0013973603862304108,
-        "cool_K_per_GtC_endpoint": 0.0013652588638440259,
-        "endpoint_ratio": 0.9770270270270195,
+        "warm_K_per_GtC": 0.0017921146953405018,
+        "cool_K_per_GtC_endpoint": 0.0017509444928799633,
+        "endpoint_ratio": 0.9770270270270196,
         "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
       },
       "4": {
@@ -244,9 +244,9 @@
         "T_last_centered_K": 287.5064516129033,
         "warm_years": 181,
         "removed_years": 232,
-        "warm_K_per_GtC": 0.0014359615018721347,
-        "cool_K_per_GtC_endpoint": 0.0012567208818403818,
-        "endpoint_ratio": 0.8751772803114374,
+        "warm_K_per_GtC": 0.001841620626151013,
+        "cool_K_per_GtC_endpoint": 0.0016117445309602896,
+        "endpoint_ratio": 0.8751772803114373,
         "endpoint_definition": "cooling secant over all available negative-emission years; endpoint need not reach baseline"
       }
     }

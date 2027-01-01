@@ -5,12 +5,15 @@ getcontext().prec=40
 # Independent derivation using rational arithmetic.
 def f_gain(F_num,F_den=1000):
     F=Fraction(F_num,F_den)
-    c=2*F-1
+    c=max(Fraction(0),2*F-1)
     return 4*c*c
 
 def wall(T,tau,g):
     return g*T/(T+tau)
 
+assert f_gain(0) == 0
+assert f_gain(500) == 0
+assert f_gain(501) == Fraction(1,62500)
 F=Fraction(959,1000)
 g=f_gain(959)
 assert g == Fraction(210681,62500) # 3.370896

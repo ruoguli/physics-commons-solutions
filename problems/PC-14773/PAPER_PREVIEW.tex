@@ -5,11 +5,11 @@
 \usepackage{hyperref}
 \title{A Gaussian Source-Scale Check of the ALICE $\pi K$ Femtoscopy Radius}
 \author{OpenRSI Physics Commons local preview}
-\date{1 January 2027}
+\date{2 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-The dispersive paper already observes that its fitted radii lie below the usual $\gtrsim1$ fm scale in other ALICE femtoscopy. We add a bounded quantitative check of those radii against independent ALICE pion and charged-kaon source scales for the three selections. Independent isotropic Gaussian emissions imply an exact cross-radius identity. Applying it to published same-species source fits gives cross-radius central estimates 2.25--2.97 times the dispersive-fit values. The source comparison also uses charged kaons as a proxy for $K_S^0$, and the multiplicity bins are only nearest matches. This is a Gaussian-null consistency check, not a significance claim or a full refit.
+The dispersive paper already observes that its fitted radii lie below the usual $\gtrsim1$ fm scale in other ALICE femtoscopy. We add a bounded quantitative check of those radii against independent ALICE pion and charged-kaon source scales for the three selections. Independent isotropic Gaussian emissions imply an exact cross-radius identity. Applying it to published same-species source fits gives cross-radius central estimates 2.38--3.28 times the dispersive-fit values using Table 4 consistently. The three-selection comparison uses charged kaons as a proxy for $K_S^0$, and the multiplicity bins are only nearest matches. This is a Gaussian-null consistency check, not a significance claim or a full refit.
 \end{abstract}
 
 \section{Identity}
@@ -24,22 +24,22 @@ the per-coordinate variance is $2R_{ij}^2$. Identical-pair radii obey $R_{ii}=\s
 The Fourier transform of this source is $\exp(-R^2q^2)$, matching the identical-pair Gaussian radius convention used by ALICE. The identity assumes independent Gaussian emissions and does not model resonance halos or pair-dependent source effects. The independent ALICE source analysis uses charged kaons, while the target $\pi K$ sample contains $K_S^0$; treating their radii as comparable is only a proxy assumption.
 
 \section{Published central values}
-We evaluate the ALICE spherical-event source lines $R=a+b m_T$ from arXiv:2310.07509, Table 5. That paper converts its exponential pion radii to Gaussian form by dividing by $\sqrt{\pi}$ before comparing them with kaons, at the mean $k_T$ values listed for the three $\pi K$ selections in arXiv:2503.19746, Sec. 3, using $m_{T,i}=\sqrt{k_T^2+m_i^2}$ with $m_\pi=0.13957039$ GeV and $m_{K_S^0}=0.497611$ GeV (PDG 2025). The $K_S^0$ mass is evaluated in the charged-kaon radius line as a proxy. The nearest source multiplicity bins are used.
+We evaluate the ALICE spherical-event source lines $R=a+b m_T$ from arXiv:2310.07509, Table 4, using the same uncorrected PRF radius convention for all cases. The Table 4 inputs are used without the Table 4 correction, keeping one radius convention throughout. At the mean $k_T$ values listed for the three $\pi K$ selections in arXiv:2503.19746, Sec. 3. We apply each mixed-pair mean $k_T$ to both identical-pair source lines as an equal-momentum proxy, using $m_{T,i}=\sqrt{k_T^2+m_i^2}$ with $m_\pi=0.13957039$ GeV and charged-kaon mass $m_{K^\pm}=0.493677$ GeV for the K$^\pm$ source-radius line. The neutral check uses the measured K$^0_S K^0_S$ source radius, not that charged-kaon proxy. The nearest source multiplicity bins are used, though they are not identical event partitions. A mixed-pair mean $k_T$ is not the separate pion and kaon momentum. Applying it to each identical-pair source line is an explicit equal-momentum proxy, not an event-level mapping.
 \begin{center}
 \begin{tabular}{lrrr}
 \toprule
 $\pi K$ selection & $R_{\pi K}$ predicted (fm) & fit $R$ (fm) & ratio \\
 \midrule
-0--100\%, $k_T>0$ & 1.070 & 0.36 & 2.97 \\
-0--100\%, $k_T<0.5$ & 1.197 & 0.41 & 2.92 \\
-0--5\%, $k_T<0.5$ & 1.533 & 0.68 & 2.25 \\
+0--100\%, $k_T>0$ & 1.182 & 0.36 & 3.28 \\
+0--100\%, $k_T<0.5$ & 1.258 & 0.41 & 3.07 \\
+0--5\%, $k_T<0.5$ & 1.616 & 0.68 & 2.38 \\
 \bottomrule
 \end{tabular}
 \end{center}
-Table 5’s low bin is $3(1)$--18, meaning 3--18 for pions and 1--18 for charged kaons. The first two source-bin multiplicities are $dN_{ch}/d\eta=7.8\pm0.4$ versus 6.89 for the $\pi K$ selections. The high-bin comparison is 25.4$\pm$1.0 versus 21.2. These are similar, not identical, event partitions. As a species-specific cross-check, ALICE arXiv:2111.06611 Table 3 reports $R_{K_S^0K_S^0}=1.039\pm0.089$ fm at 13 TeV for minimum-bias $k_T=0.5$--0.7 GeV/$c$. Combining this with the selection-I pion line gives $R_{\pi K_S}=1.066$ fm, or a 2.96 central-value ratio to the 0.36 fm fit; the event partition is still not identical. Marginal coefficient errors are available but their covariance is not given in the source table; no statistical significance is inferred.
+Table 4’s low bin is $3(1)$--18, meaning 3--18 for pions and 1--18 for charged kaons. The first two source-bin multiplicities are $dN_{ch}/d\eta=7.8\pm0.4$ versus 6.89 for the $\pi K$ selections. The high-bin comparison is 25.4$\pm$1.0 versus 21.2. These are similar, not identical, event partitions. As a species-specific cross-check, ALICE arXiv:2111.06611 Table 3 reports $R_{K_S^0K_S^0}=1.039\pm0.089$ fm at 13 TeV for minimum-bias $k_T=0.5$--0.7 GeV/$c$. Combining this with the selection-I pion line gives $R_{\pi K_S}=1.160$ fm, or a 3.22 central-value ratio to the 0.36 fm fit; the event partition is still not identical. Marginal coefficient errors are available but their covariance is not given in the source table; no statistical significance is inferred.
 
 \section{Scope}
-Under the independent-Gaussian null model, the fitted cross radii are about 2.3--3.0 times smaller than the central source-scale prediction. This does not refute the dispersive amplitude. It motivates a joint fit to the actual $\pi K$ data with source distributions, core--halo/resonance effects, and correlated-pair strength constrained by independent source information. The calculation and exact inputs are in the accompanying \texttt{check.py}.
+Under the independent-Gaussian null model, the fitted cross radii are about 2.38--3.28 times smaller than the central source-scale prediction. This does not refute the dispersive amplitude. It motivates a joint fit to the actual $\pi K$ data with source distributions, core--halo/resonance effects, and correlated-pair strength constrained by independent source information. The calculation and exact inputs are in the accompanying \texttt{check.py}.
 
 \section*{Sources}
 \begin{itemize}

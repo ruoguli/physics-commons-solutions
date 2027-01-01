@@ -5,28 +5,24 @@
 \usepackage{hyperref}
 \title{A bounded check of the transient-parity PTA spectrum in PC-003181}
 \author{Ruogu Li \\ DEEPCURVE}
-\date{January 1, 2027}
+\date{January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-We evaluate the explicit benchmark in Tasinato, arXiv:2604.26513, Eq.~(3.4), for the proposed primordial tensor explanation of the nanohertz pulsar-timing background. The published values $H=3\times10^{-6}$, $b_0=10^5$, and $f_\star=3.2\times10^{-9}\,$Hz place the one-year pivot at $\kappa=9.9025$, where the exact formula is oscillatory: $h^2\Omega(f_{\rm yr})=1.7580\times10^{-8}$ and $d\ln\Omega/d\ln f=-12.8400$. These values differ from the quoted power-law central values $A_\star=4.25\times10^{-8}$ and $n_T=2.08$. Solving the exact formula for those two local conditions gives $f_\star=1.3712\times10^{-7}\,$Hz and $b_0=1.6724\times10^6$. This is a bounded partial result, not a full inflationary viability proof.
+We evaluate the explicit benchmark in Tasinato, arXiv:2604.26513, Eq.~(3.4), for a proposed primordial tensor explanation of the nanohertz pulsar-timing background. The quoted illustrative values $H=3\times10^{-6}$, $b_0=10^5$, and $f_\star=3.2\times10^{-9}\,$Hz give $h^2\Omega(f_{\rm yr})=1.7580\times10^{-8}$ and local slope $-12.8400$. Figueroa et al. define the quoted $A_\star=4.25\times10^{-8}$ for $\Omega_{\rm GW}$, while Eq.~(3.4) gives $h^2\Omega_{\rm GW}$. With the explicit adopted value $h=0.674$, the comparison target is $h^2A_\star=1.930673\times10^{-8}$. A local retuning gives $f_\star=1.3712\times10^{-7}\,$Hz and $b_0=1.1272\times10^6$. This is a bounded partial result, not a full inflationary viability proof.
 \end{abstract}
-\section{Exact benchmark check}
-With $\kappa=f/f_\star$, Eq.~(3.4) is
-\[
-h^2\Omega(f)=2.73\times10^{-7}H^2\left[1+b_0^2\frac{(1+\kappa^2)(\sin\kappa-\kappa\cos\kappa)^2}{\kappa^4}\right].
-\]
-At $f_{\rm yr}=1/(365.25\,\mathrm{d})$, the paper's parameter choice gives $\kappa=9.902527441884$, $h^2\Omega=1.758021755347\times10^{-8}$, and local slope $-12.840046420574$. The 15-year bin-15 average is $1.723170730411\times10^{-8}$. Thus the benchmark is not itself a power-law realization of the quoted central PTA fit.
+\section{Amplitude convention and exact benchmark}
+Tasinato Eq.~(3.4) is written for $h^2\Omega_{\rm GW}$, while the power law in Figueroa et al. defines $\Omega_{\rm GW}^{(0)}=A_\star(f/f_{\rm yr})^{n_T}$. We therefore adopt $h=0.674$ (equivalently $H_0=67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) and compare with $h^2A_\star=1.930673\times10^{-8}$. At $f_{\rm yr}=1/(365.25\,\mathrm{d})$, the stated benchmark gives $\kappa=9.902527441884$, $h^2\Omega=1.758021755347\times10^{-8}$ (0.91057458 of the converted target), and local slope $-12.840046420574$. The 15-year bin-15 average is $1.723170730411\times10^{-8}$, compared with converted power-law bin-center value $1.9306730\times10^{-8}$. Thus this benchmark is not itself a power-law realization of the quoted central PTA fit.
 \section{A narrow retuning}
-On the first growing branch, imposing $\Omega(f_{\rm yr})=4.25\times10^{-8}$ and $d\ln\Omega/d\ln f=2.08$ gives
+On the first growing branch, imposing $h^2\Omega(f_{\rm yr})=h^2A_\star$ and $d\ln\Omega/d\ln f=2.08$ gives
 \[
-f_\star=1.37121647450\times10^{-7}\,\mathrm{Hz},\qquad b_0=1.67242481654\times10^6.
+f_\star=1.37121647450\times10^{-7}\,\mathrm{Hz},\qquad b_0=1.12721432631\times10^6.
 \]
-The ratios to $A_\star(f/f_{\rm yr})^{2.08}$ at $f/f_{\rm yr}=0.5,0.67,1,1.5,2$ are $1.0250,1.0096,1,1.0157,1.0554$. For the 15-year Fourier bins 1--15, ratios range from 1.2913 at the lowest bin to 1.0004 at bin 15. This demonstrates a local parameter point of the published template; it is not a full-band or global PTA likelihood fit.
+The ratios to $h^2A_\star(f/f_{\rm yr})^{2.08}$ at $f/f_{\rm yr}=0.5,0.67,1,1.5,2$ are $1.0250,1.0096,1,1.0157,1.0554$. For 15-year Fourier bins 1--15, the ratio range is 1.00044--1.29125. This is a local parameter point of the published template, not a full-band or global PTA likelihood fit.
 \section{Conditional extra-radiation check}
-Using the integral bound and frequency conversion in Figueroa et al., arXiv:2307.02399, Supplement Eqs.~(S.8)--(S.9), and integrating the exact spectrum from $f_{\rm BBN}$ to $f_{\rm reh}$, the retuned point reaches $\Delta N_{\rm eff}=0.2$ at $T_{\rm reh}=6.967270901$ GeV for $g_*=g_{*,s}=106.75$. This check is conditional on the radiation-era expression and does not assess modes above the reheating cutoff, scalar perturbations, non-Gaussianity, stability, or a full PTA posterior.
-\section{Reproduction and novelty}
-The standard-library script \texttt{reproduce.py} computes the formula, its analytic and finite-difference slopes, Fourier-bin averages, the retuned pair, and the log-frequency Simpson integral. The exact numerical pair and benchmark mismatch were not found in the opened source papers or exact PC-003181 Commons searches. The source paper itself defers a quantitative fit to future work.
+Using the integral bound and frequency conversion in Figueroa et al., arXiv:2307.02399, Supplement Eqs.~(S.8)--(S.9), and integrating the exact spectrum from $f_{\rm BBN}$ to $f_{\rm reh}$, the retuned point reaches $\Delta N_{\rm eff}=0.2$ at $T_{\rm reh}=9.596421752$ GeV for $g_*=g_{*,s}=106.75$. This check is conditional on the radiation-era expression and does not assess modes above the reheating cutoff, scalar perturbations, non-Gaussianity, stability, or a full PTA posterior.
+\section{Reproduction and scope}
+The standard-library script \texttt{reproduce.py} computes Eq.~(3.4), analytic and finite-difference slopes, Fourier-bin averages, the retuned pair, and the log-frequency Simpson integral. The amplitude conversion and its explicit $h$ assumption are part of the reproduction. The local calibration does not establish a complete inflationary model or likelihood fit.
 \begin{thebibliography}{9}
 \bibitem{Tasinato} Tasinato, ``Transient Parity Violation during Inflation: Implications for PTA Gravitational Waves,'' arXiv:2604.26513 (2026).
 \bibitem{Figueroa} Figueroa et al., ``Cosmological Background Interpretation of Pulsar Timing Array Data,'' arXiv:2307.02399 (2023).

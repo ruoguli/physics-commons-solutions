@@ -169,7 +169,7 @@ def main():
                 year=int(m.group(1)); table.setdefault(year,{})[outkey]=number(m.group(2))
     pi = get_series(table,"piControl")
     base, method = baseline_from_meta("",pi)
-    r=evaluate("ACCESS-ESM1-5",15.39,table,base,"up2p0","up2p0-swl2p0","up2p0-swl4p0",
+    r=evaluate("ACCESS-ESM1-5",12.0,table,base,"up2p0","up2p0-swl2p0","up2p0-swl4p0",
                "up2p0-swl2p0-50y-dn2p0","up2p0-swl4p0-50y-dn2p0")
     r["baseline_method"]=method; r["file"]="six GMSAT_ACCESS-ESM1-5 experiment files"; results.append(r)
 

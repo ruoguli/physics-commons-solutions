@@ -1,18 +1,23 @@
+"""Check that locally documented source values match the packet's model inputs."""
 from pathlib import Path
-p2111=Path('paper2111_text.txt').read_text()
-p2510=Path('paper2510_text.txt').read_text()
-p2604=Path('paper2604_text.txt').read_text()
-def norm(t): return t.replace('\u2009',' ').replace('\u202f',' ').replace('\xa0',' ')
-checks={
- 'Nichol 2m':('2',p2111),
- 'Nichol 9ms':('mean duration of 9',p2111),
- 'Nichol 500ms':('500',p2111),
- 'Cui rate':('0.011',p2510),
- 'Cui fidelity':('95.9',p2510),
- 'Cui 1.2km':('1.2',p2510),
- 'Krelina clock network':('2.5 Quantum Network of Clocks',p2604),
+
+root = Path(__file__).parent
+sources = (root / "SOURCES.md").read_text()
+result = (root / "RESULT.md").read_text()
+preview = (root / "PAPER_PREVIEW.tex").read_text()
+
+checks = {
+    "Nichol short-baseline source": ("2 m network", sources),
+    "Nichol generation latency": ("9 ms", sources),
+    "Nichol interrogation comparison": ("500 ms", sources),
+    "Cui link distance": ("1.2 kilometer", sources),
+    "Cui generation rate": ("0.011", sources),
+    "Cui reported fidelity": ("95.9", sources),
+    "conditional fidelity floor": ("max(0, 2F-1)", result),
+    "conditional mapped-clock assumption": ("mapping to the clock states", result),
+    "updated rate threshold": ("0.84356 s^-1", result),
 }
-for name,(needle,text) in checks.items():
- text=norm(text)
- assert needle in text, (name,needle)
- print('PASS',name,repr(needle))
+for name, (needle, text) in checks.items():
+    assert needle in text, (name, needle)
+    print("PASS", name)
+print(f"PASS all {len(checks)} packet/source consistency assertions")

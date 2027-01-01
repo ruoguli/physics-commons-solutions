@@ -1,2 +1,1 @@
-Local packet revision (SHA-256 of PACKET_SHA256SUMS.txt): 2b2fb7c0fae6e9f757f77850fd85791d7e16226488b0112d55c1e5d9b017e42c
-No git commit or public repository revision exists; public changes were not made.
+The corrected packet revision is the commit referenced in the maintainer-response comment on issue #17863.
