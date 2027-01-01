@@ -1,0 +1,5 @@
+conditioned subsets checked: 52
+forward/inverse partial assignments checked: 57312
+PASS: both table directions satisfy the stated density inequality
+PASS: maximum likelihood ratio is N/|S| in each direction
+PASS: one-query advantage is exactly 1-|S|/N
