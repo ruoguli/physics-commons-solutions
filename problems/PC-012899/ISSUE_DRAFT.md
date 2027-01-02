@@ -24,7 +24,7 @@ no checking program for this problem
 
 ### Materials
 
-[Pinned study directory](https://github.com/ruoguli/physics-commons-solutions/tree/11b1d694855f760348eb7a1ff6dfc451a3ee17a4/problems/PC-012899/) · [Proof](https://github.com/ruoguli/physics-commons-solutions/blob/11b1d694855f760348eb7a1ff6dfc451a3ee17a4/problems/PC-012899/proof.md) · [Paper Preview PDF](https://github.com/ruoguli/physics-commons-solutions/blob/11b1d694855f760348eb7a1ff6dfc451a3ee17a4/problems/PC-012899/paper_preview.pdf) · [TeX source](https://github.com/ruoguli/physics-commons-solutions/blob/11b1d694855f760348eb7a1ff6dfc451a3ee17a4/problems/PC-012899/paper_preview.tex) · [Replay output](https://github.com/ruoguli/physics-commons-solutions/blob/11b1d694855f760348eb7a1ff6dfc451a3ee17a4/problems/PC-012899/check_output.txt)
+[Pinned study directory](https://github.com/ruoguli/physics-commons-solutions/tree/d5c698bb9c0ef3cf5c9a70f1696c73969427ad9f/problems/PC-012899/) · [Proof](https://github.com/ruoguli/physics-commons-solutions/blob/d5c698bb9c0ef3cf5c9a70f1696c73969427ad9f/problems/PC-012899/proof.md) · [Paper Preview PDF](https://github.com/ruoguli/physics-commons-solutions/blob/d5c698bb9c0ef3cf5c9a70f1696c73969427ad9f/problems/PC-012899/paper_preview.pdf) · [TeX source](https://github.com/ruoguli/physics-commons-solutions/blob/d5c698bb9c0ef3cf5c9a70f1696c73969427ad9f/problems/PC-012899/paper_preview.tex) · [Replay output](https://github.com/ruoguli/physics-commons-solutions/blob/d5c698bb9c0ef3cf5c9a70f1696c73969427ad9f/problems/PC-012899/check_output.txt)
 
 ### AI trajectory
 
