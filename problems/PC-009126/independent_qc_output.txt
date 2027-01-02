@@ -1,0 +1,3 @@
+L=13 N=5 m=1 lambda=0.3 dim=99 independent <r>=0.515565923636; orbit construction <r>=0.515565923636; delta=9.992e-15
+L=13 N=5 m=1 lambda=1 dim=99 independent <r>=0.558348191892; orbit construction <r>=0.558348191892; delta=2.998e-14
+PASS: two independent basis constructions agree.

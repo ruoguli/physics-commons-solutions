@@ -621,6 +621,40 @@
         "tex": "PC-010233/paper_preview.tex",
         "markdown": "PC-010233/PARTIAL_RESULT.md"
       }
+    },
+    {
+      "id": "PC-009126",
+      "title": "Level-statistics crossover for bilocal and boost deformations of the XXZ chain",
+      "path": "PC-009126",
+      "claim": "partial_result",
+      "scope": "Finite-coupling adjacent-gap-ratio data for the bilocal XX deformation at Delta=0, fixed N=5, and small rings L=13–21. It does not determine the thermodynamic midpoint or exponent and makes no nonzero-anisotropy claim.",
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "finite_exact_diagonalization_with_independent_basis_and_spin_operator_QC",
+        "scripts": [
+          "PC-009126/finite_size.py",
+          "PC-009126/verification/independent_qc.py",
+          "PC-009126/verification/spin_qc.py"
+        ],
+        "evidence_files": [
+          "PC-009126/CHECK_OUTPUT.txt",
+          "PC-009126/finite_size_run.log",
+          "PC-009126/larger_lowN_run.log",
+          "PC-009126/independent_qc_output.txt",
+          "PC-009126/spin_qc_output.txt"
+        ]
+      },
+      "public_review": {
+        "status": "not_submitted",
+        "prior_issue": "https://github.com/OpenRSI-Foundation/physics-commons/issues/8723"
+      },
+      "paper_files": {
+        "pdf": "PC-009126/paper_preview.pdf",
+        "tex": "PC-009126/paper_preview.tex",
+        "markdown": "PC-009126/README.md"
+      },
+      "work_log_file": "PC-009126/log.md",
+      "novelty_file": "PC-009126/novelty.md"
     }
   ],
   "maintainer": {

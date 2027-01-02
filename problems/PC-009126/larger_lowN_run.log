@@ -1,0 +1,41 @@
+BUILD L=19 N=5
+  D=11628 Hnnz=90440 Bnnz=30191 build=0.63s
+  m=1 dim=612 leak=(1.68e-14,3.36e-14)
+    lambda=0.01 <r>=0.34017115 n=487 min_gap=4.034e-06
+    lambda=0.1 <r>=0.39972997 n=487 min_gap=8.030e-05
+    lambda=0.3 <r>=0.48357818 n=487 min_gap=1.609e-04
+    lambda=1 <r>=0.52129607 n=487 min_gap=4.779e-04
+    lambda=3 <r>=0.52660734 n=487 min_gap=4.663e-04
+  m=3 dim=612 leak=(2.13e-14,4.33e-14)
+    lambda=0.01 <r>=0.38650813 n=487 min_gap=2.464e-05
+    lambda=0.1 <r>=0.43681194 n=487 min_gap=6.730e-05
+    lambda=0.3 <r>=0.48171022 n=487 min_gap=2.410e-04
+    lambda=1 <r>=0.50945415 n=487 min_gap=4.618e-04
+    lambda=3 <r>=0.55212100 n=487 min_gap=1.728e-03
+  m=6 dim=612 leak=(2.79e-14,5.19e-14)
+    lambda=0.01 <r>=0.40583892 n=487 min_gap=1.483e-05
+    lambda=0.1 <r>=0.39332781 n=487 min_gap=4.029e-05
+    lambda=0.3 <r>=0.45777377 n=487 min_gap=1.438e-04
+    lambda=1 <r>=0.53810051 n=487 min_gap=3.491e-04
+    lambda=3 <r>=0.51472106 n=487 min_gap=6.218e-04
+BUILD L=21 N=5
+  D=20349 Hnnz=162792 Bnnz=48888 build=1.10s
+  m=1 dim=969 leak=(1.79e-14,3.68e-14)
+    lambda=0.01 <r>=0.37586528 n=774 min_gap=1.187e-05
+    lambda=0.1 <r>=0.42529455 n=774 min_gap=2.148e-05
+    lambda=0.3 <r>=0.48117204 n=774 min_gap=5.764e-05
+    lambda=1 <r>=0.52650312 n=774 min_gap=7.057e-05
+    lambda=3 <r>=0.48931526 n=774 min_gap=5.304e-04
+  m=4 dim=969 leak=(3.08e-14,5.42e-14)
+    lambda=0.01 <r>=0.38350123 n=774 min_gap=1.335e-05
+    lambda=0.1 <r>=0.41881333 n=774 min_gap=4.702e-05
+    lambda=0.3 <r>=0.49118789 n=774 min_gap=9.314e-05
+    lambda=1 <r>=0.50690954 n=774 min_gap=2.446e-04
+    lambda=3 <r>=0.50830434 n=774 min_gap=4.531e-04
+  m=7 dim=969 leak=(6.57e-14,9.20e-14)
+    lambda=0.01 <r>=0.39421501 n=774 min_gap=8.833e-06
+    lambda=0.1 <r>=0.40145174 n=774 min_gap=1.857e-05
+    lambda=0.3 <r>=0.48923820 n=774 min_gap=2.746e-04
+    lambda=1 <r>=0.50676627 n=774 min_gap=2.954e-04
+    lambda=3 <r>=0.51156381 n=774 min_gap=7.588e-04
+WROTE larger_lowN_output.json

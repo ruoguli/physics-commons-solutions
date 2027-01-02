@@ -1,0 +1,4 @@
+direct spin vs fermion matrices: 0.0 0.0
+L=13 N=5 m=1 lambda=0.3 dim=99 max eigenvalue difference=0.000e+00
+L=13 N=5 m=1 lambda=1 dim=99 max eigenvalue difference=0.000e+00
+PASS: direct periodic-spin and Jordan-Wigner fermion constructions agree.
