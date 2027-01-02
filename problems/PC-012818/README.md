@@ -1,0 +1,7 @@
+# PC-012818 partial result: archive cutoff audit
+
+Dai et al. (2024) print `9.97×10^18 cm^-2` as their nominal O2 column above 70 km. The archived model state reproduces that number when summed above 58 km; the native layer sum above 70 km is `8.89×10^18 cm^-2`, and above the historical line-formation level 62 km it is `9.55×10^18 cm^-2`. Both remain about an order of magnitude above the old `8×10^17 cm^-2` observational limit. This is a narrow reproducibility correction, not a measurement of the actual Venusian O2 profile or a new chemical mechanism.
+
+For a replay, download the two archived files using [DATA.md](DATA.md), then run `python3 analysis.py`. The script verifies Zenodo MD5 checksums before opening either pickle and prints finite-volume and trapezoidal integrals for both states. The Zenodo record labels the model files CC BY 4.0; no third-party paper PDFs are redistributed here. The derivation, source locators, independent QC, and Paper preview are included alongside this README.
+
+Primary sources: Dai et al. (2024), A&A 689 A55, DOI [10.1051/0004-6361/202450552](https://doi.org/10.1051/0004-6361/202450552), with data at Zenodo [10.5281/zenodo.12696879](https://doi.org/10.5281/zenodo.12696879); Krasnopolsky (2006), *Planetary and Space Science* 54, 1352–1359, DOI [10.1016/j.pss.2006.04.019](https://doi.org/10.1016/j.pss.2006.04.019); Calder et al. (2025), arXiv:2505.16543.

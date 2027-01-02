@@ -1,0 +1,10 @@
+R=1/4; rho=24/49; delta=1/20
+Prange baseline=121/196=0.617346938775510
+target=327/490=0.667346938775510
+required radius=0.032349916236582
+strict square-field TVZ q cutoff=6.396649195447585; first prime power q=7
+q=7, Q=49: distance=1/12, radius=1/24, exact set size=24
+Q=49 score=0.690430954497801541; margin=0.073084015722291337 (> 0.05)
+pinned Q=256 listed radius=11/120; score at rho=24/49=0.780161398076735030
+Q=256 formula-level margin at rho=24/49=0.162814459301224826; exact density infeasible
+exact Q=49 margin check: 1,380,000 > 1,079,521 (pass)

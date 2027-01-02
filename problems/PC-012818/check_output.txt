@@ -1,0 +1,37 @@
+PC-012818 archived O2 column audit
+Source grid and altitude convention: sources/reading_data.py, altitude=zco[1:]
+Reference observational upper limit: 8.00000000e+17 cm^-2
+Integration: sum(n_O2 * dz) using archived n in cm^-3 and dz in cm;
+independent check: trapezoid on the archived zco[1:] altitude coordinates.
+
+Dataset: Nominal_Bkzz_SO2.vul
+MD5: daa2072e9226e3aecf22fd44a5799c85
+sum column z >= 58 km: 9.970951762831e+18 cm^-2
+trapz column z >= 58 km: 9.858680113935e+18 cm^-2
+sum column z >= 62 km: 9.553939837018e+18 cm^-2
+trapz column z >= 62 km: 9.460234543015e+18 cm^-2
+sum column z >= 70 km: 8.890116060039e+18 cm^-2
+trapz column z >= 70 km: 8.799670744159e+18 cm^-2
+finite-volume column at 62 km / 2006 upper limit: 11.94242480
+finite-volume column at 70 km / 2006 upper limit: 11.11264508
+finite-volume column at 58 km / 2006 upper limit: 12.46368970
+column at 58 km / column at 70 km: 1.12157723
+all integrated chemical O2 loss in [60,70) km: 5.226394776962e+10 cm^-2 s^-1
+  S + O2 -> SO + O: 8.005160632446e+09 cm^-2 s^-1
+  SO + O2 -> SO2 + O: 4.422208659512e+10 cm^-2 s^-1
+
+Dataset: A_Dkzz_SO2.vul
+MD5: bf5e6d916b79c701fb0978f8b9665810
+sum column z >= 58 km: 9.038849519923e+18 cm^-2
+trapz column z >= 58 km: 8.986155386315e+18 cm^-2
+sum column z >= 62 km: 8.835071128745e+18 cm^-2
+trapz column z >= 62 km: 8.778852666797e+18 cm^-2
+sum column z >= 70 km: 8.404637555465e+18 cm^-2
+trapz column z >= 70 km: 8.340330750696e+18 cm^-2
+finite-volume column at 62 km / 2006 upper limit: 11.04383891
+finite-volume column at 70 km / 2006 upper limit: 10.50579694
+finite-volume column at 58 km / 2006 upper limit: 11.29856190
+column at 58 km / column at 70 km: 1.07545976
+all integrated chemical O2 loss in [60,70) km: 3.042904505115e+10 cm^-2 s^-1
+  S + O2 -> SO + O: 2.998496781172e+09 cm^-2 s^-1
+  SO + O2 -> SO2 + O: 2.741863328179e+10 cm^-2 s^-1
