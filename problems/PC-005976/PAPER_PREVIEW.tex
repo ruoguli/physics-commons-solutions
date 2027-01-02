@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\title{An Exact-Density Q=49 TVZ Tower Certificate for Decoded Quantum Interferometry}
+\author{Prepared for Physics Commons PC-005976}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At optimizer-code rate $R=1/4$ and exact accepted-set density $\rho=24/49$, a
+square-field Garcia--Stichtenoth TVZ tower over $\mathbb F_{49}$, paired with
+polynomial-time primary one-point Feng--Rao decoding, gives an asymptotic DQI
+score $(577+20\sqrt{138})/1176\simeq0.690431$. This exceeds the same-parameter
+random-list Prange baseline $121/196$ by $(20\sqrt{138}-149)/1176>1/20$.
+Uniform 24-element subsets realize the density exactly at every length. A
+pinned Q=256 catalog row is evaluated at the same density through the DQI
+reach law as a formula-level reference; the row itself was screened at density
+$1/2$, and $24/49$ is not an exact equal-set density over $\mathbb F_{256}$.
+This is a scoped sufficient construction, not a global minimum-alphabet or
+full reversible-resource theorem.
+\end{abstract}
+
+\section{Baseline and required radius}
+At $R=1/4$ and $\rho=24/49$, the random-list Prange baseline is
+\[
+ Q_{\mathrm P}=R+(1-R)\rho=\frac14+\frac34\frac{24}{49}=\frac{121}{196}.
+\]
+The target for $\Delta=1/20$ is $T=327/490$. The DQI quality law for a
+licensed relative radius $\lambda$ is
+\[
+ Q_{\mathrm{DQI}}(\lambda,\rho)=
+ \left(\sqrt{\lambda(1-\rho)}+\sqrt{\rho(1-\lambda)}\right)^2.
+\]
+Its smaller solution at $Q_{\mathrm{DQI}}=T$ is
+\[
+ \lambda_{\mathrm{req}}=
+ \left(\sqrt{(1-\rho)T}-\sqrt{\rho(1-T)}\right)^2
+ \simeq0.0323499162366.
+\]
+
+For a square-field TVZ tower over $\mathbb F_{q^2}$ and a primary decoder code
+of limiting rate $3/4$, the relative Goppa distance is at least
+\[
+ \delta_q=1-\frac1{q-1}-\frac34=\frac14-\frac1{q-1}.
+\]
+Primary one-point Feng--Rao decoding is polynomial time to half its primary
+bound; the cited primary bound improves on Goppa. It is therefore sufficient
+to use $\lambda_q=\delta_q/2$. The strict target condition is
+\[
+ \lambda_q>\lambda_{\mathrm{req}}
+ \quad\Longleftrightarrow\quad
+ q>1+\frac1{1/4-2\lambda_{\mathrm{req}}}
+ \simeq6.39664919545.
+\]
+The first prime power above the cutoff is $q=7$. Its square alphabet is
+$Q=49$, and 24-element subsets give exact density $24/49$. The TVZ distance
+for $q=2,3,4,5$ is nonpositive at rate $3/4$; $q=6$ is not a prime power.
+This is only a cutoff for this sufficient square-field TVZ certificate.
+
+\section{Tower, code sequence, and decoder}
+Use the explicit Garcia--Stichtenoth recursive tower over $\mathbb F_{q^2}$,
+which can be expressed as
+\[
+ y^q+y=\frac{x^q}{x^{q-1}+1}.
+\]
+At tower level $i$, let $N_i$ be the number of rational places, reserve one
+rational place $Q_i$, and evaluate at the other $M_i=N_i-1$ places. Then
+$M_i\to\infty$ and $g_i/M_i\to1/(q-1)$. For $q=7$, set
+\[
+ a_i=\left\lfloor\frac{11}{12}M_i\right\rfloor,
+ \qquad C_i=C_L(D_i,a_iQ_i).
+\]
+The Riemann--Roch rate tends to $11/12-1/6=3/4$, and the relative Goppa
+distance is at least asymptotically $1-11/12=1/12$. Thus the sequence
+\[
+ \ell_i=\left\lfloor\frac{M_i-a_i-1}{2}\right\rfloor
+\]
+has $\ell_i/M_i\to1/24$ and is within the polynomial-time primary
+one-point Feng--Rao decoding radius. Use $C_i$ as the DQI decoder code and
+$C_i^\perp$ as the optimizer code; the latter has limiting rate $1/4$.
+Independently choose a uniform 24-element subset of $\mathbb F_{49}$ at each
+coordinate. Each finite instance has the specified common density exactly.
+
+\section{Score and exact margin}
+At $\lambda=1/24$ and $\rho=24/49$,
+\[
+ Q_{\mathrm{DQI}}=\frac{577+20\sqrt{138}}{1176}
+ \simeq0.6904309544978015.
+\]
+Subtracting the Prange baseline gives
+\[
+ Q_{\mathrm{DQI}}-Q_{\mathrm P}
+ =\frac{20\sqrt{138}-149}{1176}
+ \simeq0.0730840157222913>\frac1{20}.
+\]
+For the exact inequality, $20\sqrt{138}-149>1176/20$ is equivalent to
+$100\sqrt{138}>1039$. Both sides are positive, and squaring gives
+$1{,}380{,}000>1{,}079{,}521$.
+
+\section{Pinned-catalog reference and resources}
+The pinned DQI-screening script has a row “GS tower function intersection
+($F_{256}$)” with optimizer rate $1/4$, listed radius
+$(1/4-1/15)/2=11/120$, catalog density $1/2$, and a decoder marked
+“Farran/dd (not instantiated).” Substituting its listed rate and radius into
+the same DQI law at $\rho=24/49$ gives
+$\left(\sqrt{55/1176}+\sqrt{109/245}\right)^2\simeq0.7801613980767350$
+and margin about $0.1628144593012248$. The Q=49 construction has a smaller score
+and radius, but it already clears the target using a smaller alphabet.
+
+This is a formula-level, density-matched reference to the row's listed
+radius. Exact equal-size accepted sets over $\mathbb F_{256}$ have density
+$k/256$; hence $24/49$ is impossible at fixed $Q=256$. The catalog row was
+screened at $1/2$. No exact-density Q=256 construction is claimed here.
+
+With $Q=49$, six qubits encode each field symbol, so the error and syndrome
+data registers use $6M_i+6(M_i/4)=7.5M_i$ qubits before decoder ancillas.
+The corresponding formal subtotal for $Q=256$ is $8M_i+8(M_i/4)=10M_i$.
+This compares those two data registers only. Reversible decoder gates and
+peak workspace are not counted. For Hermitian codes of length $M=q_H^3$ over
+$\mathbb F_{q_H^2}$, the corresponding rate-$1/4$ data-register subtotal is
+$(5/6)M\log_2M$; this is a scaling comparison, not a full implementation
+comparison.
+
+\section{Scope and verification}
+The tower, TVZ bound, primary one-point Feng--Rao decoder, and DQI quality law
+are published inputs. The result offered for review is the explicit
+$Q=49$, $R=1/4$, exact-$\rho=24/49$ sufficient point. The Q=256 catalog row
+comparison is only its listed reach evaluated at the same density argument;
+it is not a second exact-density construction. No global smallest alphabet,
+larger-radius result, or full reversible-resource optimum is established.
+The accompanying Python script checks scalar arithmetic, not the cited
+theorems. There is no official checker for this expert-reviewed problem.
+
+\begin{thebibliography}{9}
+\bibitem{jordan} S. Jordan et al., \emph{Optimization by Decoded Quantum
+Interferometry}, arXiv:2408.08292v5, Lemma 9.2 and \S14,
+\url{https://arxiv.org/abs/2408.08292}.
+\bibitem{tvz} M. Chara, R. Podest\'a, and R. Toledano, \emph{Block-transitive
+AG-codes attaining the TVZ-bound}, arXiv:1710.02395v2, Proposition 3.1 and
+Example 3.5, \url{https://arxiv.org/abs/1710.02395}.
+\bibitem{fengrao} O. Geil, R. Matsumoto, and D. Ruano, \emph{Feng--Rao decoding
+of primary codes}, arXiv:1210.6722v3, Theorem 7 and \S6,
+\url{https://arxiv.org/abs/1210.6722}.
+\bibitem{screen} S. Mazumder and A. Niroula, \emph{Discovering New Problems for
+Decoded Quantum Interferometry}, arXiv:2610.06753v1, Theorem 6 and Supplement
+\S C.1, \url{https://arxiv.org/abs/2610.06753}.
+\end{thebibliography}
+\end{document}

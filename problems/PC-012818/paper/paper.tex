@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{An Archived Venus Model Column Audit for PC-012818}
+\author{Physics Commons partial result}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Dai, Shao, and Sheng (2024) report a nominal ground-state O$_2$ column of $9.97\times10^{18}$ cm$^{-2}$ above 70 km. A checksum-verified integration of their archived VULCAN state reproduces that value above 58 km. The same native finite-volume sum gives $8.89\times10^{18}$ cm$^{-2}$ above 70 km and $9.55\times10^{18}$ cm$^{-2}$ above the approximately 62 km line-formation level associated with the historical $8\times10^{17}$ cm$^{-2}$ upper limit. Both remain about an order of magnitude above the limit. This identifies a likely cutoff inconsistency in the printed model column while leaving the actual abundance and chemistry-transport explanation unresolved.
+\end{abstract}
+
+\section{Question and scope}
+The full PC-012818 asks for the actual vertical profile of ground-state molecular oxygen above Venus's cloud-top O$_2$ line-formation level and for a chemistry-transport explanation consistent with oxygen airglow, O$_3$, atomic O, and CO. That question requires observational data. The present partial result audits one published photochemical-model column against the model's archived numerical state.
+
+\section{Source values}
+Krasnopolsky (2006, Sec.~2, pp.~2--3) gives a historical observational ceiling of about $8\times10^{17}$ cm$^{-2}$ above the line-formation level near 62 km. Dai et al. (2024, Sec.~3.3, p.~6) write that their nominal O$_2$ volume mixing ratio at 70 km leads to a column of $9.97\times10^{18}$ cm$^{-2}$ above 70 km. Their Sec.~4.3 (p.~10) already identifies the sulfur-cycle reactions $\mathrm{S+O_2\to SO+O}$ and $\mathrm{SO+O_2\to SO_2+O}$ as dominant O$_2$ loss routes near 70 km; this paper claims no novelty for those mechanisms.
+
+\section{Archived-profile integration}
+The Zenodo archive (record 12696879) contains the nominal pickle, `Nominal\_Bkzz\_SO2.vul`, and the authors' helper `reading\_data.py`, which defines altitude as `zco[1:]` and exposes the O$_2$ number density and layer width. After checking the archive MD5, the native finite-volume column was evaluated as
+\[
+ N_{\mathrm{O_2}}(z\ge z_c)=\sum_{z_i\ge z_c} n_{\mathrm{O_2},i}\,\Delta z_i.
+\]
+The result is:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Cutoff $z_c$ & Native layer sum (cm$^{-2}$) & Trapezoidal check (cm$^{-2}$)\\
+\midrule
+58 km & $9.970951762831\times10^{18}$ & $9.858680113935\times10^{18}$\\
+62 km & $9.553939837018\times10^{18}$ & $9.460234543015\times10^{18}$\\
+70 km & $8.890116060039\times10^{18}$ & $8.799670744159\times10^{18}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The printed value matches the archive's finite-volume sum at 58 km to relative difference $9.5\times10^{-5}$, whereas it is 12.2\% above the sum at 70 km. At the 62 km observational formation level, the archived nominal model column is about 11.94 times the historical ceiling. The high-cloud-diffusivity archived state similarly gives $8.8351\times10^{18}$ cm$^{-2}$ above 62 km, about 11.04 times the ceiling.
+
+\section{Interpretation and limitation}
+This is a narrow numerical-source correction, not a detection or a new atmospheric model. Correcting the cutoff does not reconcile the nominal model with the historical observational limit. The 2024 sulfur sink mechanism is already published, and that paper notes that many sulfur reaction rates are empirical and await experimental verification (Sec.~5, p.~11). The actual O$_2$ profile and the required jointly constrained chemistry remain open. Calder et al. (2025, Sec.~5, pp.~8--10) likewise state that direct O$_2$ observations remain needed.
+
+\section*{Reproduction}
+From the packet root, run `python3 analysis.py`. The script checks the Zenodo MD5 values and prints finite-volume and trapezoidal results for both archived states. Full command output is in `check\_output.txt`; source locators and the novelty comparison are in `solution.md`.
+
+\begin{thebibliography}{9}
+\bibitem{Krasnopolsky2006} V. A. Krasnopolsky, ``Chemical composition of Venus atmosphere and clouds: Some unsolved problems,'' \emph{Planetary and Space Science} 54, 1352--1359 (2006), doi:10.1016/j.pss.2006.04.019.
+\bibitem{Dai2024} L. Dai, W. Shao, and Z. Sheng, ``An investigation into Venusian atmospheric chemistry based on an open-access photochemistry-transport model at 0--112 km,'' \emph{Astronomy \& Astrophysics} 689, A55 (2024), doi:10.1051/0004-6361/202450552.
+\bibitem{Calder2025} R. Calder et al., ``Abiotic Ozone in the Observable Atmospheres of Venus and Venus-like Exoplanets,'' arXiv:2505.16543 (2025).
+\end{thebibliography}
+\end{document}
