@@ -657,6 +657,39 @@
         "markdown": "PC-2762/PROOF.md"
       },
       "trajectory_file": "PC-2762/trace/approach_log.md"
+    },
+    {
+      "id": "PC-141",
+      "title": "Uniform SU(3) Wilson character-score gap and central-label tail (partial result)",
+      "path": "PC-141",
+      "claim": "partial_result",
+      "scope": "For the one-plaquette SU(3) Wilson character coefficients, proves an all-Dynkin-label two-regime logarithmic-derivative score gap at sufficiently large b and a volume-uniform high-label first-moment tail for the central crossing label in one specified diagonal-reflection common-core interpolation. Finite low-label endpoint stability, fixed-coupling free/periodic equality, and the Yang–Mills mass gap remain open.",
+      "contributors": [
+        {
+          "name": "Ruogu Li",
+          "affiliation": "DEEPCURVE",
+          "github": "ruoguli",
+          "role": "solver"
+        }
+      ],
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "analytic_written_proof_no_checker",
+        "scripts": [],
+        "evidence_files": [
+          "PC-141/PROOF.md",
+          "PC-141/check_output.txt",
+          "PC-141/QC.md"
+        ]
+      },
+      "public_review": {
+        "status": "pending_submission"
+      },
+      "paper_files": {
+        "pdf": "PC-141/PAPER_PREVIEW.pdf",
+        "tex": "PC-141/PAPER_PREVIEW.tex",
+        "markdown": "PC-141/PROOF.md"
+      }
     }
   ],
   "maintainer": {
