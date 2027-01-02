@@ -1,0 +1,16 @@
+d 2 N 2 initial derivative -0.074381184
+d 2 N 3 initial derivative -0.076961041
+d 2 N 5 initial derivative -0.067342358
+d 2 N 8 initial derivative -0.053181530
+d 3 N 2 initial derivative -0.158764950
+d 3 N 3 initial derivative -0.175531802
+d 3 N 5 initial derivative -0.165545005
+d 3 N 8 initial derivative -0.138436741
+d 4 N 2 initial derivative -0.238393373
+d 4 N 3 initial derivative -0.276834169
+d 4 N 5 initial derivative -0.276885876
+d 4 N 8 initial derivative -0.242850636
+d 9 N 2 initial derivative -0.525371758
+d 9 N 3 initial derivative -0.696864707
+d 9 N 5 initial derivative -0.829074867
+d 9 N 8 initial derivative -0.849834225

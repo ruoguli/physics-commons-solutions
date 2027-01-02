@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Two non-highest-weight SU(2) coherent-orbit channels without Lindblad embeddings}
+\author{Ruogu Li / DEEPCURVE}
+\begin{document}\maketitle
+For integer spin $j\ge1$, the orbit of the polar fiducial $|j,0\rangle$ defines a normalized rank-one SU(2) covariant POVM. Every orbit projector has zero expectation against each spin component $J_a$, so its unread channel obeys $\Phi(J_a)=0$. Since $J_a\ne0$, this channel is singular and cannot be any finite-dimensional matrix exponential. Its exact multipole spectrum is $\lambda_L=(2j+1)\left(\begin{matrix}j&j&L\\0&0&0\end{matrix}\right)^2$, so all odd ranks vanish and $\operatorname{rank}\Phi=(j+1)(2j+1)$.
+
+A distinct nonsingular example uses spin $j=3/2$ and fiducial $|j,m\rangle=|3/2,1/2\rangle$. Its orbit channel has distinct positive multipole eigenvalues $(1,1/15,1/5,9/35)$ for ranks $L=0,1,2,3$. If a GKSL logarithm existed, group twirling and Schur's lemma would force the scalar logarithm $\log\lambda_L$ on each rank. Recoupling its Choi matrix to total spin $K=1$ gives the eigenvalue
+\[
+\gamma_1=\tfrac14\log 1+\tfrac{11}{20}\log(1/15)+\tfrac14\log(1/5)-\tfrac{21}{20}\log(9/35),
+\quad 20\gamma_1=\log\!\left(\frac{5^5 7^{21}}{3^{53}}\right)<0.
+\]
+This Choi sector is orthogonal to $\operatorname{vec}(I)$, contradicting conditional complete positivity. Both examples use arbitrary-fiducial SU(2) coherent orbits, distinct from the standard highest-weight spin coherent states, including the spin-1 example on the problem card. They do not classify all fiducials.
+
+Sources: Matsumoto (2012), arXiv:1201.5258v2, Sec. 3.2; Brody, Graefe, and Melanathuru (2026), arXiv:2605.02696, Sec. III (highest-weight orbit); NIST DLMF §§34.3, 34.6. Prior PC-012899 results: issues 6585 and 11034.
+\end{document}

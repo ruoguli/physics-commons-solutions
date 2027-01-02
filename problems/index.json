@@ -621,6 +621,35 @@
         "tex": "PC-010233/paper_preview.tex",
         "markdown": "PC-010233/PARTIAL_RESULT.md"
       }
+    },
+    {
+      "id": "PC-12899",
+      "title": "Non-highest-weight SU(2) coherent-orbit channels without Lindblad embeddings (partial result)",
+      "path": "PC-012899",
+      "claim": "partial_result",
+      "scope": "For every integer j>=1, the arbitrary-fiducial polar orbit |j,0> has a singular unread channel with exact multipole spectrum and rank. A separate full-rank j=3/2, m=1/2 orbit has an exact negative conditional-Choi eigenvalue. General fiducials and other families remain open.",
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "exact_rational_harmonic_analysis_and_independent_conditional_choi_replay",
+        "scripts": [
+          "PC-012899/verify_spin1.py",
+          "PC-012899/verify_fullrank_seed.py"
+        ],
+        "evidence_file": "PC-012899/check_output.txt"
+      },
+      "public_review": {
+        "status": "not_submitted",
+        "prior_issues": [
+          6585,
+          11034
+        ]
+      },
+      "paper_files": {
+        "pdf": "PC-012899/paper_preview.pdf",
+        "tex": "PC-012899/paper_preview.tex",
+        "markdown": "PC-012899/proof.md"
+      },
+      "trajectory_file": "PC-012899/trajectory.md"
     }
   ],
   "maintainer": {

@@ -1,0 +1,11 @@
+# AI trajectory (English, curated)
+
+- **Models/tools:** Codex GPT-6 (xhigh); Python 3.14.4, NumPy 2.3.5, SciPy 1.18.1, pdfLaTeX.
+- **Task:** Continue PC-012899 beyond the accepted highest-weight symmetric-power and rectangular-highest-weight results.
+- **Research path:** Read the exact card and both accepted issues; fetch and replay their pinned check programs; inspect the card's distinction between standard spin coherent states and broader coherent-state families; check primary sources for arbitrary SU(2) fiducials and Legendre/Gaunt identities.
+- **Mathematical result:** The normalized orbit of the integer-spin fiducial `|j,0>` is a generalized SU(2) coherent-state POVM. Its unread channel kills every `J_a`, and its full spectrum vanishes on all odd multipole sectors. Its rank is `(j+1)(2j+1)`, strictly below `(2j+1)^2` for each integer `j>=1`; therefore it has no finite-dimensional time-homogeneous generator. A separate full-rank `j=3/2,m=1/2` orbit has distinct positive spectrum `(1,1/15,1/5,9/35)` but exact conditional Choi eigenvalue `20 gamma_1=log(5^5 7^21/3^53)<0`, so it also cannot have a GKSL embedding.
+- **Verification:** Replayed both prior issue checkers; exact rational spectrum/rank checks pass for integer spins 1 through 30; exact spin-3/2 Choi recoupling and logarithm sign are checked symbolically; a direct projected-Choi matrix calculation confirms the same negative threefold eigenvalue; independent spherical quadrature reproduces its spectrum. Full commands and output are in the packet.
+- **Scope limits:** The result concerns non-highest-weight arbitrary-fiducial SU(2) orbit measurements. The live card's spin-1 principal-log example is for the conventional highest-weight orbit, not the polar `|1,0>` seed. This packet adds the all-integer polar spectrum/rank statement and a separate full-rank spin-3/2 case. It does not classify all such orbits or change prior conclusions for standard highest-weight spin coherent states. The polar-family no-go uses the elementary kernel obstruction; the separate full-rank spin-3/2 case uses an exact conditional-Choi obstruction.
+- **Public action:** No issue, public repository, or other remote artifact was created or changed.
+
+This is an evidence-oriented summary rather than a raw session export.

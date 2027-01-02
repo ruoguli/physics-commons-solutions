@@ -1,0 +1,74 @@
+$ python3 -B verify_spin1.py
+exact integer-spin spectrum/rank identities: j=1..30 PASS
+independent Gauss-Legendre spectrum replay: j=1..12 PASS
+spin-1 eigenvalues by L=0,1,2: 1, 0, 2/5; rank 6/9
+J_x: max |Tr(P_n J)|=0.000e+00, ||Phi(J)||_F=0.000e+00
+J_y: max |Tr(P_n J)|=0.000e+00, ||Phi(J)||_F=0.000e+00
+J_z: max |Tr(P_n J)|=0.000e+00, ||Phi(J)||_F=0.000e+00
+POVM resolution infinity-norm error 1.3513495877859327e-15
+superoperator singular values [1.000000000000e+00 4.000000000000e-01 4.000000000000e-01
+ 4.000000000000e-01 4.000000000000e-01 4.000000000000e-01
+ 3.983476886749e-17 3.564962242839e-17 2.872671373767e-17]
+superoperator rank at tolerance 1e-11: 6/9 PASS
+
+$ python3 -B verify_fullrank_seed.py
+integer sign witness: 5^5*7^21 < 3^53 PASS
+exact spectrum [1, 1/15, 1/5, 9/35]
+Choi K=1 coefficients [1/4, 11/20, 1/4, -21/20]
+20*Gamma_1 = log(5^5*7^21/3^53) < 0
+Gamma_1 -0.4657574303538866
+K=1 block projection eigenvalues [-4.657574303539e-01 -4.657574303539e-01 -4.657574303539e-01
+ -1.220626613705e-16 -3.774215379903e-17 -1.795114583067e-17
+ -6.113151815666e-18 -2.871038949508e-18 -2.523816637777e-51
+  4.528805199925e-50  2.649639787217e-34  4.164674893369e-33
+  3.321533527038e-18  1.012723547510e-17  1.833017467500e-17
+  1.001059597608e-16]
+identity-orthogonal conditional-Choi eigenvalues [-4.657574303539e-01 -4.657574303539e-01 -4.657574303539e-01
+  6.518396451083e-17  3.255276847066e-01  3.255276847066e-01
+  3.255276847066e-01  3.255276847066e-01  3.255276847066e-01
+  8.841692865951e-01  8.841692865951e-01  8.841692865951e-01
+  8.841692865951e-01  8.841692865951e-01  8.841692865951e-01
+  8.841692865951e-01]
+conditional Choi has three K=1 eigenvalues gamma_1 < 0: PASS
+quadrature resolution error 2.6464979630139822e-15
+quadrature superoperator eigenvalues [0.066666666667 0.066666666667 0.066666666667 0.2
+ 0.2            0.2            0.2            0.2
+ 0.257142857143 0.257142857143 0.257142857143 0.257142857143
+ 0.257142857143 0.257142857143 0.257142857143 1.            ]
+quadrature spectrum agrees with exact multiplets: PASS
+
+Prior checker replay output (accepted symmetric-power result #6585)
+d 2 N 2 initial derivative -0.074381184
+d 2 N 3 initial derivative -0.076961041
+d 2 N 5 initial derivative -0.067342358
+d 2 N 8 initial derivative -0.053181530
+d 3 N 2 initial derivative -0.158764950
+d 3 N 3 initial derivative -0.175531802
+d 3 N 5 initial derivative -0.165545005
+d 3 N 8 initial derivative -0.138436741
+d 4 N 2 initial derivative -0.238393373
+d 4 N 3 initial derivative -0.276834169
+d 4 N 5 initial derivative -0.276885876
+d 4 N 8 initial derivative -0.242850636
+d 9 N 2 initial derivative -0.525371758
+d 9 N 3 initial derivative -0.696864707
+d 9 N 5 initial derivative -0.829074867
+d 9 N 8 initial derivative -0.849834225
+
+Prior checker replay output (accepted Grassmannian result #11034)
+0000 0 1 1/5292
+1000 9 2/11 -5/14553
+2000 20 1/66 -1/5390
+1100 16 3/55 -9/10780
+2100 27 1/220 16/14553
+2200 36 1/1210 -1/1350
+1110 21 4/165 8/8085
+2110 32 1/495 1/396
+2210 41 2/5445 -11/11025
+2220 48 1/9075 -1/588
+1111 24 1/66 0
+2111 35 1/792 -8/2205
+2211 44 1/4356 1/441
+2221 51 1/14520 8/3675
+2222 56 1/32670 -1/1225
+PASS column products, collision tests, 15 radial projections and exact log cancellation
