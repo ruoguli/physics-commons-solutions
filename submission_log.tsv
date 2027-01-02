@@ -1,0 +1,2 @@
+pc	issue_number	url	title	timestamp_utc	status	draft_path	validation	labels	materials_commit
+PC-141	20820	https://github.com/OpenRSI-Foundation/physics-commons/issues/20820	[PC-141] Solution: YM-C9 partial result — Uniform SU(3) Wilson character-score gap and central-label tail	2027-01-02T10:39:20Z	open; labels unavailable due GitHub permission	problems/PC-141/ISSUE_DRAFT.md	OK: solution body; PC-000141	type:solution,needs-review,no-checker (requested; not applied)	57e0df50829a702b2b2acaf0109a1eea4a34a78f

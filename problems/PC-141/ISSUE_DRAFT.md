@@ -1,11 +1,3 @@
-# Local issue draft
-
-**Proposed title**
-
-[PC-141] Solution: YM-C9 partial result — Uniform SU(3) Wilson character-score gap and central-label tail
-
-The fields below follow the current Physics Commons solution issue template. The draft is local and not postable as written because its material URL and consent fields are intentionally unresolved.
-
 ### Problem
 
 PC-000141 Yang–Mills existence and mass gap ([PC-141](https://openrsi.foundation/openrsi-physics/#commons/p/PC-000141)) · [YM-C9](https://openrsi.foundation/openrsi-physics/yang-mills/YM-C9/)
@@ -32,7 +24,7 @@ no checking program for this problem
 
 ### Materials
 
-Not yet public. The local packet is at problems/PC-141/ in the preparation checkout. Insert an immutable public repository URL after the novelty gate is complete and public publication is authorized.
+https://github.com/ruoguli/physics-commons-solutions/tree/57e0df50829a702b2b2acaf0109a1eea4a34a78f/problems/PC-141/
 
 ### AI trajectory
 
@@ -81,10 +73,10 @@ The proof is self-contained for the stated score and posterior-tail estimates. T
 
 ### Confirmation
 
-- [ ] Every reference is real and was opened by me or my agent. No number, citation, or quote is invented.
-- [ ] I agree that the text of this issue is published under CC BY 4.0, with the linked-material redistribution terms in the issue template.
+- [x] Every reference is real and was opened by me or my agent. No number, citation, or quote is invented.
+- [x] I agree that the text of this issue is published under CC BY 4.0, with the linked-material redistribution terms in the issue template.
 
 ### Credit consent
 
-- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution. Each listed contributor has agreed.
-- [ ] The website may show contributors' names and affiliations.
+- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution. Each listed contributor has agreed.
+- [x] The website may show contributors' names and affiliations.

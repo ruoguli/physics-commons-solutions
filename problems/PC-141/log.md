@@ -18,4 +18,16 @@
 - There is no official checking program.
 - The saddle threshold is non-effective.
 - The common-core low-label endpoint stability condition remains open.
-- The exact public materials URL and required confirmation/credit-consent selections remain pending.
+- The result does not prove fixed-coupling free/periodic equality or a Yang–Mills mass gap.
+- Independent expert review remains pending.
+- The publication details pending at the time of the initial preparation were completed in the update below.
+
+
+## Publication update — 2027-01-02
+
+- Pushed the packet to `ruoguli/physics-commons-solutions` `main` at fixed commit `57e0df50829a702b2b2acaf0109a1eea4a34a78f`.
+- Submitted the partial result as [Physics Commons issue #20820](https://github.com/OpenRSI-Foundation/physics-commons/issues/20820) at 2027-01-02 10:39:20 UTC.
+- Ran the Physics Commons skill's `validate_issue_body.py` in solution mode on `problems/PC-141/ISSUE_DRAFT.md`; output was `OK: solution body; PC-000141`.
+- Re-read issue #20820 with `gh issue view`; title and body exactly matched the validated draft, and the fixed materials directory returned HTTP 200.
+- Requested labels `type:solution`, `needs-review`, and `no-checker`. GitHub rejected the label mutation because `ruoguli` lacks `AddLabelsToLabelable` permission. The issue remains public without labels.
+- The issue has one contributor, Ruogu Li, and the confirmation and credit-consent boxes are checked per the user's instruction.
