@@ -692,6 +692,42 @@
         "tex": "PC-141/PAPER_PREVIEW.tex",
         "markdown": "PC-141/PROOF.md"
       }
+    },
+    {
+      "id": "PC-16233",
+      "title": "DESI quasar component Fisher-statistic reproducibility check (partial result)",
+      "path": "PC-16233",
+      "claim": "partial_result",
+      "scope": "Applying Chen et al. (2026) Sec. 3.4 to component means, standard deviations and CMB values printed in Fig. 4 gives 0.296 sigma, not the reported 3.45 sigma. The article does not explicitly identify the plotted summaries as the exact Fisher inputs; this is a conditional reproducibility mismatch, not a claim that the underlying DESI analysis is wrong or a resolution of the broader isotropy problem.",
+      "contributors": [
+        {
+          "name": "Ruogu Li",
+          "affiliation": "DEEPCURVE",
+          "github": "ruoguli",
+          "role": "solver"
+        }
+      ],
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "independent_replay_of_published_component_fisher_method",
+        "scripts": [
+          "PC-16233/verify_fisher.py",
+          "PC-16233/qc_replay.py"
+        ],
+        "evidence_files": [
+          "PC-16233/check_output.txt",
+          "PC-16233/qc_replay.out"
+        ]
+      },
+      "public_review": {
+        "status": "pending_submission"
+      },
+      "paper_files": {
+        "pdf": "PC-16233/PAPER_PREVIEW.pdf",
+        "tex": "PC-16233/PAPER_PREVIEW.tex",
+        "markdown": "PC-16233/README.md"
+      },
+      "quality_control_file": "PC-16233/QC.md"
     }
   ],
   "maintainer": {

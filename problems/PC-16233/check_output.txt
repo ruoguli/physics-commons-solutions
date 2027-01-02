@@ -1,0 +1,12 @@
+inputs_source=Chen et al., arXiv:2606.00551v1, Fig. 4, p. 6
+means_km_s= 2.46,29.11,183.43
+stds_km_s= 170.19,253.41,333.13
+cmb_components_km_s= -25.65,-244.90,275.92
+absolute_component_z= 0.165168341266,1.081291188193,0.277639360010
+component_two_sided_p= 0.868811483001,0.279567605910,0.781289214599
+fisher_chi2_df6=3.323900262676
+fisher_combined_p=0.767232189339
+two_sided_gaussian_equivalent_sigma=0.295997239777
+two_sided_p_implied_by_3p45_sigma=0.000560586554
+rounding_equivalent_sigma_range=0.295932754106,0.296061734198
+PASS: source-printed figure inputs and stated independent-Gaussian Fisher method replayed

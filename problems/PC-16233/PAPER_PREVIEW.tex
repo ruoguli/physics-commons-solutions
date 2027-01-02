@@ -1,0 +1,36 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\title{A reproducibility check of the DESI DR1 quasar component tension}
+\author{PC-016233 partial result}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+Chen et al. report a $3.45\sigma$ Fisher tension between the DESI DR1 quasar dipole and the CMB dipole, primarily from the Galactic $y$ component. This note checks whether that value follows from the component summaries printed in their Fig.~4 using their Sec.~3.4 procedure. It does not reanalyse DESI data or resolve the broader question of CMB and independent matter-tracer isotropy in PC-016233.
+
+\paragraph{Published inputs and method.}
+The article defines a two-sided Gaussian component test
+\[
+ z_k=\frac{|\Delta_k-\Delta_{\rm CMB,k}|}{\sigma_k},\qquad
+ p_k=2[1-\Phi(z_k)],
+\]
+and combines three independent tests with $X^2=-2\sum_{k=x,y,z}\ln p_k$, compared with $\chi^2_6$. Fig.~4 prints $(\Delta_x,\Delta_y,\Delta_z)=(2.46,29.11,183.43)$ km/s, standard deviations $(170.19,253.41,333.13)$ km/s, and CMB values $(-25.65,-244.90,275.92)$ km/s.
+
+\paragraph{Replay.}
+These values give
+\[
+(z_x,z_y,z_z)=(0.16516834,1.08129119,0.27763936),\qquad
+(p_x,p_y,p_z)=(0.86881148,0.27956761,0.78128921).
+\]
+Hence $X^2=3.32390026$, $P(\chi^2_6\ge X^2)=0.76723219$, and the two-sided Gaussian-equivalent significance is $0.2960\sigma$. A $3.45\sigma$ two-sided Gaussian value corresponds to $p=0.00056059$. Enumerating all choices within $\pm0.005$ km/s of the displayed inputs keeps the replayed significance between $0.29593$ and $0.29607\sigma$.
+
+\paragraph{Qualification.}
+The paper does not explicitly identify the Fig.~4 labels as the exact numerical inputs used in Sec.~3.4, and it does not publish its three component $p$-values. The calculation therefore establishes a large reproducibility mismatch between the published figure summaries and the published recipe; it does not prove that an unreported calculation used those same values or that the underlying DESI fit is wrong. The appropriate next step is to request the exact inputs and p-values. A distinct, earlier challenge (issue 7672) covered the paper's speed-magnitude statement, not this replay.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 result/verify\_fisher.py} from the material directory. The independent SciPy replay is in \texttt{result/qc\_replay.py}. Primary source: Chen et al., ``Testing the cosmological principle with quasars,'' arXiv:2606.00551v1, \emph{A\&A} 708, A307 (2026), Sec.~3.4 and Fig.~4.
+
+\end{document}

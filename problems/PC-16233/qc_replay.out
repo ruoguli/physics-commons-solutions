@@ -1,0 +1,9 @@
+independent_impl=scipy.stats.norm and scipy.stats.chi2
+z=0.165168341266,1.081291188193,0.277639360010
+p=0.868811483001,0.279567605910,0.781289214599
+fisher_X2_df6=3.323900262676
+chi2_sf=0.767232189339
+normal_two_sided_sigma=0.295997239777
+closed_form_chi2_sf=0.767232189339
+difference=-1.110e-16
+PASS
