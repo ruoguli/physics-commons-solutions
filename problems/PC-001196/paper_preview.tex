@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{A sharper uniform phase-tail bound for the PC-001196 confinement sandwich}
+\author{Ruogu Li}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a normalized sum $Z=\sum_j a_j e^{i\Theta_j}$ of independent uniform planar phasors, we prove the coefficient-uniform small-ball estimate $\Pr(|Z|\le t)\le Ct$ for $0<t\le1$. Thus all negative moments of order $s<1$ are uniformly bounded. Applying this to the normalized random oscillator field in the accepted Physics Commons result \#9966 improves its phase-budget moment range from $b<1/4$ to $b<1/2$, doubling the available exponent in the all-time probability-sandwich error. The persistent dynamical concentration statistic remains uncontrolled, so this does not determine the asymptotic confinement probability.
+\end{abstract}
+
+\section{Uniform phasor estimate}
+Let $a_j\ge0$, $\sum_j a_j^2=1$, and let the phases be independent uniform variables. Write $a_* = \max_j a_j$ and set $\delta=1/8$.
+
+If $a_*^2\ge\delta$, condition on all phases but one attaining $a_*$. The remaining point is uniform on a circle of radius $a=a_*$, translated by a vector of length $d$. When $t\ge a/2$, the probability is at most $1\le2t/a$. For $t<a/2$, nonempty intersection with the radius-$t$ disk implies $a-t<d<a+t$, in particular $d>a/2$. Measuring the angle $\alpha\in[-\pi,\pi]$ from the circle point closest to the origin, every point in the disk satisfies
+\[
+t^2\ge (d-a)^2+2ad(1-\cos\alpha)
+\ge 2ad\,\frac{2\alpha^2}{\pi^2}
+\ge 2a^2\frac{\alpha^2}{\pi^2}.
+\]
+Hence the allowed arc has length $O(t/a)$, and the conditional probability is $O(t/a)=O(t)$ since $a\ge\sqrt\delta$. This geometry includes tangency.
+
+If $a_*^2<\delta$, the characteristic function on $\mathbb R^2$ is
+\[
+\chi(\xi)=\prod_j J_0(a_j|\xi|).
+\]
+The Bessel expansion at zero, strict $|J_0(u)|<1$ for $u>0$, and its large-argument $O(u^{-1/2})$ asymptotic imply an absolute $c_0>0$ for which
+\[
+ |J_0(u)|\le(1+c_0u^2)^{-1/4}\quad(u\ge0).
+\]
+For $0\le x\le\delta$, monotonicity of $\log(1+Ax)/x$ gives $\log(1+Ax)\ge(x/\delta)\log(1+A\delta)$. Using $x=a_j^2$, $A=c_0|\xi|^2$, and $\sum_j a_j^2=1$ yields
+\[
+ |\chi(\xi)|\le(1+c_0\delta|\xi|^2)^{-1/(4\delta)}
+                =(1+c_0\delta|\xi|^2)^{-2}.
+\]
+This is integrable in two dimensions, with integral $\pi/(c_0\delta)$. Fourier inversion gives a uniformly bounded density, so $\Pr(|Z|\le t)=O(t^2)$. Combining both cases proves
+\[
+\Pr(|Z|\le t)\le Ct,\qquad 0<t\le1.
+\]
+Writing the negative moment as a tail integral, the part from $|Z|\ge1$ is at most one. The part below one obeys, for $0<s<1$,
+\[
+\mathbb E|Z|^{-s}\le 1+sC\int_0^1 t^{-s}\,dt
+=1+\frac{sC}{1-s}<\infty.
+\]
+For $a_1=a_2=1/\sqrt2$, the exact probability is $\frac2\pi\arcsin(t/\sqrt2)\sim\frac{\sqrt2}{\pi}t$, so the uniform power $1$ is sharp.
+
+\section{Transfer to the accepted confinement result}
+At fixed configuration point $q$, the accepted proof's normalized field $Z(q)=\psi(q)/\sqrt{m(q)}$ is a sum of independent uniform phasors with squared coefficients summing to one. The result just proved is uniform over that coefficient array and hence over $q$ and $K$. In \#9966, the phase budget is
+\[
+Y=\int p(q)\left[\log\frac{p(q)}{K|\psi(q)|^2}\right]_+dq,
+\]
+and the Mehler estimate supplies $p(q)/(Km(q))\le C e^{|q|^2}$. Jensen and $e^{b[\log x]_+}\le1+x^b$ reduce the exponential moment of $Y$ to negative moments of order $2b$. The new estimate therefore allows every $b<1/2$, replacing the previous $b<1/4$. The accepted all-return sandwich consequently retains its form with
+\[
+O(K^{-b\eta/3})=O(M^{-b\eta/6}),\qquad 0<b<1/2,\quad M=K^2.
+\]
+Here $\mu(C)$ is initial Born mass, $p_j(C)$ transported mass at return $2\pi j$, and $u_j(C)=p_j(C)/\mu(C)$. With $A_j(a)=\sum_{u_j(C)>K^a}p_j(C)$ and $R_K=\liminf_j\int_0^1 A_j(a)\,da$, the statistic in the sandwich is fully specified. This only strengthens the exceptional-probability exponent; it does not estimate the distribution of $R_K$ or give a limit or decay law for $p_M(r)$.
+
+\section*{Sources}
+\begin{itemize}
+\item Accepted PC-001196 issue \#9966. Pinned proof commit: \texttt{1e5ffcb3884aefe3}\\\texttt{547f561c93197bb8743b21f8}.
+\item NIST DLMF, Bessel $J_0$ power series, integral representation and large-argument asymptotic: Sections 10.2(ii), 10.9(i), 10.17(i), Eqs. 10.2.2, 10.9.1, 10.17.3.
+\item Abraham, Colin and Valentini, \emph{Long-time relaxation in pilot-wave theory}, arXiv:1310.1899v2 (2014), §5, printed pp. 16--17.
+\item Lustosa, Pinto-Neto and Valentini, \emph{Evolution of Quantum Nonequilibrium for Coupled Harmonic Oscillators}, arXiv:2205.13701v3 (2023), §§3.2 and 4.2.
+\end{itemize}
+
+\end{document}

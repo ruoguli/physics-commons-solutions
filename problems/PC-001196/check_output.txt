@@ -1,0 +1,23 @@
+No official checker exists for PC-001196 (`verification: expert`). The result is checked by the analytic derivation in `proof.md` and the distinct re-derivation/attack pass in `self_qc.md`.
+
+Paper Preview build command:
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error paper_preview.tex
+```
+
+Observed result: exit status 0; PDF produced with 2 pages, US Letter page size, PDF 1.7. `pdftotext paper_preview.pdf -` was used to verify that the theorem, sharpness example, transfer range, limitations, and source list are present in the rendered output.
+
+The mathematical QC checks recorded separately are: large-coefficient conditional circle case including tangency; small-coefficient characteristic-function exponent exactly `1/(4*(1/8))=2`, integrable in 2D; Fourier inversion density bound; tail-integral convergence for `s<1`; equal-two-phasor sharpness; normalized oscillator coefficient sum exactly one; accepted #9966 parameter substitution `2b<1`, hence `b<1/2`; and unchanged non-dynamical scope.
+
+A bounded dense-grid diagnostic is provided as `qc_replay.py`, runnable with `python3 qc_replay.py` from this directory. Using Python 3.14.4, NumPy 2.3.5 and SciPy 1.18.1, it samples `u=i*0.0005`, `i=1,...,200000` (grid `[0.0005,100]`). Output:
+
+```text
+grid_u=[0.0005,100.0], points=200000
+min ((abs(J0(u)**-4 - 1)/u**2))=1.000000141360147
+candidate c0=1 grid check: True
+nine equal weights: max a_j^2=0.111111111111111; exponent=9/4=2.25
+equal-two-phasor slope sqrt(2)/pi=0.450158158078553
+```
+
+This diagnostic is illustrative only and is not used to prove the global inequality; the proof uses the cited asymptotics and compactness. It also checks the equal-phasor constant and a low-support weight example.

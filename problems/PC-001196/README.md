@@ -1,0 +1,11 @@
+# PC-001196: improved phase-tail exponent
+
+This packet improves the quantitative error term in the accepted partial result #9966. For a normalized sum of independent uniform planar phasors it proves the uniform small-ball bound `P(|Z| <= t) <= C t` and hence uniformly finite negative moments of every order `s < 1`. In the proof of #9966 this extends its moment parameter from `b < 1/4` to `b < 1/2`, doubling the available exponent in the all-time probability-sandwich error.
+
+This does not determine the distribution of the persistent concentration statistic `R_K`, or whether the actual strong-confinement probability tends to zero. The complete proof and its derivation of the transfer to #9966 are in [proof.md](proof.md). The paper-preview source and PDF are [paper_preview.tex](paper_preview.tex) and [paper_preview.pdf](paper_preview.pdf). Literature and exact issue comparisons are in [novelty.md](novelty.md); independent re-derivation notes are in [self_qc.md](self_qc.md).
+
+## Review and reproduction
+
+There is no programmatic checker for PC-001196. The check is a short self-contained proof using conditional circle geometry, the Bessel characteristic function and Fourier inversion; all constants may be absolute and need not be evaluated. Reopen the cited DLMF formulas and #9966's proof, then follow [proof.md](proof.md). `qc_replay.py` is an optional Python 3.14.4 / NumPy 2.3.5 / SciPy 1.18.1 grid sanity check of the Bessel inequality and sharpness coefficient; it is not a proof. The PDF was built with pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian); the CLI used for exact issue inspection was GitHub CLI 2.108.0.
+
+The study is committed locally on branch `codex/pc-001196-phasor-tail`; the branch has not been pushed. The issue draft records the immutable GitHub tree URL for the core study commit. The exact issue draft is in `issue_draft.md`; it is not a live or submitted issue. SHA256 checksums for the submitted study files are recorded in `SHA256SUMS` after the final QC pass. No Grade A trajectory is claimed or included; this is a bounded improvement to an accepted Grade C partial result. The publication and credit confirmation boxes in the draft are left unchecked for the human contributor.

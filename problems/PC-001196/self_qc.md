@@ -1,0 +1,22 @@
+# Independent self-QC
+
+## Separate pass
+
+I re-read the exact PC-001196 statement and the full accepted #9966 proof, then re-derived the new estimate without using a numerical simulation.
+
+1. Normalize `Z = sum a_j exp(i Theta_j)` by `sum a_j^2 = 1`. Coefficients can be made nonnegative by phase shifts. Split according to whether the largest squared coefficient is at least `1/8`.
+2. In the large-coefficient branch, condition on the other phases. The remaining point is uniform on a circle. If a radius-`t` disk intersects it and `t < a/2`, the translation distance is between `a-t` and `a+t`; on the intersecting arc the cosine identity gives `|alpha| <= pi t/(sqrt(2) a)`. The conditional arc probability is therefore `O(t/a)`. For `t >= a/2`, the trivial bound is also `O(t/a)`. This handles tangency and any disk center.
+3. In the small-coefficient branch, `chi(xi) = product J0(a_j |xi|)`. The Bessel bound and the monotonicity of `log(1+A x)/x` give `|chi(xi)| <= (1+c |xi|^2)^{-2}` when each `a_j^2 < 1/8`; the exponent is exactly `1/(4 delta) = 2` in dimension two. The majorant is integrable, so Fourier inversion gives a uniformly bounded plane density and `O(t^2)` disk probability.
+4. Combining the branches yields `P(|Z|<=t) <= C t`. The tail-integral identity applied to `( |Z|^{-s}-1 )_+` gives `E|Z|^{-s} <= 1 + s C/(1-s)` for `0<s<1`. Two equal phasors have exact probability `(2/pi) asin(t/sqrt(2))`, asymptotic to `sqrt(2) t/pi`, so a uniform exponent greater than one is impossible.
+5. At every fixed `q`, the normalized oscillator wave is a sum of independent uniform phasors with squared coefficients summing exactly to one. All estimates are uniform in the coefficients, so they apply pointwise uniformly in `q,K`. The accepted proof uses the negative moment of order `2b` only in the exponential-moment estimate for `Y`; hence `2b<1`, or `b<1/2`. The accepted entropy tail has moment order one and does not further restrict this range. Replacing only that range in the accepted union bound yields `O(K^{-b eta/3})` as claimed.
+
+## Attack attempts and limits
+
+- Checked possible failure at a disk tangent to the conditional circle. The angular arc length still shrinks linearly in `t/a`; the closest-point parameterization used in the proof covers tangency.
+- Checked the Fourier-inversion exponent: in two real dimensions the radial majorant `(1+c |xi|^2)^{-p}` is integrable exactly when `p>1`. Here `p=2`, with a strict margin.
+- Stress-tested support sizes and weights at the branch boundary. In the small branch, `sum a_j^2=1` and every `a_j^2<1/8` force at least nine nonzero coefficients. Nine equal weights `1/9` give the direct product majorant `(1+c |xi|^2/9)^(-9/4)`, which is integrable. More generally, even two weights arbitrarily close to `1/8` cannot defeat the estimate: with `q_j=a_j^2`, concavity gives `sum log(1+A q_j) >= log(1+A/8)/(1/8)`, hence the full product is at most `(1+A/8)^(-2)`, independent of how the remaining mass is split among the other terms. Arrays with a coefficient at or above the threshold use the conditional-circle branch instead.
+- Checked zero coefficients, a single coefficient, and two equal coefficients. Zero coefficients can be dropped; a single unit phasor has zero small-ball probability for `t<1`; two equal coefficients attain linear order.
+- Checked the nearest-point geometry algebra directly: for circle center distance `d`, radius `a`, and point angle `alpha` from the nearest circle point, squared distance is exactly `(d-a)^2+2ad(1-cos(alpha))`. If `t<a/2` and the disk intersects, `|d-a|<=t` implies `d>a/2`; therefore the angular inequality gives `|alpha| <= pi*t/(sqrt(2)*a)`. The case `d=0` cannot intersect because `t<a`; external and internal tangencies are included.
+- The result bounds only the phase normalization budget. It does not estimate `R_K`, and it cannot imply a rate for the true confinement probability without new dynamics/statistics.
+- No numerical checker exists for this founding problem. There is no numerical computation claimed. The proof's special-function input is cited to the NIST DLMF exact equations listed in `novelty.md`.
+- The generic phasor lemma may be known in the random-walk literature; the novelty claim is limited to its verified transfer to the specific phase-budget bound in #9966. The targeted search was not an exhaustive priority review of all concentration-function literature.
