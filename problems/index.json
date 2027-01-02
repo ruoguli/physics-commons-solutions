@@ -621,6 +621,27 @@
         "tex": "PC-010233/paper_preview.tex",
         "markdown": "PC-010233/PARTIAL_RESULT.md"
       }
+    },
+    {
+      "id": "PC-1197",
+      "title": "Continuous-time extension of the far-field H lower bound",
+      "path": "PC-1197",
+      "claim": "partial_result",
+      "scope": "Extends the accepted phase-uniform far-field coarse-grained H lower bound from return times to every t >= 0 for M=K^2, K>=2. Does not settle positive long-time residue or typical M-scaling.",
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "analytic_extension_with_bounded_cancellation_sanity_check",
+        "script": "PC-1197/qc_self_check.py",
+        "evidence_file": "PC-1197/qc_output.txt"
+      },
+      "public_review": {
+        "status": "not_submitted"
+      },
+      "paper_files": {
+        "pdf": "PC-1197/PAPER_PREVIEW.pdf",
+        "tex": "PC-1197/PAPER_PREVIEW.tex",
+        "markdown": "PC-1197/RESULT.md"
+      }
     }
   ],
   "maintainer": {

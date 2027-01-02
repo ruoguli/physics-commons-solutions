@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\title{A Continuous-Time Extension of a Far-Field Entropy Bound for Pilot-Wave Relaxation}
+\author{Ruogu Li \\ DEEPCURVE}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the isotropic two-dimensional harmonic oscillator ensemble in PC-1197, an accepted partial result gives a phase-uniform lower bound on the coarse-grained H-function at return times $t=2\pi j$. We extend its time domain to every $t\geq 0$. For $M=K^2$, $K\geq2$, and a fixed square-cell side $\epsilon$, there are positive constants $c_\epsilon,C_\epsilon$, independent of the phases, such that
+\[
+\bar H(t)\geq c_\epsilon\exp\!\left[-C_\epsilon\left(K+\sqrt K\,\left\lfloor\frac{t}{2\pi}\right\rfloor^{1/4}\right)\right].
+\]
+The proof uses a far-field cell whose inverse trajectories remain in a zero-free tail: one partial-period displacement is combined with the previously proved full-period drift estimate. The result excludes exact cell equilibrium at any finite time and an all-time exponential upper tail on the full mesh. It does not prove a positive long-time residue or its typical scaling with $M$.
+\end{abstract}
+
+\section{Setup and statement}
+Let $\psi$ be the equal-amplitude superposition of the $K^2$ product eigenstates with $m,n<K$, with independent phases, and let the initial nonequilibrium density be the product ground-state density. For a non-overlapping mesh of square cells $B$ of side $\epsilon$, write $\mu_t(B)=\int_B|\psi(q,t)|^2dq$, $\rho_t(B)=\int_B\rho(q,t)dq$, and $u_B(t)=\rho_t(B)/\mu_t(B)$. Then
+\[
+\bar H(t)=\sum_B\mu_t(B)\bigl(u_B\log u_B-u_B+1\bigr).
+\]
+The claim is a continuous-time extension of the result in Physics Commons issue \#10014, whose pinned proof establishes the same inequality at $t=2\pi j$.
+
+\section{Proof extension}
+Write $t=2\pi j+\tau$, $j=\lfloor t/(2\pi)\rfloor$, $0\leq\tau<2\pi$. In the coordinates $X=q_1/R$, $Y=q_2/R$, the normalized far-field wavefunction has the form $P=1+O(\eta)$, with $\eta=\sqrt K/R$ and $|P-1|<1/2$ on a fixed enlarged square. The scaled velocity is $V=R^{-2}\operatorname{Im}\nabla\log P$, and its pointwise magnitude is $O(\sqrt K/R^3)$. The accepted full-period argument bounds the displacement of each full-period map by $O(K^2/R^8)$, uniformly in phases.
+
+Place a complete mesh cell in $[R,2R]^2$ at time $t$. Backtracking across the last interval of length $\tau$ costs $O(\sqrt K/R^3)$ scaled displacement; backtracking across the remaining $j$ periods costs $O(jK^2/R^8)$.
+
+Choose
+\[
+R=C_0\left(\sqrt K+\epsilon+1+(jK^2)^{1/8}\right)
+\]
+with sufficiently large $C_0$. The whole inverse tube remains in the enlarged far-field square. The Hermite-ratio estimate from the pinned proof gives initial likelihood at most $1/2$ throughout this tube. Equivariance implies $u_B(t)\leq1/2$. At every phase,
+\[
+|\psi|^2=K^{-2}|p_{K-1}(q_1)p_{K-1}(q_2)|^2|P|^2|\phi_0(q_1)\phi_0(q_2)|^2,\qquad |P|\geq1/2.
+\]
+After increasing $C_0$, the recurrence estimate bounds the polynomial prefactor below on the square, so $\mu_t(B)\geq c_\epsilon e^{-C_\epsilon R^2}$. Since $u\log u-u+1\geq(1-\log2)/2$ for $0\leq u\leq1/2$ and all other cell terms are nonnegative,
+\[
+\bar H(t)\geq c_\epsilon e^{-C_\epsilon R^2}
+\geq c_\epsilon\exp\!\left[-C_\epsilon\left(K+\sqrt K\,j^{1/4}\right)\right].
+\]
+
+\section{Scope and literature}
+Abraham, Colin, and Valentini (2014, arXiv:1310.1899, \S\S2--5) define and numerically evaluate the coarse-grained H-function for finite windows. Their Section 2 uses a box of side 10 and reports at most five periods for $M=25$ and fifty periods for $M=4$. Underwood (2017, arXiv:1705.06757, \S3) numerically studies one-period far-field drift for selected states. Lustosa, Colin, and P\'erez Bergliaffa (2022, arXiv:2205.13701, \S\S3--5) study coupled oscillators numerically. The new claim here is the all-times extension of issue \#10014; it does not decide whether $\liminf_{j\to\infty}\bar H(2\pi j)>0$, nor does it give typical residue, median, or saturation-time scaling.
+
+\end{document}

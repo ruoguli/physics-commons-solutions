@@ -1,0 +1,5 @@
+Python 3.14.4; NumPy 2.3.5; trapezoid points 40001
+phase=0.00 max_abs_self_integral=4.441e-16
+phase=0.37 max_abs_self_integral=2.220e-16
+phase=1.91 max_abs_self_integral=1.110e-16
+phase=5.20 max_abs_self_integral=1.110e-16

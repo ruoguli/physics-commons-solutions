@@ -1,0 +1,1 @@
+No registered Physics Commons checking program exists for PC-1197. No official checker was run. The bounded independent sanity check is `qc_self_check.py`; its complete output is in `qc_output.txt`. The claimed theorem is supported by the written analytic proof in `RESULT.md`, not by this numerical check.
