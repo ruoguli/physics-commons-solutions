@@ -1,0 +1,4 @@
+integer domain: -30 <= a,b,c <= 30
+number of simultaneous solutions: 1
+solutions: [(0, 0, 0)]
+PASS (finite-box QC only; the exact symbolic proof is in solution.md)

@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{A Square-Zero Divisor Obstruction to Fibre Inflation on a Poly-Instanton Quintessence Threefold}
+\author{Partial result for Physics Commons PC-002762}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The $h^{1,1}=3$ polytope-161 Calabi--Yau threefold used for poly-instanton axion quintessence by Caraffi, Carta, and Cicoli has no nonzero rational divisor class with numerically trivial square. Any surjective morphism to a smooth complete curve would produce a nonzero effective integral fiber divisor with numerically trivial square, by the projection formula. Thus this specific threefold has no curve morphism and cannot support the K3-fibred geometry used by standard Fibre Inflation. This excludes one candidate geometry only.
+\end{abstract}
+
+\section{Intersection-form test}
+In the divisor basis $\{D_3,D_4,D_7\}$, the published triple intersection cubic is
+\begin{align}
+P(t_3,t_4,t_7) &= \int_X(t_3D_3+t_4D_4+t_7D_7)^3\\
+&=6t_3t_4t_7+3t_3^2t_7-3t_4^2t_7-3t_3t_7^2-3t_4t_7^2+t_7^3.
+\end{align}
+Write $F=aD_3+bD_4+cD_7$ with rational $a,b,c$. If $F^2$ is numerically trivial, then $\int_XF^2D_i=0$ for every basis divisor. Homogeneity gives $\int_XF^2D_i=\frac13\partial_iP(a,b,c)$, hence
+\begin{align}
+c(2a+2b-c)&=0,\\
+c(2a-2b-c)&=0,\\
+a^2+2ab-b^2-2ac-2bc+c^2&=0.
+\end{align}
+For $c\ne0$, the first two equations imply $b=0$ and $c=2a$. The last then equals $a^2$, forcing $a=c=0$, a contradiction. For $c=0$, the last equation is $a^2+2ab-b^2=0$. If $b\ne0$, then $a/b=-1\pm\sqrt2$, which is not rational; if $b=0$, then $a=0$. Thus $F=0$ is the only rational solution.
+
+\section{Geometric consequence and scope}
+For any surjective morphism $f:X\to C$ to a smooth complete curve, a general fiber divisor $F=f^*[p]$ is nonzero and effective. For every divisor $H$, $F^2\cdot H=f^*([p]^2)\cdot H=0$, since a point class squares to zero on a curve. Thus the exact intersection obstruction excludes every curve morphism from this threefold, including a K3 fibration. The result does not exclude a rational map or a different Calabi--Yau orientifold that could support both Fibre Inflation and axion quintessence.
+
+\paragraph{Source.} L. Caraffi, F. Carta, and M. Cicoli, ``New Type IIB Poly-instanton Effects and Axion Quintessence,'' JHEP 11 (2026) 003, Sec. 4.3, Eq. (4.26); arXiv:2607.20613.
+\end{document}

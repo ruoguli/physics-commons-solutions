@@ -621,6 +621,42 @@
         "tex": "PC-010233/paper_preview.tex",
         "markdown": "PC-010233/PARTIAL_RESULT.md"
       }
+    },
+    {
+      "id": "PC-2762",
+      "title": "Square-zero divisor obstruction to Fibre Inflation on the polytope-161 quintessence threefold (partial result)",
+      "path": "PC-2762",
+      "claim": "partial_result",
+      "scope": "The specified polytope-161 h^{1,1}=3 Calabi–Yau has no nonzero rational divisor class with numerically trivial square, so it has no surjective morphism to a smooth complete curve. Other geometries, rational maps, and the full orientifold construction remain open.",
+      "contributors": [
+        {
+          "name": "Ruogu Li",
+          "affiliation": "DEEPCURVE",
+          "github": "ruoguli",
+          "role": "solver"
+        }
+      ],
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "exact_symbolic_intersection_form_case_split_with_bounded_integer_replay",
+        "scripts": [
+          "PC-2762/reproduce.py",
+          "PC-2762/qc_integer_enum.py"
+        ],
+        "evidence_files": [
+          "PC-2762/check_output.txt",
+          "PC-2762/qc_integer_enum_output.txt"
+        ]
+      },
+      "public_review": {
+        "status": "pending_submission"
+      },
+      "paper_files": {
+        "pdf": "PC-2762/PAPER_PREVIEW.pdf",
+        "tex": "PC-2762/PAPER_PREVIEW.tex",
+        "markdown": "PC-2762/PROOF.md"
+      },
+      "trajectory_file": "PC-2762/trace/approach_log.md"
     }
   ],
   "maintainer": {

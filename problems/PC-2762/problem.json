@@ -1,0 +1,63 @@
+{
+  "id": "PC-002762",
+  "no": 2762,
+  "title": "One Calabi–Yau orientifold for Fibre Inflation and poly-instanton axion quintessence",
+  "summary": "Build one consistent string compactification that supports both fibre inflation and late-time axion dark energy driven by poly-instanton effects.",
+  "statement": "In the Type IIB Large Volume Scenario, Fibre Inflation uses a Kähler modulus of a fibred Calabi–Yau threefold as the inflaton. In the two-axion effective model of Cicoli and collaborators, poly-instantons lift one axion weakly enough to drive late-time hilltop quintessence. Construct one globally consistent orientifold that supports both epochs. Specify the geometry and involution, D-branes and O-planes with D3 and D7 tadpoles satisfied, and quantized three-form flux stabilizing the axio-dilaton and complex structure. Verify the instanton zero modes and that competing contributions leave the required small axion potential. Check that the inflationary scale and the axion decay constant allow the required hilltop displacement to survive quantum diffusion, and that the resulting late-time dark-energy density is of the observed order.",
+  "field": "high_energy",
+  "sub": "beyond-the-standard-model",
+  "also": [
+    "cosmology",
+    "gravitation"
+  ],
+  "tags": [
+    "Type IIB string theory",
+    "Calabi-Yau orientifolds",
+    "poly-instantons",
+    "Large Volume Scenario",
+    "axion quintessence",
+    "Fibre Inflation"
+  ],
+  "type": "construction",
+  "status": "partially_resolved",
+  "recently_solved": false,
+  "year": 2024,
+  "evidence": "E2",
+  "tier": "research_frontier",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "title": "[2407.03405] From inflation to quintessence: a history of the universe in string theory",
+      "venue": "Journal of High Energy Physics",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.03405",
+      "role": "posed"
+    },
+    {
+      "title": "New Type IIB Poly-instanton Effects and Axion Quintessence",
+      "venue": "Journal of High Energy Physics",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2607.20613",
+      "role": "progress"
+    },
+    {
+      "title": "Recent progress on inflation and dark energy from string theory",
+      "venue": "General Relativity and Gravitation",
+      "year": 2026,
+      "url": "https://doi.org/10.1007/s10714-026-03538-x",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "Caraffi, Carta, and Cicoli (2026, arXiv:2607.20613) construct an explicit h^{1,1}=3 toric CY orientifold realizing poly-instanton hilltop quintessence with LVS Kähler stabilization, while assuming flux stabilization/uplift and leaving full gauge-flux dominance checks and unified inflationary…",
+      "url": "https://doi.org/10.1007/jhep11(2026)003",
+      "locator": ""
+    }
+  ],
+  "difficulty": 3,
+  "entry_point": "Check whether the recent h11=3 toric orientifold for poly-instanton quintessence admits a fibration suitable for Fibre Inflation.",
+  "importance": 1,
+  "importance_why": "Would provide one explicit string compactification realizing both Fibre Inflation and axion quintessence in a consistent global model."
+}
