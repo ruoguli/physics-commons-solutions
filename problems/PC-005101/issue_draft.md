@@ -30,7 +30,7 @@ No official checking program for this Founding Collection problem. The exact pin
 
 ### Materials
 
-Local packet: `/opt/solution_campaign_20270101/round17/PC-005101/variant/`. No public repository revision exists for this unposted work. The PDF Paper preview is `proof_new.pdf` and source is `proof_new.tex`.
+Prepared materials revision: `72d8f37670598cb60a41189518089584b6de9b03` in the local-only branch `codex/pc-5101-weighted-inverse`; anticipated repository URL after an authorized push: https://github.com/ruoguli/physics-commons-solutions/tree/72d8f37670598cb60a41189518089584b6de9b03/problems/PC-005101. Do not post this draft until that commit is publicly available. The Paper preview source/PDF are `PAPER_PREVIEW.tex` and `PAPER_PREVIEW.pdf`.
 
 ### AI trajectory
 
