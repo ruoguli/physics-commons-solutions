@@ -1,0 +1,9 @@
+# Work log (English)
+
+2027-01-02: Read current join.txt, exact PC-005103 card, accepted issue #12264, pinned accepted source packet at commit 9a99dee82c02650afaacb09defec6f4ef0933177, and current solution issue examples. Confirmed #12264 is accepted, has the same manufactured field/layout benchmark at one layout rule, and explicitly leaves physical-source order, layout comparisons, and complex shifts open.
+
+2027-01-02: Opened full arXiv HTML v2 of 2611.05259 and v1 of 2611.16106. Located 2611.05259 Sec. IV.1.1 (domain decomposition) and Sec. V.4 (physical flux sensitivity to worldtube and transition locations; no systematic rule). Compared the exact claim and numbers against #12264 and its pinned proof/code; it has no moved-interface fixed-profile comparison. Exact section-level literature notes are in `SOURCE_LOCATORS.md`; paper text is not bundled.
+
+2027-01-02: Implemented one-factor layout changes by reusing the pinned ten-component operator and DG solver, keeping the same central manufactured profile, `wt`, orbital data, outer transition, order and preconditioner. Recomputed analytic manufactured source for each mesh. Ran low-m N=8/9 baseline and moved-inner tests, plus an outer-transition control. Ran a high-m comparison to test whether the result was universal. The numerical record is in `fixed_worldtube_final.out` and `fixed_worldtube_final_highm.out`.
+
+2027-01-02: Performed separate QC with SciPy GMRES on the low-m baseline and moved-inner N=8 runs. It reproduced error values to rounding and residuals below `3.5e-11`. Rechecked algebraic layout positions, convergence from N=8 to N=9, exact all-state PC-ID search (only #12264 found), current form, and all issue draft/Paper Preview numbers. Built the 2-page PDF with pdfTeX. No public repository or issue was modified.

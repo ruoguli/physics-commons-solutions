@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{A controlled transition-location sensitivity test for a manufactured Kerr $m$-mode}
+\author{Ruogu Li\\DEEPCURVE}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A manufactured-solution calculation for the ten-component Lorenz-gauge Kerr $m$-mode DG operator isolates the effect of the inner ingoing-to-Boyer--Lindquist slicing transition. At $(a,r_0,m)=(0.9,3,1)$, holding the central exact field, outer transition, worldtube width, discretization, and preconditioner fixed, moving the inner interface from 30\% to 60\% of the light-surface-to-orbit interval changes the $N=8$ relative error on the identical outgoing region from $9.83\times10^{-5}$ to $2.19\times10^{-3}$ and on the identical central/worldtube cell from $9.89\times10^{-5}$ to $2.11\times10^{-3}$, while true relative residuals remain below $7.3\times10^{-11}$. At $N=9$ the respective outgoing errors are $1.21\times10^{-5}$ and $2.37\times10^{-4}$, and cell errors are $1.01\times10^{-5}$ and $2.29\times10^{-4}$. A high-$m$ check shows no comparable error change, so the observation is configuration-dependent. This tests only a manufactured source and is not a physical point-source error estimate or a general layout rule.
+\end{abstract}
+\section{Question and relation to prior work}
+The accepted Commons result \#12264 supplies a 24-configuration exact-reference test on one prescribed layout. The posing paper reports that physical flux convergence is sensitive to worldtube size and transition locations, but leaves systematic understanding for future work (Nishimura et al., arXiv:2611.05259v2, Secs.~IV.1.1 and V.4). This note makes a controlled one-factor comparison using the accepted ten-component operator implementation. It adds no claim about physical-source error or complex shifts.
+\section{Fixed-profile layout comparison}
+For $M=1$, let $L_1<r_0<L_2$ be the light-surface roots of
+\[
+\Omega^2r^3-(1-a^2\Omega^2)r+2(1-a\Omega)^2=0,
+\qquad \Omega=(r_0^{3/2}+a)^{-1}.
+\]
+For $(a,r_0,m)=(0.9,3,1)$, $L_1=1.597597352786$ and $L_2=5.069662483456$. Set $r_v=L_1+f_v(r_0-L_1)$. The comparison uses $f_v=0.30$ and $0.60$, with $r_u=4.862696235110$ fixed. The worldtube half-width remains $w=0.441756833873$, the baseline value; angular edges are $-1,-1/2,1/2,1$. The central exact profile is held fixed in both tests, with $d=1/(r_{u,0.9}-r_{v,0.3})$ and
+\[
+f_t(\sigma)=\cos[d(\sigma-r_0)]+0.3\sin[d(\sigma-r_0)].
+\]
+The continued v/u profiles match this field and the slicing-adjusted first derivative at each interface. For each layout the source is recalculated by applying the same analytic ten-component continuum operator used by the DG assembly.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+layout & $N$ & GMRES & residual & outgoing error & worldtube error\\
+\midrule
+$f_v=.30$ & 8 & 22 & $4.29\cdot10^{-11}$ & $9.83\cdot10^{-5}$ & $9.89\cdot10^{-5}$\\
+$f_v=.60$ & 8 & 23 & $7.29\cdot10^{-11}$ & $2.19\cdot10^{-3}$ & $2.11\cdot10^{-3}$\\
+$f_v=.30$ & 9 & 26 & $4.95\cdot10^{-11}$ & $1.21\cdot10^{-5}$ & $1.01\cdot10^{-5}$\\
+$f_v=.60$ & 9 & 28 & $4.84\cdot10^{-11}$ & $2.37\cdot10^{-4}$ & $2.29\cdot10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Moving only the outer transition changes the outgoing-element error $9.83\times10^{-5}\to9.44\times10^{-5}$ and the unchanged worldtube-cell error $9.89\times10^{-5}\to9.04\times10^{-5}$. The outgoing intervals differ in this control because the outer boundary moves, so this is not a common-domain outgoing comparison. For $(a,r_0,m)=(0.99,1.6,20)$, the inner-interface shift leaves the common-domain $N=8$ outgoing error at $5.27\times10^{-8}$ in both cases and worldtube-cell error at $5.10\times10^{-7}$ versus $5.01\times10^{-7}$, while GMRES steps rise from 9 to 16. The low-$m$ contrast is therefore not a universal monotonic layout effect.
+\section{Interpretation and limitations}
+The experiment shows that for one smooth manufactured low-$m$ field, the location of the inner slicing transition can materially affect discrete error in the common outgoing and central domains even when the linear residual is small and the central profile and worldtube width are fixed. Whole-domain errors are not used as the primary comparison because the ingoing continuation changes when that interface moves. Increasing $N$ reduces the measured errors for both layouts. The comparison does not prove an optimal transition rule, does not bound error for the physical puncture source, and does not establish transfer to SpECTRE's production preconditioner. The code's coefficient routine is shared by source and matrix assembly, so a common continuum-operator error is not excluded. An official checker is unavailable.
+\section*{Reproduction}
+Use Python 3.14.4, NumPy 2.3.5, SciPy 1.18.1 and one BLAS thread. Run \texttt{python3 -Bu run\_reference.py} from the materials directory. It also independently reconstructs interface radii from the light-surface cubic. The inherited operator code is pinned to commit `9a99dee82c02650afaacb09defec6f4ef0933177`.
+\begin{thebibliography}{9}
+\bibitem{nishimura} N. Nishimura et al., ``Kerr metric perturbations in Lorenz gauge via numerical relativity methods,'' arXiv:2611.05259v2 (2026), Secs.~IV.1.1 and V.4.
+\bibitem{commons} Q. Qian, ``Discretization errors for a manufactured ten-component Kerr mode on 24 layouts,'' Physics Commons issue \#12264 (2026), materials pinned at commit `9a99dee82c02650afaacb09defec6f4ef0933177`.
+\end{thebibliography}
+\end{document}

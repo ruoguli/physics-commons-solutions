@@ -1,0 +1,4 @@
+scipy_gmres fixed-field layout=baseline
+0.9 3.0 1 8 8 1.254 26 3.38e-11 0.000155 9.83e-05
+scipy_gmres fixed-field layout=move_v
+0.9 3.0 1 8 8 1.254 27 3.42e-11 0.00314 0.00219
