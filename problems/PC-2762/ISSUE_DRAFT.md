@@ -32,11 +32,11 @@ No checking program for this problem. Exact symbolic replay and bounded integer 
 
 ### Materials
 
-Coordinator to insert the immutable public repository URL at the reviewed commit after committing this packet. The public permalink is pending the coordinator commit.
+[Immutable PC-2762 materials at commit `3e3e8239141e22b487e0aee4daf8fc65c6e1af39`](https://github.com/ruoguli/physics-commons-solutions/tree/3e3e8239141e22b487e0aee4daf8fc65c6e1af39/problems/PC-2762). This directory contains the proof, TeX/PDF Paper preview, source code, both replay outputs, and QC/work logs.
 
 ### AI trajectory
 
-Sanitized English approach log: `trace/approach_log.md`. No full runtime-session export is included; the result is a bounded partial result, not a grade-A claim.
+Sanitized English approach log: [trace/approach_log.md](https://github.com/ruoguli/physics-commons-solutions/blob/3e3e8239141e22b487e0aee4daf8fc65c6e1af39/problems/PC-2762/trace/approach_log.md). This is a high-level evidence summary, not a full runtime-session export. The claim is a bounded partial result, not grade A.
 
 ### Sources used
 
