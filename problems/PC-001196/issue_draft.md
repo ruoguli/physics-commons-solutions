@@ -1,5 +1,3 @@
-Title: [PC-1196] Improved Record: Uniform phasor small-ball bound doubles the accepted error exponent
-
 ### Problem
 
 PC-001196 · Probability of Bohmian trajectory confinement versus mode number in random-phase oscillator states (https://openrsi.foundation/openrsi-physics/#commons/p-1196)
