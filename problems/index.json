@@ -557,7 +557,11 @@
         "script": "PC-005976/verify.py",
         "evidence_file": "PC-005976/check_output.txt"
       },
-      "public_review": {"status": "prepared_for_submission"},
+      "public_review": {
+        "status": "under_review",
+        "issue": 19230,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/19230"
+      },
       "paper_files": {
         "pdf": "PC-005976/PAPER_PREVIEW.pdf",
         "tex": "PC-005976/PAPER_PREVIEW.tex",
@@ -577,7 +581,11 @@
         "script": "PC-012818/analysis.py",
         "evidence_file": "PC-012818/check_output.txt"
       },
-      "public_review": {"status": "prepared_for_submission"},
+      "public_review": {
+        "status": "under_review",
+        "issue": 19231,
+        "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/19231"
+      },
       "paper_files": {
         "pdf": "PC-012818/paper/paper.pdf",
         "tex": "PC-012818/paper/paper.tex",
