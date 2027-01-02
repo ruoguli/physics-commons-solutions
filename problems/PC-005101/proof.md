@@ -40,7 +40,7 @@ The baseline replay is the exact pinned revision with `w/q`; the variant uses `w
 | 0.76 | 30 | 23.556 | 21.578 | 2210 / 2300 | 2032 / 2122 | 840 / 840 |
 | 0.76 | 46 | 28.244 | 24.344 | 2632 / 2722 | 2281 / 2371 | 2024 / 2024 |
 
-Every variant run recovered the same three lowest generalized eigenvalues as the baseline to the stated residual tolerance, with the fourth eigenvalue separated by more than `0.001` in the recorded checks. The hardest case therefore improves the accepted preconditioner by 13.8% in mean inner iterations and 13.3% in both counted M/B actions, but still uses more operator-action columns than dense assembly. Wall times are hardware-dependent and are not claimed as a result.
+Every variant run recovered the same three lowest generalized eigenvalues as the baseline to the stated residual tolerance, with the fourth eigenvalue separated by more than `0.001` in the recorded checks. The hardest case therefore improves the accepted preconditioner by 13.8% in mean inner iterations and 13.3% and 12.9% in M and B action columns, respectively, but still uses more operator-action columns than dense assembly. Wall times are hardware-dependent and are not claimed as a result.
 
 ## Novelty boundary
 

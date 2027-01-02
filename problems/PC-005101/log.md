@@ -8,4 +8,5 @@
 - Changed the pointwise preconditioner multiplier from `w/q` to `wq`, holding the code path, tolerances, and count logic fixed. Five paired geometry/resolution cases passed dense eigenvalue and residual checks and show fewer PCG iterations and `M/B` actions than the accepted weight.
 - Repeated the hardest case with a different initial trial-block seed and all three routes. The new weight again beat the round inverse, but not dense assembly in operator-action columns.
 - Derived the principal symbol independently: the new multiplier centers radial/azimuthal endpoint factors at `q^-2` and `q^2`; their ratio stays `q^4`. This supports the scaling choice but is not a uniform condition-number or convergence theorem.
-- Completed a separate QC replay and exact all-state issue search. Only #12047 matched the PC-5101 identifiers. No public action was taken.
+- Completed a separate QC replay and exact all-state issue search. Only #12047 matched the PC-5101 identifiers. No issue was created.
+- Rechecked the upstream verifier SHA-256 at the exact source commit and recorded the byte-level three-change comparison in `BASELINE_SOURCE.md`.

@@ -1,0 +1,16 @@
+# Exact all-state duplicate scan (2027-01-02)
+
+Commands:
+
+```sh
+gh issue list --repo OpenRSI-Foundation/physics-commons --state all --search '"PC-005101"' --limit 100 --json number,title,state,url
+gh issue list --repo OpenRSI-Foundation/physics-commons --state all --search '"PC-5101"' --limit 100 --json number,title,state,url
+```
+
+Both searches returned the same sole match:
+
+```json
+[{"number":12047,"state":"CLOSED","title":"[PC-5101] Solution: Iteration savings and measured action counts for a horizon preconditioner","url":"https://github.com/OpenRSI-Foundation/physics-commons/issues/12047"}]
+```
+
+This is the accepted predecessor explicitly discussed in the packet. No other exact padded or unpadded PC-5101 issue was returned.

@@ -48,7 +48,7 @@ $a$ & $L$ & base PCG & new PCG & base $M/B$ & new $M/B$ & dense $M/B$\\
 \end{tabular}
 \end{center}
 
-The hardest paired case reduces mean PCG iterations by 13.8\% and both action counts by about 13.3\%, while still exceeding dense assembly. A separate run with a distinct starting seed at $a=0.76,L=46$ gives 24.214 mean iterations and 2118/2202 actions for the new multiplier against 43.464 and 3735/3819 for the round inverse; dense assembly remains 2024/2024. Wall times vary with shared-host load and are not claimed.
+The hardest paired case reduces mean PCG iterations by 13.8\% and the M and B action counts by 13.3\% and 12.9\%, respectively, while still exceeding dense assembly. A separate run with a distinct starting seed at $a=0.76,L=46$ gives 24.214 mean iterations and 2118/2202 actions for the new multiplier against 43.464 and 3735/3819 for the round inverse; dense assembly remains 2024/2024. Wall times vary with shared-host load and are not claimed.
 
 \section*{Novelty boundary}
 Issue \#12047 and its pinned packet specify $w/q$ and report the baseline counts above. Chaudhary et al., \emph{Finding black hole spins efficiently during a numerical binary evolution}, arXiv:2608.12211v1 (2026), Sec.~5 and Appendix~B, discusses matrix-free preconditioning, reports failures of simple choices on very deformed horizons, and leaves a better cheap preconditioner as future work. In this bounded audit, neither that paper nor issue \#12047 contains the tested $wq$ variant. The novelty claim is limited to this tested multiplier and its same-code comparisons.
@@ -57,10 +57,11 @@ Issue \#12047 and its pinned packet specify $w/q$ and report the baseline counts
 From the packet directory run:
 \begin{verbatim}
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \\
-  python3 -B variant_verify.py > variant_grid_output.txt
-python3 qc_check.py > qc_output.txt
+  python3 -B verify.py > check_output.txt
+python3 qc.py > qc_output.txt
+python3 qc_altseed.py > alternate_seed_output.txt
 \end{verbatim}
-The prior-run comparison is \texttt{pinned\_replay\_output.txt}; the variant run is \texttt{variant\_grid\_output.txt}; separate QC is \texttt{QC.md}. No official PC checker exists.
+The exact prior-run replay is \texttt{pinned\_replay\_output.txt}; the variant output is \texttt{check\_output.txt}, the independent QC output is \texttt{qc\_output.txt}, and the alternate-seed output is \texttt{alternate\_seed\_output.txt}. No official PC checker exists.
 
 \begin{thebibliography}{2}
 \bibitem{qian} Q. Qian, ``Iteration savings and measured action counts for a horizon preconditioner,'' Physics Commons issue \#12047 (2026), materials at \url{https://github.com/QingyunQian/OpenProblemHunter/tree/9a99dee82c02650afaacb09defec6f4ef0933177/problems/gravitation/PC-005101-spin-preconditioner}.
