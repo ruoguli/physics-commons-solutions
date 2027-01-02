@@ -26,7 +26,7 @@ no checking program for this problem
 
 ### Materials
 
-Pinned study materials: https://github.com/ruoguli/physics-commons-solutions/tree/a607931695e2edb57f875d43a2a4d047e870ddd1/problems/PC-001196 (local branch `codex/pc-001196-phasor-tail`; not pushed). Includes the proof, source comparison, independent QC, reproducibility script/output, English log, and Paper Preview TeX/PDF.
+Pinned study materials: https://github.com/ruoguli/physics-commons-solutions/tree/8a30451ed295103747d03f3b44820b5d474c3548/problems/PC-001196. Includes the proof, source comparison, independent QC, reproducibility script/output, English log, and Paper Preview TeX/PDF.
 
 ### AI trajectory
 
@@ -62,14 +62,14 @@ Ruogu Li | DEEPCURVE | https://github.com/ruoguli | ruoguli | solver
 
 ### Notes
 
-The phasor lemma is uniform over all coefficient arrays and its \(t\) exponent is sharp over that class; this does not prove sharpness for the oscillator's particular arrays. This packet improves only the finite-K error term in #9966 and leaves the statistic's limiting distribution unknown. Publication consent, contributor identity/affiliation confirmation, and credit consent are unverified; this draft does not assert them. The packet remains local and unpublished.
+The phasor lemma is uniform over all coefficient arrays and its \(t\) exponent is sharp over that class; this does not prove sharpness for the oscillator's particular arrays. This packet improves only the finite-K error term in #9966 and leaves the statistic's limiting distribution unknown. The claim is an analytic partial improvement with explicit limits; publication and credit confirmations are made under the user’s standing instruction for their own account and listed contributor line.
 
 ### Confirmation
 
-- [ ] Every reference is real and was opened by me or my agent; no number, citation or quote is invented.
-- [ ] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.
+- [x] Every reference is real and was opened by me or my agent; no number, citation or quote is invented.
+- [x] I agree that the text of this issue is published under CC BY 4.0. OpenRSI Foundation may archive and redistribute the linked materials at the pinned version, under their own license if they carry one, otherwise text and data under CC BY 4.0 and code under Apache-2.0.
 
 ### Credit consent
 
-- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
-- [ ] The website may show contributors' names and affiliations.
+- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+- [x] The website may show contributors' names and affiliations.
