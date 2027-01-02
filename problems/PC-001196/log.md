@@ -9,3 +9,5 @@
 Tools: Codex agent running GPT-6; shell and `gh` for source/issue inspection; `pdflatex` for the paper preview. No simulation or numerical evidence is used. Approximate active work time: about 55 minutes.
 
 2027-01-02 10:40 SGT — Copied the minimal study packet into the solutions repository worktree, checked the live issue field list, kept confirmation and credit-consent boxes unchecked, and prepared the immutable commit link. The commit is local and will not be pushed.
+
+2027-01-02 10:52 SGT — Added the current-form issue draft with the immutable core-study commit URL; confirmed the status remains local and unpushed.
