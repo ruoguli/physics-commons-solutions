@@ -621,6 +621,35 @@
         "tex": "PC-010233/paper_preview.tex",
         "markdown": "PC-010233/PARTIAL_RESULT.md"
       }
+    },
+    {
+      "id": "PC-005101",
+      "title": "Area-density weighted round inverse improves matrix-free AKV preconditioning on two-puncture horizons",
+      "path": "PC-005101",
+      "claim": "improved_record",
+      "scope": "Replaces the accepted w/q round-inverse multiplier by wq on five axisymmetric, equal-mass, time-symmetric Brill–Lindquist horizon tests. It reduces PCG iterations and M/B action columns versus the prior preconditioner but remains above dense assembly at a=0.76,L=46; generic horizons and total-cost savings remain open.",
+      "local_verification": {
+        "date": "2027-01-02",
+        "kind": "pinned_replay_and_independent_symbol_count_qc",
+        "scripts": [
+          "PC-005101/verify.py",
+          "PC-005101/qc.py",
+          "PC-005101/qc_altseed.py"
+        ],
+        "evidence_files": [
+          "PC-005101/check_output.txt",
+          "PC-005101/qc_output.txt",
+          "PC-005101/alternate_seed_output.txt"
+        ]
+      },
+      "public_review": {
+        "status": "not_submitted"
+      },
+      "paper_files": {
+        "pdf": "PC-005101/PAPER_PREVIEW.pdf",
+        "tex": "PC-005101/PAPER_PREVIEW.tex",
+        "markdown": "PC-005101/proof.md"
+      }
     }
   ],
   "maintainer": {

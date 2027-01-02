@@ -1,0 +1,12 @@
+symbol q=1: inverse_range=[1,1] P_minus_worst=1 P_plus_worst=1
+symbol q=1.01: inverse_range=[0.990099009901,1.030301] P_minus_worst=1.04060401 P_plus_worst=1.0201
+symbol q=1.2: inverse_range=[0.833333333333,1.728] P_minus_worst=2.0736 P_plus_worst=1.44
+symbol q=1.5: inverse_range=[0.666666666667,3.375] P_minus_worst=5.0625 P_plus_worst=2.25
+symbol q=2: inverse_range=[0.5,8] P_minus_worst=16 P_plus_worst=4
+symbol q=10: inverse_range=[0.1,1000] P_minus_worst=10000 P_plus_worst=100
+run a=0.7 L=20: baseline M/B=1224/1296 mean=16.000; variant M/B=1147/1219 mean=14.931; count identity PASS
+run a=0.7 L=30: baseline M/B=1389/1461 mean=18.292; variant M/B=1292/1364 mean=16.944; count identity PASS
+run a=0.76 L=20: baseline M/B=1885/1969 mean=21.440; variant M/B=1670/1754 mean=18.881; count identity PASS
+run a=0.76 L=30: baseline M/B=2210/2300 mean=23.556; variant M/B=2032/2122 mean=21.578; count identity PASS
+run a=0.76 L=46: baseline M/B=2632/2722 mean=28.244; variant M/B=2281/2371 mean=24.344; count identity PASS
+QC PASS: symbol envelope/minimax arithmetic and five saved count rows

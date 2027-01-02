@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{An area-density weighted round inverse for the approximate Killing vector spin solve}
+\author{Partial result for Physics Commons PC-005101}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+
+\section*{Result and scope}
+This is a partial computational improvement to the preconditioner in accepted Physics Commons issue \#12047. On the same axisymmetric, equal-mass, time-symmetric Brill--Lindquist common-horizon family, replacing its pointwise multiplier $w/q$ by the area-density factor $wq$ lowers inner PCG iterations and counted operator applications in five paired cases. The tested family and resolutions are limited, and the method still requires more $M,B$ action columns than dense assembly in the hardest case. No total-cost advantage or generic-horizon convergence theorem is claimed.
+
+\section*{Construction}
+The normalized metric used in the pinned implementation is
+\[
+g=w\left(\frac{q^2}{u}\,dx^2+u\,d\varphi^2\right),\qquad u=1-x^2,\qquad dA=wq\,dx\,d\varphi.
+\]
+On constant-free round harmonics let $D_{\ell m}=[t(t-1)]^{-1/2}$, $t=\ell(\ell+1)$, and let $\Pi$ synthesize to the round quadrature grid with $\Pi^*$ its weighted analysis. The accepted packet used
+\[
+P_-=D\Pi^*M_{w/q}\Pi D.
+\]
+The variant tested here is
+\[
+\boxed{P_+=D\Pi^*M_{wq}\Pi D.}
+\]
+Only the sampled multiplier and selected test cases change from the pinned verifier; the primary comparison retains the same start seed and solver settings. Horizon construction, weak-form $M,B$ actions, PCG tolerance, batching, outer inverse iteration, and dense-reference checks are retained.
+
+For fixed smooth positive geometry, $wq$ is bounded above and below by positive constants, so $P_+$ is positive definite and equivalent to the round inverse factor on the finite harmonic space. A principal-symbol comparison explains the pointwise choice. For squared radial and azimuthal covector components $a,b\ge0$, the principal symbol of $H+G$ is
+\[
+p(a,b)=\frac{q}{w}\left(\frac{a}{q^2}+b\right)^2,\qquad p_0(a,b)=(a+b)^2.
+\]
+The ratio to the round symbol ranges from $1/(wq^3)$ to $q/w$. Multiplication by the accepted $w/q$ gives $[q^{-4},1]$ while $wq$ gives $[q^{-2},q^2]$. Thus $wq$ balances the principal endpoint factors around one, but their ratio remains $q^4$. This does not prove a uniform condition bound or convergence rate for discrete PCG; lower-order curvature terms and projection remain relevant.
+
+\section*{Same-code comparison}
+The baseline is the exact accepted packet revision \texttt{9a99dee82c02650afaacb09defec6f4ef0933177}. Both runs use Python 3.14.4, NumPy 2.3.5, SciPy 1.18.1, one BLAS thread, outer residual target $2\cdot10^{-7}$, PCG residual target $10^{-11}$, and blocks of up to six columns. Saved outputs include full assertions and eigenvalue checks.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$a$ & $L$ & base PCG & new PCG & base $M/B$ & new $M/B$ & dense $M/B$\\
+\midrule
+0.70 & 20 & 16.000 & 14.931 & 1224/1296 & 1147/1219 & 360/360\\
+0.70 & 30 & 18.292 & 16.944 & 1389/1461 & 1292/1364 & 840/840\\
+0.76 & 20 & 21.440 & 18.881 & 1885/1969 & 1670/1754 & 360/360\\
+0.76 & 30 & 23.556 & 21.578 & 2210/2300 & 2032/2122 & 840/840\\
+0.76 & 46 & 28.244 & 24.344 & 2632/2722 & 2281/2371 & 2024/2024\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The hardest paired case reduces mean PCG iterations by 13.8\% and both action counts by about 13.3\%, while still exceeding dense assembly. A separate run with a distinct starting seed at $a=0.76,L=46$ gives 24.214 mean iterations and 2118/2202 actions for the new multiplier against 43.464 and 3735/3819 for the round inverse; dense assembly remains 2024/2024. Wall times vary with shared-host load and are not claimed.
+
+\section*{Novelty boundary}
+Issue \#12047 and its pinned packet specify $w/q$ and report the baseline counts above. Chaudhary et al., \emph{Finding black hole spins efficiently during a numerical binary evolution}, arXiv:2608.12211v1 (2026), Sec.~5 and Appendix~B, discusses matrix-free preconditioning, reports failures of simple choices on very deformed horizons, and leaves a better cheap preconditioner as future work. In this bounded audit, neither that paper nor issue \#12047 contains the tested $wq$ variant. The novelty claim is limited to this tested multiplier and its same-code comparisons.
+
+\section*{Reproduction}
+From the packet directory run:
+\begin{verbatim}
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \\
+  python3 -B variant_verify.py > variant_grid_output.txt
+python3 qc_check.py > qc_output.txt
+\end{verbatim}
+The prior-run comparison is \texttt{pinned\_replay\_output.txt}; the variant run is \texttt{variant\_grid\_output.txt}; separate QC is \texttt{QC.md}. No official PC checker exists.
+
+\begin{thebibliography}{2}
+\bibitem{qian} Q. Qian, ``Iteration savings and measured action counts for a horizon preconditioner,'' Physics Commons issue \#12047 (2026), materials at \url{https://github.com/QingyunQian/OpenProblemHunter/tree/9a99dee82c02650afaacb09defec6f4ef0933177/problems/gravitation/PC-005101-spin-preconditioner}.
+\bibitem{chaudhary} H. Chaudhary, R. Owen, M. A. Scheel, and S. A. Teukolsky, ``Finding black hole spins efficiently during a numerical binary evolution,'' arXiv:2608.12211v1 (2026), Secs.~4--5 and App.~B.
+\end{thebibliography}
+\end{document}

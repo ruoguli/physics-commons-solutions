@@ -1,0 +1,690 @@
+                                         Finding black hole spins efficiently during a numerical binary
+                                         evolution
+                                         Himanshu Chaudhary1,∗ , Rob Owen2 , Mark A. Scheel1 and Saul A. Teukolsky1,3
+                                         1 Theoretical Astrophysics 350-17, California Institute of Technology, Pasadena, CA, 91125, USA   2 Department of
+
+                                         Physics and Astronomy, Oberlin College    3 Cornell Center for Astrophysics and Planetary Science, Cornell
+
+                                         University, Ithaca, New York 14853, USA    ∗ Author to whom any correspondence should be addressed.
+
+
+
+                                         E-mail: hchaudha@caltech.edu
+
+                                         Keywords: binary black holes, numerical relativity, black hole spin
+
+
+                                         Abstract
+                                         The dynamics of a binary black hole system depend on its masses and spins. For a binary
+                                         at finite separation, it is not possible to define these quantities in an unambiguous way;
+                                         however, there are several reasonable definitions that reduce to the expected values in the
+                                         limit of infinite separation. Approximate Killing vector (AKV) spin is one of the spin
+                                         definitions used in the numerical relativity code SpEC. AKV spin requires finding
+                                         approximate Killing vectors on an apparent horizon, which reduces to a generalized
+                                         eigenvalue problem of size O(L2 ), and a direct solve has time complexity O(L6 ), where L
+
+
+
+
+arXiv:2608.12211v1 [gr-qc] 12 Aug 2026
+                                         is the highest spherical harmonic mode used to represent the apparent horizon. This
+                                         scaling means that the cost of computing AKV spins increases rapidly as we simulate
+                                         systems at higher resolutions, especially those with high spin or mass ratios. We describe
+                                         a new algorithm for computing AKV spins that is much faster than the current algorithm.
+
+                                         1     Introduction
+                                         Detectors in the LIGO-Virgo-KAGRA (LVK) [1, 2] collaboration require accurate
+                                         gravitational-wave models to detect and analyze signals from binary black hole (BBH) mergers
+                                         [3, 4, 5, 6, 7]. The only first-principles way to produce gravitational-wave models for the full
+                                         inspiral, merger, and ringdown is numerical relativity (NR) [8, 9, 10], which solves Einstein’s
+                                         equations directly on a computer. NR simulations are very expensive and slow, which limits their
+                                         direct use for data analysis. Instead, NR simulations are used as a source of ground truth to
+                                         construct and calibrate other models like surrogate models [11, 12, 13, 14, 15] and
+                                         Effective-One-Body (EOB) models [16, 17, 18, 19, 20, 21], which are then used for detection and
+                                         data analysis. Until now, the accuracy of Numerical Relativity (NR) simulations has been sufficient
+                                         for the gravitational-wave detections made by the LVK collaboration. However, with the new
+                                         generation of gravitational-wave detectors coming online [22, 23, 24], many NR simulations will
+                                         need to be redone at higher resolution to keep the NR error negligible in data analysis [25].
+                                             In NR, the masses and spins of black holes are not input parameters, but instead they are
+                                         time-dependent output parameters that are measured from the numerical solution of Einstein’s
+                                         equations. In practice, achieving some chosen masses and spins even at the initial time of the
+                                         simulation involves guessing “bare” masses and spins, solving the Einstein constraint equations,
+                                         measuring the masses and spins, adjusting the bare values, and iterating until the measured values
+                                         match the desired ones [26].
+                                             When running the code SpEC [27] for binary black hole (BBH) simulations at high resolution,
+                                         we noticed a dramatic slowdown that we ultimately traced to the algorithm that computes the spin
+                                         of each dynamical black hole. This algorithm, which computes the approximate Killing vector
+                                         (AKV) spin [28, 29], involves solving a generalized eigenvalue problem on an apparent horizon. The
+                                         apparent horizon
+                                                       P is represented as a surface of angularly dependent coordinate radius
+                                         rAH (θ, ϕ) = ℓ,m Sℓm Yℓm (θ, ϕ), where Yℓm are spherical harmonics, Sℓm are coefficients, and the
+                                         sum goes up to some value L that depends on the resolution. The reason for the slowdown is that
+                                         the AKV eigenvalue problem involves a matrix of size L2 × L2 , and for high resolution, L can grow
+                                         to 100 or more, especially for large spins or extreme mass ratios. The AKV calculation is
+                                         performed on a single core, since it was (incorrectly) assumed to be a small computational cost
+                                         compared to the remainder of the BBH evolution.
+                                             The outline of this paper is as follows. Section 2 has some mathematical background about how
+                                         the AKV spins are defined. Then, in Section 3, we briefly describe the existing algorithm and why
+                                         it slows down rapidly as the systems being evolved get complicated. In Section 4, we describe the
+
+
+                                                                                                 1
+new algorithm, which is much faster. Finally, we discuss possible future improvements in Section 5
+and present conclusions in Section 6.
+
+2    AKV spin definition
+In this section, we only briefly describe the algorithm. The reader should refer to Appendix A of
+[28] and Ref. [29] for more background and references.
+    There is no unambiguous way to define the spin of a dynamical black hole horizon in a BBH
+system. We usually compute a quasilocal spin definition that reduces to the expected well-defined
+value in the limit of infinite separation. AKV spin is one of these quasilocal spin definitions,
+constructed using approximate Killing vectors of the black hole horizons.
+    We start by setting up the conventions used throughout the paper. We work in the standard
+3+1 decomposition [8, 9, 10], with the spatial slice denoted by Σ. The spatial metric, extrinsic
+curvature, and the two-dimensional apparent horizon are denoted by gij , Kij , and H, respectively.
+Lower-case Latin letters index the spatial tensors, and upper-case Latin letters index the tensors on
+the two-dimensional horizon surface. We also put a circle above the geometric quantities related to
+H to separate them from the geometric quantities on the spatial slice Σ.
+    In NR, the standard definition [30] of spin angular momentum is given by
+                                                 I
+                                               1
+                                         S=          ϕi sj Kij dA                                 (1)
+                                              8π H
+
+where sj is the outgoing unit normal to H. Here ϕ  ⃗ is an “azimuthal” vector field, tangent to H,
+which carries the information about the spin axis.
+   It can be shown that Eq.(1) is conserved [30] when ϕ  ⃗ is a Killing vector of the dynamical
+horizon world tube. For an isolated Kerr black hole, this Killing vector defines the spin axis of the
+horizon, but there is no reason why such a Killing vector field should exist for the horizon of a
+black hole in a binary system. The next best thing one can use is the vector field that is closest to
+being a Killing vector field; in other words, an approximate Killing vector. We now describe the
+method used in SpEC to construct these approximate Killing vector fields. We start from Killing’s
+equation for a vector field ϕB
+
+                                            D(A ϕB) = 0,                                           (2)
+
+where D is the covariant derivative compatible with the metric g̊AB on the two-dimensional horizon
+surface. This condition can be split into two conditions: first, that the field has no divergence
+
+                                        Θ := g̊ AB DA ϕB = 0,                                      (3)
+
+where g̊AB is the metric on the horizon surface. The second condition is that the field has no shear
+
+                                                   1
+                                   σAB := D(A ϕB) − g̊AB Θ = 0.                                    (4)
+                                                   2
+       ⃗ is not a Killing vector field, we cannot satisfy both conditions simultaneously, so we will
+    If ϕ
+choose a ϕ ⃗ that is divergence-free and has the smallest possible shear. Any divergence-free vector
+field tangent to the apparent horizon can be written as
+
+                                           ϕA = ϵAB DB z,                                          (5)
+
+where z is some smooth function and ϵAB is the Levi-Civita tensor. The problem of finding the
+approximate Killing vector then reduces to finding the z that gives the smallest shear, or
+equivalently, minimizes the norm ∥σ∥2 :
+                                              I
+                                         2
+                                     ∥σ∥ :=      σBC σ BC dA.                                 (6)
+                                                H
+
+   Using Eqs.(4) and (5) and integrating by parts, we get
+                                              I
+                                       ∥σ∥2 =     zHzdA.                                           (7)
+                                                    H
+
+Here H is
+
+                                 Hz = D4 z + R̊D2 z + (DA R̊)(DA z)                                (8)
+
+
+                                                    2
+where D2 is the Laplacian on the apparent horizon and R̊ is the Ricci scalar. If we minimize Eq.(7)
+                                                                          ⃗ is zero. To avoid this, we
+with respect to z, we obtain the trivial solution where z is constant and ϕ
+                                ⃗
+will require that the minimized ϕ has a positive norm,
+                                           I
+                                               ϕA ϕA dA > 0                                         (9)
+                                              H
+
+Using a Lagrange multiplier λ and the fact that ϕA ϕA = DA zDA z, we get
+                                 I              I                  
+                         I[z] :=   zHzdA + λ         DA zDA zdA − N ,                             (10)
+                                   H                    H
+
+where N is a still-undetermined positive constant. Fixing the value of N is equivalent to
+normalizing the approximate Killing vector field, which determines both the spin axis and the spin
+magnitude.
+   Minimizing the functional (10) with respect to z gives a generalized eigenvalue problem:
+
+                                               Hz = λD2 z                                         (11)
+
+We can try to discretize Eq.(11) and solve it numerically. The only remaining issue is that both H
+and D2 still share a kernel in which z is constant, making this eigenvalue problem singular. The
+standard way to deal with such issues is to remove the common kernel space and then solve for z.
+In our case, this is trivial because we are discretizing using spherical harmonics and can just
+remove the Y00 mode.
+     On a metrically round two-sphere, the scalar potentials associated with rotational Killing vector
+fields are the three ℓ = 1 spherical harmonics. After removing the constant Y00 mode, we therefore
+retain the three least-shear eigenvectors, which provide a natural generalization of this
+three-dimensional rotation subspace to a deformed horizon. Although only the first eigenvector
+strictly minimizes the shear, the three least-shear eigenvectors together define the preferred
+subspace of generalized rotation generators.
+     From Eq. (7) and Eq. (11), we can see that the amount of shear is proportional to the
+magnitude of λ. Therefore, once we have discretized Eq. (11), the next step is to find the three
+smallest-magnitude eigenvalues and their corresponding eigenfunctions. We can use these
+eigenfunctions z to compute the components of the spin along the corresponding axes. However, we
+still need to determine the spin magnitude by normalizing the eigenfunctions, which is equivalent
+to fixing N in Eq. (10). To fix this normalization, we use
+
+
+                                                                A3
+                                       I
+                                           (z − ⟨⟨z⟩⟩)2 dA =                                      (12)
+                                       H                       48π 2
+
+where ⟨⟨z⟩⟩ is the average of z over the surface and A is the surface area of the apparent horizon.
+We use this equation to normalize the three eigenfunctions, after which their Euclidean norms give
+the spin magnitude. Mathematically, Eq. (12) holds only for a Kerr metric, where z is a true
+rotation generator of the horizon. Therefore, when using it for normalization, we assume that the
+evolving black holes are approximately Kerr.
+   Using the AKV potential z and the normalization condition in Eq.(12) is the most robust way
+we know to get the spin magnitude, and it is what we use by default in SpEC. Determining the
+spin axis is much more complicated, and not all definitions are based on z. Various definitions of
+the spin axis, along with their trade-offs, are discussed in [29].
+   Now that we have some understanding of why we need to solve a generalized eigenvalue
+problem, we next describe the current algorithm and explain why it becomes problematic for
+complex systems.
+
+3    Current AKV algorithm
+Call the matrices formed by discretizing the operators H and D2 in Eq.(11) M and B, respectively.
+Now we have a generalized eigenvalue problem M x = λBx, and the obvious way to obtain the
+eigenvectors is to use a standard library such as LAPACK [31]. To understand why this becomes
+an issue, we need to understand how big these matrices are and how they grow with an increase in
+the complexity of the apparent horizons.
+    Apparent horizons in SpEC are represented using spherical harmonics. When the black holes
+are far away from each other, their apparent horizons are mostly spherical and can be
+
+
+                                                    3
+Figure 1: Scaling of various parts of the algorithm with the highest spherical harmonic mode L.
+The runs were performed on Caltech HPC (Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz). The
+solid dots are the real data, while the dotted lines show the best fits. The fits were weighted such
+that the measurements at higher L have more weight, as they are less noisy. The legends include
+the scaling from these fits. We see that the scalings of matrix generation and dggev are slightly
+worse than the theoretical expectations of O(L4 ) and O(L6 ), respectively. Note that the new AKV
+algorithm using ARPACK + LU decomposition (purple + black lines) is orders of magnitude faster
+than the current AKV algorithm using dggev (blue line). By a large margin, the current bottleneck
+is matrix generation (red line).
+
+
+approximated using a small number of spherical harmonics. On the other hand, when the black
+holes are about to merge, the horizons become very distorted, and we need a larger number of
+spherical harmonics to approximate them. We will denote the highest spherical harmonic used in
+representing the apparent horizon as L. For the simulations that we have done so far, L can be as
+small as 15 during the inspiral, but in some complex cases it can get as large as 90 near the merger.
+As we push to evolve more and more complex systems at higher and higher resolution, we expect
+the largest required value of L to increase even further.
+     The number of rows in the M and B matrices is N = (L − 1)2 − 1. The reason for L − 1 is that
+even though we have L + 1 modes, we take second derivatives, and that pollutes the two highest
+modes. The term −1 is because we ignore Y00 , as described in Sec.(2). We only need the
+eigenvectors corresponding to the three smallest-magnitude eigenvalues, but using LAPACK’s
+dense solver (dggev) means we always compute all eigenvalues (L2 in number)1 . The theoretical
+time complexity of LAPACK’s dggev solver is O(N 3 ), or equivalently O(L6 ). This is the reason
+why the cost of dggev is irrelevant for most of the inspiral until we get close to merger, where it
+starts to increase rapidly. In our simulations, we have found the scaling to be closer to O(L7 ), as
+shown in Figs. (1) and (4). We suspect that the slightly worse scaling may be due to memory
+pressure since the matrix has O(L4 ) elements, although we have not rigorously verified this.
+     From Table (1), we see that the runtime cost of dggev goes from 0.07 s to 13,100 s as L goes
+from 15 to 100. For some simulations, each such spin calculation took over 30 minutes on a single
+core, tying up that core while the rest of the cores wasted resources waiting for it to finish. This
+waste of computing resources would only get worse with the need to run more accurate simulations.
+In the next section, we outline a new algorithm that uses the iterative eigensolver ARPACK to
+efficiently compute the three required eigenvectors, providing a large speedup.
+   1 There are other LAPACK routines that can select the three required eigenvalues and compute only their eigen-
+
+vectors, but they provide very little speedup [31, Sec. 3.4.3]. Before finding the eigenvectors, LAPACK performs
+an eigensystem reduction, which is the most costly operation. Once the reduction is done, finding the eigenvectors
+themselves is comparatively cheap, which means that finding just a few eigenvectors is not significantly faster than
+finding all of them.
+
+
+
+
+                                                         4
+                           L    Mat gen (s)    LU (s)    ARPACK (s)   dggev (s)
+                          15       0.117       0.00244     0.00419     0.0734
+                          20       0.428       0.00158     0.00286      0.301
+                          25        1.12       0.00594     0.00788       1.29
+                          30        2.77         0.015     0.0145        3.62
+                          35        4.76        0.0357      0.0309       9.95
+                          40        10.3        0.0754      0.0646       26.4
+                          50        26.7         0.276       0.183       125
+                          60         71         0.806       0.404        361
+                          70        147           2.01      0.775        949
+                          80        228           4.47       1.35     3.02e+03
+                          90        407           9.01       2.06     5.95e+03
+                          100       965            18         4.7     1.31e+04
+
+Table 1: Timing data for matrix generation, LU decomposition, ARPACK iterations, and LAPACK’s
+dggev on Caltech HPC (Intel(R) Xeon(R) Platinum 8276 CPU @ 2.20GHz). The column showing
+the ARPACK timing also includes the time taken by the LU solves required for each iteration.
+
+
+4    ARPACK-based AKV algorithm
+From the previous Section 3, we saw that the primary cause of the poor scaling of the current AKV
+algorithm is the LAPACK routine dggev, which solves for the whole eigensystem. To find the AKV
+spin, we only require the three smallest-magnitude eigenvalues and their corresponding
+eigenvectors. There are standard iterative algorithms, implemented in libraries like ARPACK [32],
+that can find just the required eigenpairs very efficiently. For a highly deformed horizon, where
+L ≈ 100, dggev finds all ≈ 104 eigenpairs, and we can significantly reduce the required
+computation by finding only the three required eigenpairs using ARPACK. To find an eigenpair,
+ARPACK just needs a series of matrix-vector products until it converges to the required solution.
+Because we only need three eigenpairs, the theoretical computational complexity of using
+ARPACK is O(L4 ), which is much better than that of dggev (O(L6 )).
+    In the following sections, we will first discuss issues that ARPACK has in trying to find the
+eigenvalues with very small magnitude and how to resolve them. Then we will discuss the cost of
+assembling the matrices M and B. Finally, we will discuss the cost of getting the action of the
+inverse of these matrices required by ARPACK.
+
+4.1 Shift-invert transform
+The number of iterations needed by ARPACK to converge depends on the distribution of the
+eigenvalues. If we are trying to find the first few largest-magnitude eigenvalues and they are well
+separated, then the convergence is very fast. On the other hand, if we are trying to find the
+smallest-magnitude eigenvalues, convergence is very slow, and it might not even converge for some
+systems. For problems like ours, where we need to find the smallest-magnitude eigenvalues, the way
+to maintain good convergence is to use the shift-invert transform.
+    The shift-invert transform is a method for transforming our eigenvalue problem into another in
+which the desired eigenvalues become large in magnitude and well separated from their neighbors.
+The original problem is
+                                               M x = λBx                                         (13)
+After applying the shift-invert transform, it becomes:
+
+                                           (M − σB)−1 Bx = νx,                                     (14)
+
+where σ is a free parameter we can choose, and
+                                                     1
+                                               ν=       .                                          (15)
+                                                    λ−σ
+    The first thing to observe is that both problems have the same eigenvectors, while the
+corresponding eigenvalues are related by Eq.(15). From Eq.(15), we see that among the new
+eigenvalues in Eq. (14), |ν| is largest for the values of λ that are closest to σ. So if we want to find
+the three smallest-magnitude eigenvalues, we should just set σ = 0 and ask ARPACK for the
+largest-magnitude transformed eigenvalues. This will work until one of the eigenvalues gets too
+close to σ, and then the condition number of the matrix M − σB will diverge. One could consider
+shifting the value of σ slightly away from zero, but then we would find the three eigenvalues closest
+to σ, not the three smallest-magnitude eigenvalues.
+
+
+                                                     5
+     This is not an issue if we are finding these eigenvectors in isolation, because we can always
+adjust the value of σ slightly and then try again. In a long-running simulation where the
+eigenvalues keep changing, we cannot afford to suddenly have slightly wrong eigenvectors because
+one of the eigenvalues drifts too close to the value of σ. Fortunately, since we are using the norm
+described in Eq.(9), the matrices M and B are positive- and negative-semidefinite, respectively,
+which implies that the generalized eigenvalues λ are non-positive. Thus, any positive value of σ will
+always give us the correct results. If we choose a small value of σ, the eigenvalues we need will be
+well separated and large in magnitude, making ARPACK very efficient at finding them. But we do
+not want σ to be too small because that makes the matrix M − σB ill-conditioned. This means that
+there is an ideal value of σ that makes the magnitude of the transformed eigenvalues corresponding
+to the smallest-magnitude eigenvalues as large as possible, without making the matrix M − σB too
+ill-conditioned. Figs.(3a) and (3b) show how the condition number of (M − σB) and the number of
+iterations taken by ARPACK depend on σ. For these two figures, M and B were generated using
+the horizon of a Kerr-Schild metric with spin (0, 0, 0.5) and a mass of 1. These figures change for
+different shapes of the apparent horizons, but the same overall trend is always present.
+     For the systems that we tested, the eigenvalues found by ARPACK were very accurate even for
+very small values of σ for which the condition number became as large as 1012 . In fact, for large
+values of L, the eigenvalues found by ARPACK were more accurate than those found by dggev,
+especially when one of the eigenvalues was very close to zero. In practice, the accuracy of the
+eigenvalues found by either solver is adequate for our purposes because we are limited by errors in
+other parts of the algorithm, such as finding the apparent horizons. For now, we have decided to
+choose σ = 0.1 as the default value for our simulations, which allows for rapid convergence without
+generating very ill-conditioned matrices. Note that not all norms lead to eigenvalue problems in
+which all eigenvalues are negative. For example, the norm used by Cook and Whiting [33] will not
+have this property, making it hard to choose a stable and effective value for σ.
+
+
+                                                    Assemble matrices M and B
+
+
+                                                    Form M − σB, compute its
+                                                   LU decomposition, and cache it
+
+
+
+
+                           ARPACK iteration loop
+                                                         x from ARPACK
+
+
+                                                      Solve (M − σB)y = Bx
+                                                       using the LU factors
+
+
+                                                           y to ARPACK
+
+
+Figure 2: Steps in the new AKV algorithm using LU decomposition and ARPACK. We first do the
+one-time setup, which requires assembling the matrices M and B and computing the LU decompo-
+sition of (M − σB). ARPACK needs the action of (M − σB)−1 B on the vector x that it provides.
+To construct this vector, we solve (M − σB)y = Bx for y using the LU factors.
+
+
+4.2 Cost of assembling the matrices
+Recall that matrices M and B represent the discretization of the operators H and D2 that appear
+in Eq.(11). It is not straightforward to derive explicit formulas for M and B, but SpEC has two
+functions, fM (x) and fB (x), that give the action of the matrices M and B on a vector x. To
+generate the matrices, we need to operate on N Cartesian basis vectors, which can be costly.
+   It is important to consider the cost of the matrix generation because, in theory, we do not even
+
+
+                                                                    6
+(a) Condition number of M − σB as a function of σ           (b) Number of ARPACK iterations required for con-
+for several values of L. The conditioning worsens as        vergence at L = 50. Each ARPACK iteration re-
+L increases.                                                quires one LU solve.
+
+Figure 3: Trade-off in choosing the shift σ. Both panels use matrices generated from a Kerr-Schild
+horizon with a mass of 1 and spin (0, 0, 0.5). Small values of σ make M − σB poorly conditioned,
+whereas large values increase the number of ARPACK iterations. Although the quantitative behavior
+depends on the horizon geometry, the same general trend appears in the systems we tested. We use
+σ = 0.1, which provides a good balance between conditioning and convergence.
+
+
+need to construct these matrices when using ARPACK. From Table (1), we see that the cost of
+constructing the matrix exceeds that of dggev for L < 25. We expect the time complexity of
+generating the matrices M and B to be around O(N 2 ): one factor of N arises because we need to
+act on N basis vectors, and another because the cost of the functions fM (x) and fB (x) is O(N ).
+From Figs. (1) and (4), we see that the cost lies between O(L4.5 ) and O(L5 ) depending on the
+system we are running on. This scaling behavior means that the cost of dggev quickly overtakes
+the cost of constructing the matrices, becoming the main bottleneck.
+    Like many iterative algorithms, ARPACK can work directly with the functions fM (x) and
+fB (x), saving both memory and computation. Working in this matrix-free manner was our original
+plan, but it failed for reasons described in detail in Appendix (B). The final version we ended up
+using involves constructing the full matrices M and B, and we will assume that we have access to
+those in the later sections.
+
+4.3 Cost of (M − σB)−1
+When ARPACK solves a sparse eigenvalue problem, for example M x = λx, it does so iteratively.
+On each iteration, ARPACK provides a trial eigenvector x to the user, the user code computes M x
+and sends it to ARPACK, and then ARPACK updates its trial eigenvector for the next iteration.
+Similarly, for the shift-invert system, ARPACK still provides a trial eigenvector x to the user. The
+user code computes (M − σB)−1 Bx and sends it to ARPACK, which updates x until convergence.
+A typical iteration of ARPACK solving a shift-invert system is shown in Fig.(2). Note that it
+requires us to solve the linear system (M − σB)y = Bx. For σ = 0.1, ARPACK usually needs
+around 30 iterations to get the three smallest-magnitude eigenvalues and their corresponding
+eigenvectors. Of course, we do not want to take the inverse of the matrix explicitly, so two options
+are solving the linear system using LU decomposition or using iterative methods. For reasons
+mentioned in Appendix B, we will avoid iterative methods and focus on using LU decomposition to
+solve the linear system.
+    Now the theoretical issue with using LU decomposition is that it scales as O(N 3 ) ≈ O(L6 ),
+which is the same as dggev. This means that scaling-wise, we have just pushed the problem from
+dggev to the LU solve. But unlike dggev, LU factorization is much more optimized2 and runs at
+least two orders of magnitude faster than dggev, as we can see from Table 1.
+    Of course, because of the O(L6 ) scaling for very large L, the cost of LU decomposition will
+eventually overtake the cost of matrix generation. Extrapolating the measured scaling, for the
+systems we are solving this will happen only when L ≈ 103 , well beyond our expected use cases.
+   2 Part of the reason is that LU decomposition makes very good use of BLAS Level 3 routines while dggev does not.
+
+In general, the number of flops required for an LU decomposition is much smaller than that required by dggev. Thus,
+in practice, LU decomposition is much faster, even if both theoretically scale as O(N 3 ).
+
+
+
+                                                        7
+   Note that while ARPACK requires the actions of (M − σB)−1 for each iteration it takes, we
+only need to do the costly LU factorization once and then cache it. Getting the action of
+(M − σB)−1 on a vector from a cached LU factorization is almost as cheap as a simple
+matrix-vector product. From Table 1, we can see that the cost of doing the LU decomposition is
+negligible compared to the cost of constructing the matrices.
+
+5    Future improvements
+The first possible improvement to try is to get the matrix-free version of the algorithm working.
+The idea would be to generate the full matrices every 100th step or so to use as a preconditioner
+for the iterations. If the spin does not change very rapidly, then the matrix should also change
+slowly, and the same preconditioner could be used for multiple time steps. The main issue is that,
+close to the merger, spins change rapidly, and we may end up calculating the full matrices much
+more frequently.
+    Another possibility is to obtain a better preconditioner using the analytical properties of the
+matrices, which will allow us to work in a matrix-free manner, avoiding the cost of constructing the
+matrices M and B. The construction of the matrices requires L2 calls to the functions fM and fB ,
+which is the bottleneck in the new algorithm. When using a matrix-free version, we need to use an
+iterative linear solver like GMRES, which will call these functions multiple times to get the action
+of (M − σB)−1 . In our testing, we have found that with σ = 0.1, ARPACK typically requires fewer
+than 30 iterations to converge. For the matrix-free version to be faster, the total number of calls to
+fM and fB made by the ARPACK and linear-solver iterations needs to stay below the N ∼ L2 calls
+required to generate the full matrices, which is very hard to do without a good preconditioner.
+    Note that matrix generation is an embarrassingly parallel problem in which we apply the
+functions fM and fB to unit vectors one by one to construct the matrices. For large values of L, we
+can gain a good speedup by doing this in parallel, especially for next-generation codes like
+SpECTRE [34] with better parallelism infrastructure than SpEC.
+
+6    Conclusion
+We have shown that the new algorithm based on the eigensystem solver (ARPACK) and LU
+decomposition is close to two orders of magnitude faster than the original one based on the dense
+eigensystem solver (LAPACK). If we include the time required to construct the matrices, which is
+required by both algorithms, then the speedup is closer to one order of magnitude. We tried to use
+a fully matrix-free algorithm, but were unable to find preconditioners for which the overall cost of
+the iterations and the preconditioner construction was lower than the cost of constructing the full
+matrix. However, the idea of using the fixed full matrix for a number of timesteps as a
+preconditioner is a promising future improvement to explore.
+
+A     PC timing data
+In this section, we show the same data as in Table 1 and Fig. 1, but generated on a PC (Intel(R)
+Core(TM) i9-10900X CPU @ 3.70GHz). This was done to get an idea of how things scale with
+differences in libraries, memory bandwidth, etc. The first thing to note is that matrix generation is
+around twice as fast now, while LAPACK operations are slower (LU is around 10 times slower and
+dggev is around 2 times slower). The LAPACK operations being slower is expected because HPC
+is using vendor-optimized libraries and has access to more SIMD lanes. The matrix generation
+being faster on a local PC is not too surprising either, because for single-core jobs, desktop CPUs
+are faster than cluster ones and have access to more memory bandwidth per core.
+    The primary conclusion remains the same, though. The ARPACK + LU factorization path is
+much faster than the LAPACK (dggev) path, and the main bottleneck now is the matrix
+generation. What changes is the value of L at which the LU decomposition becomes the
+bottleneck. Extrapolating the measured scaling, this goes from L ≈ 103 to L ≈ 200. For all
+practical purposes, L ≈ 200 is still too big. For all current HPC systems, we will be in the regime
+shown in Fig.(1), where the matrix generation remains the bottleneck for much larger values of L.
+
+B     Matrix-free version of the AKV algorithm
+As already mentioned in section 4.2, the original goal was not to construct the matrices M and B
+at all but to use the functions fM and fB directly. This is shown in Fig.(5), where we skip the
+matrix construction and the LU decomposition.
+    We need to solve the linear problem (fM − σfB )y = fB (x) to get the vector y required by
+ARPACK. This can be done using iterative solvers like GMRES or BiCGSTAB. In almost all cases,
+these iterative algorithms require a good preconditioner to converge at an acceptable rate. This is
+
+
+                                                  8
+Figure 4: Scaling of various parts of the algorithm with the highest spherical harmonic mode L.
+The runs were performed on a consumer-grade processor (Intel(R) Core(TM) i9-10900X CPU @
+3.70GHz). Labels and conclusions are the same as for Fig.(1). Note that the LU decomposition is
+≈ 10 × slower while the matrix generation is ≈ 2 × faster when compared to running on an HPC
+system, as shown in Fig.(1).
+
+
+particularly true in our case because the condition number of the matrix (M − σB) is fairly big for
+σ = 0.1, and if we try to make σ larger, then the number of iterations required by ARPACK
+increases significantly, as shown in Figs. 3a and 3b. Note that we need the number of iterations
+required by ARPACK times the number of iterations required by the linear solver to stay below
+N ∼ L2 . Otherwise, the whole algorithm will be as costly as constructing the full matrix.
+    We tried a few simple preconditioners, and the algorithm worked very well most of the time.
+However, the convergence became very slow in some edge cases when the horizon was very
+deformed. Since the spin computation is ideally only a small part of a very large simulation, we
+would prefer a stable but slightly inefficient algorithm over a mostly stable but fast one. And while
+constructing the matrices is costly, using LU decomposition gives ARPACK robust convergence
+and predictable runtime even when the condition number gets large. Thus, we decided to swallow
+the cost of constructing the full matrices M and B and then use LU factorization to efficiently
+apply the action of (M − σB)−1 .
+    Using the matrix-free version in practice requires a good preconditioner that can be constructed
+cheaply. When there is no underlying structure and the matrices are dense, the standard methods
+for constructing non-trivial preconditioners from fM (x) are usually as costly as constructing the
+full matrix itself.
+
+C      Speed difference between finding the smallest-magnitude and the
+      largest-magnitude eigenvalues
+ARPACK converges much faster when we solve for largest-magnitude eigenvalues that are well
+separated. We can see this if we generate a diagonal matrix with entries 1, 4, 9, 16, . . . , 5002 and use
+ARPACK to find the eigenvalues. Finding the three smallest-magnitude eigenvalues requires 31302
+matrix-vector products, while finding the three largest-magnitude eigenvalues only requires 430
+matrix-vector products. This artificial example demonstrates the fact that ARPACK is more
+effective in finding the largest eigenvalues. If we use the shift-invert transform, which essentially
+transforms the smallest-magnitude eigenvalues into the largest-magnitude ones, ARPACK becomes
+much more efficient and requires only 38 inverse-operator applications to find the three smallest
+eigenvalues. This artificial example illustrates the importance of the shift-invert transform and the
+reduction in operator applications that can be achieved. In our case, for a black hole with spin
+(0, 0, 0.5), we use around 20 times fewer operator applications for L = 15 and around 200 times
+fewer operator applications for L = 50, and the advantage of using shift-invert continues to increase
+
+
+
+                                                    9
+                            L                                      Mat gen (s)   LU (s)     ARPACK (s)   dggev (s)
+                            15                                       0.0809      0.00139      0.00177     0.0464
+                            20                                       0.304       0.00827       0.0053      0.306
+                            25                                       0.761        0.0319      0.0125        1.44
+                            30                                        1.93         0.101       0.0275       5.05
+                            35                                        3.46         0.273       0.0686       21.8
+                            40                                        6.97         0.545       0.108        45.4
+                            50                                        18.2          2.18        0.269       200
+                            60                                        47.5          6.7        0.503        615
+                            70                                        99.9          17.2        0.954    1.77e+03
+                            80                                         153          38.4        1.64     4.34e+03
+                            90                                         274           79         2.59     1.03e+04
+
+Table 2: Timing data for matrix generation, ARPACK, LU decomposition, and LAPACK’s dggev
+on PC (Intel(R) Core(TM) i9-10900X CPU @ 3.70GHz). The column showing the ARPACK timing
+also includes the time taken by the LU solves required for each iteration.
+
+
+
+
+                             ARPACK iteration loop (matrix-free)
+                                                                              x from ARPACK
+
+
+                                                                     Solve (fM − σfB )(y) = fB (x)
+                                                                        using an iterative solver
+
+
+                                                                               y to ARPACK
+
+
+
+
+Figure 5: Matrix-free workflow for ARPACK in the generalized shift-invert case. Instead of explicitly
+forming M and B, we use the functions fM and fB , which are available in SpEC. At each iteration,
+ARPACK supplies a vector x, and we solve (fM − σfB )(y) = fB (x) using an iterative solver. The
+result y = (M − σB)−1 Bx is returned to ARPACK for the next iteration.
+
+
+as the matrix size grows.
+
+Acknowledgments
+This work was supported in part by the Sherman Fairchild Foundation, by NSF Grants
+PHY-2407742, PHY-2308615, and OAC-2513338 at Cornell, and NASA award 80NSSC26K0340;
+and by NSF Grants PHY-2309211, PHY-2309231, and OAC-2513339, and NASA award
+80NSSC26K0340 at Caltech. Computations were performed at Caltech using the Resnick HPC
+Center. Figures were produced using Matplotlib and SciencePlots [35, 36].
+
+
+
+
+                                                                                       10
+References
+ [1] LIGO Scientific Collaboration, J. Aasi, B. P. Abbott, et al. Advanced LIGO. Classical and
+     Quantum Gravity, 32(7):074001, April 2015.
+ [2] F. Acernese, M. Agathos, K. Agatsuma, et al. Advanced Virgo: a second-generation
+     interferometric gravitational wave detector. Classical and Quantum Gravity, 32(2):024001,
+     January 2015.
+ [3] A. G. Abac et al. GWTC-4.0: An Introduction to Version 4.0 of the Gravitational-Wave
+     Transient Catalog. ApJ, 995(1):L18, December 2025.
+ [4] B. P. Abbott, R. Abbott, T. D. Abbott, et al. GW150914: First results from the search for
+     binary black hole coalescence with Advanced LIGO. Phys. Rev. D, 93(12):122003, June 2016.
+ [5] B. P. Abbott, R. Abbott, T. D. Abbott, et al. Observation of Gravitational Waves from a
+     Binary Black Hole Merger. Phys. Rev. Lett., 116(6):061102, February 2016.
+ [6] B. P. Abbott, R. Abbott, T. D. Abbott, et al. GW150914: The Advanced LIGO Detectors in
+     the Era of First Discoveries. Phys. Rev. Lett., 116(13):131103, April 2016.
+ [7] B. P. Abbott, R. Abbott, T. D. Abbott, et al. Properties of the Binary Black Hole Merger
+     GW150914. Phys. Rev. Lett., 116(24):241102, June 2016.
+ [8] Thomas W. Baumgarte and Stuart L. Shapiro. Numerical Relativity: Solving Einstein’s
+     Equations on the Computer. Cambridge University Press, 2010.
+ [9] Masaru Shibata. Numerical Relativity. World Scientific, 2016.
+[10] Miguel Alcubierre. Introduction to 3+1 Numerical Relativity. Oxford University Press, 2008.
+[11] Jonathan Blackman, Scott E. Field, Mark A. Scheel, et al. A Surrogate model of gravitational
+     waveforms from numerical relativity simulations of precessing binary black hole mergers.
+     Phys. Rev. D, 95(10):104023, May 2017.
+[12] Jonathan Blackman, Scott E. Field, Chad R. Galley, et al. Fast and Accurate Prediction of
+     Numerical Relativity Waveforms from Binary Black Hole Coalescences Using Surrogate
+     Models. Phys. Rev. Lett., 115(12):121102, September 2015.
+[13] Vijay Varma, Scott E. Field, Mark A. Scheel, et al. Surrogate model of hybridized numerical
+     relativity binary black hole waveforms. Phys. Rev. D, 99(6):064045, March 2019.
+[14] Jonathan Blackman, Scott E. Field, Mark A. Scheel, et al. Numerical relativity waveform
+     surrogate model for generically precessing binary black hole mergers. Phys. Rev. D,
+     96(2):024058, July 2017.
+[15] Vijay Varma, Scott E. Field, Mark A. Scheel, et al. Surrogate models for precessing binary
+     black hole simulations with unequal masses. Physical Review Research, 1(3):033015, October
+     2019.
+[16] A. Buonanno and T. Damour. Effective one-body approach to general relativistic two-body
+     dynamics. Phys. Rev. D, 59(8):084006, April 1999.
+[17] Alessandra Buonanno and Thibault Damour. Transition from inspiral to plunge in binary
+     black hole coalescences. Phys. Rev. D, 62(6):064015, September 2000.
+[18] Alessandra Buonanno, Yanbei Chen, and Thibault Damour. Transition from inspiral to plunge
+     in precessing binaries of spinning black holes. Phys. Rev. D, 74(10):104005, November 2006.
+[19] Thibault Damour, Piotr Jaranowski, and Gerhard Schäfer. Determination of the last stable
+     orbit for circular general relativistic binaries at the third post-Newtonian approximation.
+     Phys. Rev. D, 62(8):084011, October 2000.
+[20] Thibault Damour. Introductory Lectures on the Effective One Body Formalism. International
+     Journal of Modern Physics A, 23(8):1130–1148, January 2008.
+[21] Antoni Ramos-Buades, Alessandra Buonanno, Héctor Estellés, et al. Next generation of
+     accurate and efficient multipolar precessing-spin effective-one-body waveforms for binary black
+     holes. Phys. Rev. D, 108(12):124037, December 2023.
+
+
+                                                11
+[22] Matthew Evans, Alessandra Corsi, Chaitanya Afle, et al. Cosmic Explorer: A Submission to
+     the NSF MPSAC ngGW Subcommittee. arXiv e-prints, page arXiv:2306.13745, June 2023.
+[23] Adrian Abac, Raul Abramo, Simone Albanesi, et al. The Science of the Einstein Telescope. J.
+     Cosmology Astropart. Phys., 2026(3):081, March 2026.
+
+[24] Pau Amaro-Seoane, Heather Audley, Stanislav Babak, et al. Laser Interferometer Space
+     Antenna. arXiv e-prints, page arXiv:1702.00786, February 2017.
+[25] Michael Pürrer and Carl-Johan Haster. Gravitational waveform accuracy requirements for
+     future ground-based detectors. Physical Review Research, 2(2):023151, May 2020.
+
+[26] Serguei Ossokine, Francois Foucart, Harald P. Pfeiffer, Michael Boyle, and Béla Szilágyi.
+     Improvements to the construction of binary black hole initial data. Classical and Quantum
+     Gravity, 32(24):245010, December 2015.
+[27] SpEC: Spectral einstein code. https://www.black-holes.org/for-researchers/spec.
+     Accessed: 2026-07-08.
+
+[28] Geoffrey Lovelace, Robert Owen, Harald P. Pfeiffer, and Tony Chu. Binary-black-hole initial
+     data with nearly extremal spins. Physical Review D, 78:084017, 2008.
+[29] Robert Owen, Alex S. Fox, John A. Freiberg, and Terrence Pierre Jacques. Black Hole Spin
+     Axis in Numerical Relativity. Phys. Rev., D99(8):084031, 2019.
+
+[30] Olaf Dreyer, Badri Krishnan, Deirdre Shoemaker, and Erik Schnetter. Introduction to isolated
+     horizons in numerical relativity. Phys. Rev. D, 67(2):024018, January 2003.
+[31] E. Anderson, Z. Bai, C. Bischof, S. Blackford, J. Demmel, J. Dongarra, J. Du Croz,
+     A. Greenbaum, S. Hammarling, A. McKenney, and D. Sorensen. LAPACK Users’ Guide.
+     Society for Industrial and Applied Mathematics, Philadelphia, PA, third edition, 1999.
+
+[32] R. B. Lehoucq, D. C. Sorensen, and C. Yang. ARPACK Users’ Guide: Solution of Large-Scale
+     Eigenvalue Problems with Implicitly Restarted Arnoldi Methods. Software, Environments, and
+     Tools. Society for Industrial and Applied Mathematics, Philadelphia, PA, 1998.
+[33] Gregory B. Cook and Bernard F. Whiting. Approximate Killing vectors on S2 . Phys. Rev. D,
+     76(4):041501, August 2007.
+[34] Nils Deppe, William Throwe, Lawrence E. Kidder, Nils L. Vu, Kyle C. Nelli, Mark A. Scheel,
+     Cristóbal Armaza, Marceline S. Bonilla, Alexander Carpenter, Francois Foucart, François
+     Hébert, Yoonsoo Kim, Prayush Kumar, Guillermo Lara, Geoffrey Lovelace, Alexandra Macedo,
+     Jordan Moxon, Michael Murphy, Eamonn O’Shea, Harald P. Pfeiffer, Saul A. Teukolsky,
+     Nikolas A. Wittek, et al. SpECTRE v2026.06.30. 10.5281/zenodo.21065180, June 2026.
+
+[35] J. D. Hunter. Matplotlib: A 2d graphics environment. Computing in Science & Engineering,
+     9(3):90–95, 2007.
+[36] John D. Garrett. garrettj403/SciencePlots. September 2021.
+
+
+
+
+                                                12
+

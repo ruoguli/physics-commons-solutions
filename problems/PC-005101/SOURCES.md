@@ -1,0 +1,7 @@
+# Sources opened
+
+- Current canonical PC-005101 card: `card.json` and `ORIGINAL_STATEMENT.md`.
+- Qingyun Qian, accepted partial result “Iteration savings and measured action counts for a horizon preconditioner,” Physics Commons issue #12047, and exact source tree pinned at [`9a99dee82c02650afaacb09defec6f4ef0933177`](https://github.com/QingyunQian/OpenProblemHunter/tree/9a99dee82c02650afaacb09defec6f4ef0933177/problems/gravitation/PC-005101-spin-preconditioner). The source files, issue snapshot, and source SHA list are included.
+- H. Chaudhary, R. Owen, M. A. Scheel, and S. A. Teukolsky, “Finding black hole spins efficiently during a numerical binary evolution,” arXiv:2608.12211v1 (12 August 2026), `Chaudhary2026.pdf` and `.txt`. Locators: Sec. 2 Eqs. (8)–(11), Sec. 4.1, Sec. 5 and Appendix B. This is the primary AKV spin algorithm paper and its discussion of unresolved matrix-free preconditioning.
+- H.-K. Hui and L.-M. Lin, “Revisiting the apparent horizon finding problem with multigrid methods,” *Classical and Quantum Gravity* 42 (2025) 055008, DOI [10.1088/1361-6382/ad9796](https://doi.org/10.1088/1361-6382/ad9796). Locators: Sec. 2.2 and Sec. 3. It concerns solving for apparent-horizon locations, not the AKV spin eigenproblem, and is included only as adjacent context.
+- Exact all-state issue search snapshots: `issue_search_exact.json`, `issue_search_short.json`; current accepted record excerpt: `accepted_record_check.json`.
